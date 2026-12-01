@@ -1,0 +1,13367 @@
+{
+"source": "Wikipedia season pages (https://en.wikipedia.org/wiki/<season>_NBA_season): Players of the week, Players / Rookies / Defensive Players of the month. CC BY-SA.",
+"seasons": {
+"2001-02": {
+"month": [
+{
+"east": [
+{
+"player": "Jason Kidd",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2001-10",
+"2001-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+},
+{
+"player": "Antoine Walker",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Tim Duncan",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2001-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Allen Iverson",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Chris Webber",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2002-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Tracy McGrady",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Kevin Garnett",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2002-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Ben Wallace",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Shawn Marion",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2002-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Tim Duncan",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2002-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Jamaal Tinsley",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Pau Gasol",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2001-10",
+"2001-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Brendan Haywood",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Shane Battier",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2001-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Richard Jefferson",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Pau Gasol",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2002-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Trenton Hassell",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Jason Richardson",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2002-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Jamaal Tinsley",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Pau Gasol",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2002-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Željko Rebrača",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Gilbert Arenas",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2002-04"
+],
+"label": "April"
+}
+]
+},
+"2002-03": {
+"month": [
+{
+"east": [
+{
+"player": "Tracy McGrady",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Michael Finley",
+"team": "Dallas Mavericks"
+},
+{
+"player": "Steve Nash",
+"team": "Dallas Mavericks"
+},
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2002-10",
+"2002-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Jason Kidd",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Chris Webber",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2002-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Jermaine O'Neal",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2003-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Jamal Mashburn",
+"team": "New Orleans Hornets"
+}
+],
+"west": [
+{
+"player": "Kevin Garnett",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2003-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Tracy McGrady",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Shaquille O'Neal",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2003-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Jamaal Magloire",
+"team": "New Orleans Hornets"
+}
+],
+"west": [
+{
+"player": "Kevin Garnett",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2003-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Caron Butler",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Drew Gooden",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2002-10",
+"2002-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Jay Williams",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Yao Ming",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2002-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Caron Butler",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Amar'e Stoudemire",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2003-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Caron Butler",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Yao Ming",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2003-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Caron Butler",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Manu Ginóbili",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2003-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Carlos Boozer",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Amar'e Stoudemire",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2003-04"
+],
+"label": "April"
+}
+]
+},
+"2003-04": {
+"month": [
+{
+"east": [
+{
+"player": "Baron Davis",
+"team": "New Orleans Hornets"
+}
+],
+"west": [
+{
+"player": "Peja Stojaković",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2003-10",
+"2003-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Jermaine O'Neal",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Kevin Garnett",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2003-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Michael Redd",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Kevin Garnett",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2004-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Kenyon Martin",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Kevin Garnett",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2004-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Lamar Odom",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2004-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Jamaal Magloire",
+"team": "New Orleans Hornets"
+}
+],
+"west": [
+{
+"player": "Kevin Garnett",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2004-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2003-10",
+"2003-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2003-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2004-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2004-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2004-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2004-04"
+],
+"label": "April"
+}
+]
+},
+"2004-05": {
+"month": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Steve Nash",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2004-10",
+"2004-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2004-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chris Webber",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2005-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Vince Carter",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2005-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Shaquille O'Neal",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Garnett",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2005-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Allen Iverson",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Amar'e Stoudemire",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2005-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Emeka Okafor",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Devin Harris",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2004-10",
+"2004-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Emeka Okafor",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Beno Udrih",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2004-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Ben Gordon",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "J. R. Smith",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2005-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Ben Gordon",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "J. R. Smith",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2005-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Ben Gordon",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "J. R. Smith",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2005-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Emeka Okafor",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Shaun Livingston",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2005-04"
+],
+"label": "April"
+}
+]
+},
+"2005-06": {
+"month": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Elton Brand",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2005-10",
+"2005-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Vince Carter",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2005-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Chauncey Billups",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2006-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Shawn Marion",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2006-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2006-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2006-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Channing Frye",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2005-10",
+"2005-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Charlie Villanueva",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2005-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Andrew Bogut",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2006-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Raymond Felton",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2006-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Raymond Felton",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2006-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Raymond Felton",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2006-04"
+],
+"label": "April"
+}
+]
+},
+"2006-07": {
+"month": [
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Yao Ming",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2006-10",
+"2006-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Gilbert Arenas",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2006-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Chris Bosh",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Steve Nash",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2007-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Chauncey Billups",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2007-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2007-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Vince Carter",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2007-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Adam Morrison",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Rudy Gay",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2006-10",
+"2006-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Jorge Garbajosa",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Randy Foye",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2006-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Andrea Bargnani",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Brandon Roy",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2007-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Andrea Bargnani",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Brandon Roy",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2007-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Wálter Herrmann",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Brandon Roy",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2007-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Shelden Williams",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Tarence Kinsey",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2007-04"
+],
+"label": "April"
+}
+]
+},
+"2007-08": {
+"week": [
+{
+"east": [
+{
+"player": "Danny Granger",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Tracy McGrady",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2007-10-30",
+"end": "2007-11-04",
+"label": "Oct. 30 – Nov. 4"
+},
+{
+"east": [
+{
+"player": "Kevin Garnett",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Yao Ming",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2007-11-05",
+"end": "2007-11-11",
+"label": "Nov. 5 – Nov. 11"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Allen Iverson",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2007-11-12",
+"end": "2007-11-18",
+"label": "Nov. 12 – Nov. 18"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Tony Parker",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2007-11-19",
+"end": "2007-11-25",
+"label": "Nov. 19 – Nov. 25"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Stephen Jackson",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2007-11-26",
+"end": "2007-12-02",
+"label": "Nov. 26 – Dec. 2"
+},
+{
+"east": [
+{
+"player": "Josh Smith",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Brandon Roy",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2007-12-03",
+"end": "2007-12-09",
+"label": "Dec. 3 – Dec. 9"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Brandon Roy",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2007-12-10",
+"end": "2007-12-16",
+"label": "Dec. 10 – Dec. 16"
+},
+{
+"east": [
+{
+"player": "Joe Johnson",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2007-12-17",
+"end": "2007-12-23",
+"label": "Dec. 17 – Dec. 23"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"start": "2007-12-24",
+"end": "2007-12-30",
+"label": "Dec. 24 – Dec. 30"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Allen Iverson",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2007-12-31",
+"end": "2008-01-06",
+"label": "Dec. 31 – Jan. 6"
+},
+{
+"east": [
+{
+"player": "Chris Bosh",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2008-01-07",
+"end": "2008-01-13",
+"label": "Jan. 7 – Jan. 13"
+},
+{
+"east": [
+{
+"player": "Gerald Wallace",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Baron Davis",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2008-01-14",
+"end": "2008-01-20",
+"label": "Jan. 14 – Jan. 20"
+},
+{
+"east": [
+{
+"player": "Hedo Türkoğlu",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Al Jefferson",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2008-01-21",
+"end": "2008-01-27",
+"label": "Jan. 21 – Jan. 27"
+},
+{
+"east": [
+{
+"player": "Hedo Türkoğlu",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Brad Miller",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2008-01-28",
+"end": "2008-02-03",
+"label": "Jan. 28 – Feb. 3"
+},
+{
+"east": [
+{
+"player": "Andre Miller",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Amar'e Stoudemire",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2008-02-04",
+"end": "2008-02-10",
+"label": "Feb. 4 – Feb. 10"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Manu Ginobili",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2008-02-19",
+"end": "2008-02-24",
+"label": "Feb. 19 – Feb. 24"
+},
+{
+"east": [
+{
+"player": "Andre Miller",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2008-02-25",
+"end": "2008-03-02",
+"label": "Feb. 25 – Mar. 2"
+},
+{
+"east": [
+{
+"player": "Jason Richardson",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Tracy McGrady",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2008-03-03",
+"end": "2008-03-09",
+"label": "Mar. 3 – Mar. 9"
+},
+{
+"east": [
+{
+"player": "Antawn Jamison",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Amar'e Stoudemire",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2008-03-10",
+"end": "2008-03-16",
+"label": "Mar. 10 – Mar. 16"
+},
+{
+"east": [
+{
+"player": "Kevin Garnett",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"start": "2008-03-17",
+"end": "2008-03-23",
+"label": "Mar. 17 – Mar. 23"
+},
+{
+"east": [
+{
+"player": "Jason Richardson",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2008-03-24",
+"end": "2008-03-30",
+"label": "Mar. 24 – Mar. 30"
+},
+{
+"east": [
+{
+"player": "Joe Johnson",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2008-03-31",
+"end": "2008-04-06",
+"label": "Mar. 31 – Apr. 6"
+},
+{
+"east": [
+{
+"player": "Kevin Garnett",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Allen Iverson",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2008-04-07",
+"end": "2008-04-13",
+"label": "Apr. 7 – Apr. 13"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Carlos Boozer",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2007-10",
+"2007-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2007-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Yao Ming",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2008-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2008-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Joe Johnson",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2008-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Hedo Türkoğlu",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2008-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Al Horford",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Seattle SuperSonics"
+}
+],
+"other": [],
+"months": [
+"2007-10",
+"2007-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Yi Jianlian",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Seattle SuperSonics"
+}
+],
+"other": [],
+"months": [
+"2007-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Jamario Moon",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Seattle SuperSonics"
+}
+],
+"other": [],
+"months": [
+"2008-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Al Horford",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Luis Scola",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2008-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Al Horford",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Seattle SuperSonics"
+}
+],
+"other": [],
+"months": [
+"2008-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Ramon Sessions",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Seattle SuperSonics"
+}
+],
+"other": [],
+"months": [
+"2008-04"
+],
+"label": "April"
+}
+]
+},
+"2008-09": {
+"week": [
+{
+"east": [
+{
+"player": "Chris Bosh",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"start": "2008-10-28",
+"end": "2008-11-02",
+"label": "Oct. 28 – Nov. 2"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Amar'e Stoudemire",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2008-11-03",
+"end": "2008-11-09",
+"label": "Nov. 3 – Nov. 9"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chauncey Billups",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2008-11-10",
+"end": "2008-11-16",
+"label": "Nov. 10 – Nov. 16"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2008-11-17",
+"end": "2008-11-23",
+"label": "Nov. 17 – Nov. 23"
+},
+{
+"east": [
+{
+"player": "Devin Harris",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Brandon Roy",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2008-11-24",
+"end": "2008-11-30",
+"label": "Nov. 24 – Nov. 30"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2008-12-01",
+"end": "2008-12-07",
+"label": "Dec. 1 – Dec. 7"
+},
+{
+"east": [
+{
+"player": "Al Harrington",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Tim Duncan",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2008-12-08",
+"end": "2008-12-14",
+"label": "Dec. 8 – Dec. 14"
+},
+{
+"east": [
+{
+"player": "Jameer Nelson",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"start": "2008-12-15",
+"end": "2008-12-21",
+"label": "Dec. 15 – Dec. 21"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2008-12-22",
+"end": "2008-12-28",
+"label": "Dec. 22 – Dec. 28"
+},
+{
+"east": [
+{
+"player": "Rodney Stuckey",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Al Jefferson",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2008-12-29",
+"end": "2009-01-04",
+"label": "Dec. 29 – Jan. 4"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2009-01-05",
+"end": "2009-01-11",
+"label": "Jan. 5 – Jan. 11"
+},
+{
+"east": [
+{
+"player": "Jameer Nelson",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"start": "2009-01-12",
+"end": "2009-01-18",
+"label": "Jan. 12 – Jan. 18"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Andrew Bynum",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2009-01-19",
+"end": "2009-01-25",
+"label": "Jan. 19 – Jan. 25"
+},
+{
+"east": [
+{
+"player": "David Lee",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Tony Parker",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2009-01-26",
+"end": "2009-02-01",
+"label": "Jan. 26 – Feb. 1"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Pau Gasol",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2009-02-02",
+"end": "2009-02-08",
+"label": "Feb. 2 – Feb. 8"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Pau Gasol",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2009-02-18",
+"end": "2009-02-23",
+"label": "Feb. 18 – Feb. 23"
+},
+{
+"east": [
+{
+"player": "Devin Harris",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "David West",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"start": "2009-02-24",
+"end": "2009-03-01",
+"label": "Feb. 24 – Mar. 1"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Deron Williams",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2009-03-02",
+"end": "2009-03-08",
+"label": "Mar. 2 – Mar. 8"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2009-03-09",
+"end": "2009-03-15",
+"label": "Mar. 9 – Mar. 15"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"start": "2009-03-16",
+"end": "2009-03-22",
+"label": "Mar. 16 – Mar. 22"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Tony Parker",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2009-03-23",
+"end": "2009-03-29",
+"label": "Mar. 23 – Mar. 29"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Jason Kidd",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2009-03-30",
+"end": "2009-04-05",
+"label": "Mar. 30 – Apr. 5"
+},
+{
+"east": [
+{
+"player": "Ben Gordon",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Brandon Roy",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2009-04-06",
+"end": "2009-04-12",
+"label": "Apr. 6 – Apr. 12"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2008-10",
+"2008-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2008-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2009-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Pau Gasol",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2009-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2009-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2009-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "O. J. Mayo",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2008-10",
+"2008-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2008-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Brook Lopez",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Eric Gordon",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2009-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Brook Lopez",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2009-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Kevin Love",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2009-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Michael Beasley",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "O. J. Mayo",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2009-04"
+],
+"label": "April"
+}
+]
+},
+"2009-10": {
+"week": [
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2009-10-27",
+"end": "2009-11-01",
+"label": "Oct. 27 – Nov. 1"
+},
+{
+"east": [
+{
+"player": "Joe Johnson",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Chris Kaman",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2009-11-02",
+"end": "2009-11-08",
+"label": "Nov. 2 – Nov. 8"
+},
+{
+"east": [
+{
+"player": "Brandon Jennings",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2009-11-09",
+"end": "2009-11-15",
+"label": "Nov. 9 – Nov. 15"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2009-11-16",
+"end": "2009-11-22",
+"label": "Nov. 16 – Nov. 22"
+},
+{
+"east": [
+{
+"player": "Gerald Wallace",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Tim Duncan",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2009-11-23",
+"end": "2009-11-29",
+"label": "Nov. 23 – Nov. 29"
+},
+{
+"east": [
+{
+"player": "Kevin Garnett",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Carlos Boozer",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2009-11-30",
+"end": "2009-12-06",
+"label": "Nov. 30 – Dec. 6"
+},
+{
+"east": [
+{
+"player": "Rodney Stuckey",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Deron Williams",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2009-12-07",
+"end": "2009-12-13",
+"label": "Dec. 7 – Dec. 13"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2009-12-14",
+"end": "2009-12-20",
+"label": "Dec. 14 – Dec. 20"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2009-12-21",
+"end": "2009-12-27",
+"label": "Dec. 21 – Dec. 27"
+},
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2009-12-28",
+"end": "2010-01-03",
+"label": "Dec. 28 – Jan. 3"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chris Kaman",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2010-01-04",
+"end": "2010-01-10",
+"label": "Jan. 4 – Jan. 10"
+},
+{
+"east": [
+{
+"player": "Stephen Jackson",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2010-01-11",
+"end": "2010-01-17",
+"label": "Jan. 11 – Jan. 17"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chauncey Billups",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2010-01-18",
+"end": "2010-01-24",
+"label": "Jan. 18 – Jan. 24"
+},
+{
+"east": [
+{
+"player": "Chris Bosh",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2010-01-25",
+"end": "2010-01-31",
+"label": "Jan. 25 – Jan. 31"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2010-02-01",
+"end": "2010-02-07",
+"label": "Feb. 1 – Feb. 7"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Carlos Boozer",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2010-02-15",
+"end": "2010-02-21",
+"label": "Feb. 15 – Feb. 21"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2010-02-22",
+"end": "2010-02-28",
+"label": "Feb. 22 – Feb. 28"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2010-03-01",
+"end": "2010-03-07",
+"label": "Mar. 1 – Mar. 7"
+},
+{
+"east": [
+{
+"player": "Andrew Bogut",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Brandon Roy",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2010-03-08",
+"end": "2010-03-14",
+"label": "Mar. 8 – Mar. 14"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Pau Gasol",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2010-03-15",
+"end": "2010-03-21",
+"label": "Mar. 15 – Mar. 21"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Manu Ginóbili",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2010-03-22",
+"end": "2010-03-28",
+"label": "Mar. 22 – Mar. 28"
+},
+{
+"east": [
+{
+"player": "Chris Bosh",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2010-03-29",
+"end": "2010-04-04",
+"label": "Mar. 29 – Apr. 4"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2010-04-05",
+"end": "2010-04-11",
+"label": "Apr. 5 – Apr. 11"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2009-10",
+"2009-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2009-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2010-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Carlos Boozer",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2010-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Amar'e Stoudemire",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2010-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2010-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Brandon Jennings",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Tyreke Evans",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2009-10",
+"2009-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Brandon Jennings",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Tyreke Evans",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2009-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Brandon Jennings",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2010-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Jonas Jerebko",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Darren Collison",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"months": [
+"2010-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Brandon Jennings",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2010-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Terrence Williams",
+"team": "New Jersey Nets"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2010-04"
+],
+"label": "April"
+}
+]
+},
+"2010-11": {
+"week": [
+{
+"east": [
+{
+"player": "Rajon Rondo",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Pau Gasol",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2010-10-26",
+"end": "2010-10-31",
+"label": "Oct. 26 – Oct. 31"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"start": "2010-11-01",
+"end": "2010-11-07",
+"label": "Nov. 1 – Nov. 7"
+},
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Deron Williams",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2010-11-08",
+"end": "2010-11-14",
+"label": "Nov. 8 – Nov. 14"
+},
+{
+"east": [
+{
+"player": "Amar'e Stoudemire",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2010-11-15",
+"end": "2010-11-21",
+"label": "Nov. 15 – Nov. 21"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2010-11-22",
+"end": "2010-11-28",
+"label": "Nov. 22 – Nov. 28"
+},
+{
+"east": [
+{
+"player": "Amar'e Stoudemire",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2010-11-29",
+"end": "2010-12-05",
+"label": "Nov. 29 – Dec. 5"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2010-12-06",
+"end": "2010-12-12",
+"label": "Dec. 6 – Dec. 12"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Tony Parker",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2010-12-13",
+"end": "2010-12-19",
+"label": "Dec. 13 – Dec. 19"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Monta Ellis",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2010-12-20",
+"end": "2010-12-26",
+"label": "Dec. 20 – Dec. 26"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Chauncey Billups",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2010-12-27",
+"end": "2011-01-02",
+"label": "Dec. 27 – Jan. 2"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Zach Randolph",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2011-01-03",
+"end": "2011-01-09",
+"label": "Jan. 3 – Jan. 9"
+},
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2011-01-10",
+"end": "2011-01-16",
+"label": "Jan. 10 – Jan. 16"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2011-01-17",
+"end": "2011-01-23",
+"label": "Jan. 17 – Jan. 23"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Zach Randolph",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2011-01-24",
+"end": "2011-01-30",
+"label": "Jan. 24 – Jan. 30"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2011-01-31",
+"end": "2011-02-06",
+"label": "Jan. 31 – Feb. 6"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2011-02-07",
+"end": "2011-02-13",
+"label": "Feb. 7 – Feb. 13"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Kevin Martin",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2011-02-21",
+"end": "2011-02-27",
+"label": "Feb. 21 – Feb. 27"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2011-02-28",
+"end": "2011-03-06",
+"label": "Feb. 28 – Mar. 6"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Tony Parker",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2011-03-07",
+"end": "2011-03-13",
+"label": "Mar. 7 – Mar. 13"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kyle Lowry",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2011-03-14",
+"end": "2011-03-20",
+"label": "Mar. 14 – Mar. 20"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2011-03-21",
+"end": "2011-03-27",
+"label": "Mar. 21 – Mar. 27"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Zach Randolph",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2011-03-28",
+"end": "2011-04-03",
+"label": "Mar. 28 – Apr. 3"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2011-04-04",
+"end": "2011-04-10",
+"label": "Apr. 4 – Apr. 10"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Deron Williams",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2010-10",
+"2010-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+},
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2010-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Zach Randolph",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2011-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2011-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2011-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2011-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Landry Fields",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2010-10",
+"2010-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Landry Fields",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2010-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2011-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2011-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2011-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2011-04"
+],
+"label": "April"
+}
+]
+},
+"2011-12": {
+"week": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2011-12-25",
+"end": "2012-01-01",
+"label": "Dec. 25 – Jan. 1"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2012-01-02",
+"end": "2012-01-08",
+"label": "Jan. 2 – Jan. 8"
+},
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2012-01-09",
+"end": "2012-01-15",
+"label": "Jan. 9 – Jan. 15"
+},
+{
+"east": [
+{
+"player": "Dwight Howard",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Marc Gasol",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2012-01-16",
+"end": "2012-01-22",
+"label": "Jan. 16 – Jan. 22"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2012-01-23",
+"end": "2012-01-29",
+"label": "Jan. 23 – Jan. 29"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Tony Parker",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2012-01-30",
+"end": "2012-02-05",
+"label": "Jan. 30 – Feb. 5"
+},
+{
+"east": [
+{
+"player": "Jeremy Lin",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2012-02-06",
+"end": "2012-02-12",
+"label": "Feb. 6 – Feb. 12"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2012-02-13",
+"end": "2012-02-19",
+"label": "Feb. 13 – Feb. 19"
+},
+{
+"east": [
+{
+"player": "Derrick Rose",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Ty Lawson",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2012-02-27",
+"end": "2012-03-04",
+"label": "Feb. 27 – Mar. 4"
+},
+{
+"east": [
+{
+"player": "Ersan İlyasova",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Monta Ellis",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2012-03-05",
+"end": "2012-03-11",
+"label": "Mar. 5 – Mar. 11"
+},
+{
+"east": [
+{
+"player": "Drew Gooden",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Andrew Bynum",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2012-03-12",
+"end": "2012-03-18",
+"label": "Mar. 12 – Mar. 18"
+},
+{
+"east": [
+{
+"player": "Joe Johnson",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2012-03-19",
+"end": "2012-03-25",
+"label": "Mar. 19 – Mar. 25"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2012-03-26",
+"end": "2012-04-01",
+"label": "Mar. 26 – Apr. 1"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Goran Dragić",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2012-04-02",
+"end": "2012-04-08",
+"label": "Apr. 2 – Apr. 8"
+},
+{
+"east": [
+{
+"player": "Kevin Garnett",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Andrew Bynum",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2012-04-09",
+"end": "2012-04-15",
+"label": "Apr. 9 – Apr. 15"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Al Jefferson",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2012-04-16",
+"end": "2012-04-22",
+"label": "Apr. 16 – Apr. 22"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2011-12",
+"2012-01"
+],
+"label": "December&nbsp;– January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2012-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Paul Pierce",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2012-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2012-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Kyrie Irving",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Ricky Rubio",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2011-12",
+"2012-01"
+],
+"label": "December&nbsp;– January"
+},
+{
+"east": [
+{
+"player": "Kyrie Irving",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Isaiah Thomas",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2012-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Kyrie Irving",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Isaiah Thomas",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2012-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Ivan Johnson",
+"team": "Atlanta Hawks"
+}
+],
+"west": [],
+"other": [],
+"months": [
+"2012-04"
+],
+"label": "April"
+}
+]
+},
+"2012-13": {
+"week": [
+{
+"east": [
+{
+"player": "Brandon Jennings",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2012-10-30",
+"end": "2012-11-04",
+"label": "Oct. 30 – Nov. 4"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kenneth Faried",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2012-11-05",
+"end": "2012-11-11",
+"label": "Nov. 5 – Nov. 11"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2012-11-12",
+"end": "2012-11-18",
+"label": "Nov. 12 – Nov. 18"
+},
+{
+"east": [
+{
+"player": "Al Horford",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Tim Duncan",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2012-11-19",
+"end": "2012-11-25",
+"label": "Nov. 19 – Nov. 25"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2012-11-26",
+"end": "2012-12-02",
+"label": "Nov. 26 – Dec. 2"
+},
+{
+"east": [
+{
+"player": "Josh Smith",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2012-12-03",
+"end": "2012-12-09",
+"label": "Dec. 3 – Dec. 9"
+},
+{
+"east": [
+{
+"player": "Paul George",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "David Lee",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2012-12-10",
+"end": "2012-12-16",
+"label": "Dec. 10 – Dec. 16"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2012-12-17",
+"end": "2012-12-23",
+"label": "Dec. 17 – Dec. 23"
+},
+{
+"east": [
+{
+"player": "Monta Ellis",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Greivis Vásquez",
+"team": "New Orleans Hornets"
+}
+],
+"other": [],
+"start": "2012-12-24",
+"end": "2012-12-30",
+"label": "Dec. 24 – Dec. 30"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2012-12-31",
+"end": "2013-01-06",
+"label": "Dec. 31 – Jan. 6"
+},
+{
+"east": [
+{
+"player": "Brandon Jennings",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2013-01-07",
+"end": "2013-01-13",
+"label": "Jan. 7 – Jan. 13"
+},
+{
+"east": [
+{
+"player": "Carlos Boozer",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2013-01-14",
+"end": "2013-01-20",
+"label": "Jan. 14 – Jan. 20"
+},
+{
+"east": [
+{
+"player": "Kyrie Irving",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Tony Parker",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2013-01-21",
+"end": "2013-01-27",
+"label": "Jan. 21 – Jan. 27"
+},
+{
+"east": [
+{
+"player": "Nate Robinson",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "David Lee",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2013-01-28",
+"end": "2013-02-03",
+"label": "Jan. 28 – Feb. 3"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2013-02-04",
+"end": "2013-02-10",
+"label": "Feb. 4 – Feb. 10"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2013-02-19",
+"end": "2013-02-24",
+"label": "Feb. 19 – Feb. 24"
+},
+{
+"east": [
+{
+"player": "Monta Ellis",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Ty Lawson",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2013-02-25",
+"end": "2013-03-03",
+"label": "Feb. 25 – Mar. 3"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2013-03-04",
+"end": "2013-03-10",
+"label": "Mar. 4 – Mar. 10"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2013-03-11",
+"end": "2013-03-17",
+"label": "Mar. 11 – Mar. 17"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2013-03-18",
+"end": "2013-03-24",
+"label": "Mar. 18 – Mar. 24"
+},
+{
+"east": [
+{
+"player": "J. R. Smith",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Al Jefferson",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2013-03-25",
+"end": "2013-03-31",
+"label": "Mar. 25 – Mar. 31"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Nikola Peković",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2013-04-01",
+"end": "2013-04-07",
+"label": "Apr. 1 – Apr. 7"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2013-04-08",
+"end": "2013-04-14",
+"label": "Apr. 8 – Apr. 14"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2012-10",
+"2012-11"
+],
+"label": "October&nbsp;– November"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2012-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Tony Parker",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2013-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kobe Bryant",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2013-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2013-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2013-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Michael Kidd-Gilchrist",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2012-10",
+"2012-11"
+],
+"label": "October&nbsp;– November"
+},
+{
+"east": [
+{
+"player": "Bradley Beal",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2012-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Bradley Beal",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2013-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Dion Waiters",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2013-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Jonas Valančiūnas",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2013-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Chris Copeland",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2013-04"
+],
+"label": "April"
+}
+]
+},
+"2013-14": {
+"week": [
+{
+"east": [
+{
+"player": "Michael Carter-Williams",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Kevin Love",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2013-10-29",
+"end": "2013-11-03",
+"label": "Oct. 29 – Nov. 3"
+},
+{
+"east": [
+{
+"player": "Paul George",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Markieff Morris",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2013-11-04",
+"end": "2013-11-10",
+"label": "Nov. 4 – Nov. 10"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2013-11-11",
+"end": "2013-11-17",
+"label": "Nov. 11 – Nov. 17"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2013-11-18",
+"end": "2013-11-24",
+"label": "Nov. 18 – Nov. 24"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2013-11-25",
+"end": "2013-12-01",
+"label": "Nov. 25 – Dec. 1"
+},
+{
+"east": [
+{
+"player": "Jordan Crawford",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2013-12-02",
+"end": "2013-12-08",
+"label": "Dec. 2 – Dec. 8"
+},
+{
+"east": [
+{
+"player": "Kyrie Irving",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2013-12-09",
+"end": "2013-12-15",
+"label": "Dec. 9 – Dec. 15"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2013-12-16",
+"end": "2013-12-22",
+"label": "Dec. 16 – Dec. 22"
+},
+{
+"east": [
+{
+"player": "Chris Bosh",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2013-12-23",
+"end": "2013-12-29",
+"label": "Dec. 23 – Dec. 29"
+},
+{
+"east": [
+{
+"player": "Thaddeus Young",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "David Lee",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2013-12-30",
+"end": "2014-01-05",
+"label": "Dec. 30 – Jan. 5"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "DeMarcus Cousins",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2014-01-06",
+"end": "2014-01-12",
+"label": "Jan. 6 – Jan. 12"
+},
+{
+"east": [
+{
+"player": "Paul George",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2014-01-13",
+"end": "2014-01-19",
+"label": "Jan. 13 – Jan. 19"
+},
+{
+"east": [
+{
+"player": "Paul Millsap",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2014-01-20",
+"end": "2014-01-26",
+"label": "Jan. 20 – Jan. 26"
+},
+{
+"east": [
+{
+"player": "Kyle Lowry",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Goran Dragić",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2014-01-27",
+"end": "2014-02-02",
+"label": "Jan. 27 – Feb. 2"
+},
+{
+"east": [
+{
+"player": "Jared Sullinger",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2014-02-03",
+"end": "2014-02-09",
+"label": "Feb. 3 – Feb. 9"
+},
+{
+"east": [
+{
+"player": "Kemba Walker",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Kevin Love",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2014-02-18",
+"end": "2014-02-23",
+"label": "Feb. 18 – Feb. 23"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2014-02-24",
+"end": "2014-03-02",
+"label": "Feb. 24 – Mar. 2"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2014-03-03",
+"end": "2014-03-09",
+"label": "Mar. 3 – Mar. 9"
+},
+{
+"east": [
+{
+"player": "Al Jefferson",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2014-03-10",
+"end": "2014-03-16",
+"label": "Mar. 10 – Mar. 16"
+},
+{
+"east": [
+{
+"player": "Joe Johnson",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2014-03-17",
+"end": "2014-03-23",
+"label": "Mar. 17 – Mar. 23"
+},
+{
+"east": [
+{
+"player": "Nikola Vučević",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Tim Duncan",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2014-03-24",
+"end": "2014-03-30",
+"label": "Mar. 24 – Mar. 30"
+},
+{
+"east": [
+{
+"player": "Al Jefferson",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Dirk Nowitzki",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2014-03-31",
+"end": "2014-04-06",
+"label": "Mar. 31 – Apr. 6"
+},
+{
+"east": [
+{
+"player": "Jeff Teague",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Monta Ellis",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2014-04-07",
+"end": "2014-04-13",
+"label": "Apr. 7 – Apr. 13"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Paul George",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2013-10",
+"2013-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2013-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Carmelo Anthony",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2014-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2014-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Al Jefferson",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2014-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Al Jefferson",
+"team": "Charlotte Bobcats"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2014-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Michael Carter-Williams",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Ben McLemore",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2013-10",
+"2013-11"
+],
+"label": "October – November"
+},
+{
+"east": [
+{
+"player": "Victor Oladipo",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Trey Burke",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2013-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Michael Carter-Williams",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Trey Burke",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2014-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Victor Oladipo",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Nick Calathes",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2014-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Michael Carter-Williams",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Gorgui Dieng",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2014-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Michael Carter-Williams",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Trey Burke",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2014-04"
+],
+"label": "April"
+}
+]
+},
+"2014-15": {
+"week": [
+{
+"east": [
+{
+"player": "Chris Bosh",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Klay Thompson",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2014-10-28",
+"end": "2014-11-02",
+"label": "Oct. 28 – Nov. 2"
+},
+{
+"east": [
+{
+"player": "Deron Williams",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2014-11-03",
+"end": "2014-11-09",
+"label": "Nov. 3 – Nov. 9"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2014-11-10",
+"end": "2014-11-16",
+"label": "Nov. 10 – Nov. 16"
+},
+{
+"east": [
+{
+"player": "Louis Williams",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "DeMarcus Cousins",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2014-11-17",
+"end": "2014-11-23",
+"label": "Nov. 17 – Nov. 23"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2014-11-24",
+"end": "2014-11-30",
+"label": "Nov. 24 – Nov. 30"
+},
+{
+"east": [
+{
+"player": "Kyle Lowry",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2014-12-01",
+"end": "2014-12-07",
+"label": "Dec. 1 – Dec. 7"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2014-12-08",
+"end": "2014-12-14",
+"label": "Dec. 8 – Dec. 14"
+},
+{
+"east": [
+{
+"player": "Al Horford",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2014-12-15",
+"end": "2014-12-21",
+"label": "Dec. 15 – Dec. 21"
+},
+{
+"east": [
+{
+"player": "Jimmy Butler",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2014-12-22",
+"end": "2014-12-28",
+"label": "Dec. 22 – Dec. 28"
+},
+{
+"east": [
+{
+"player": "Jeff Teague",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2014-12-29",
+"end": "2015-01-04",
+"label": "Dec. 29 – Jan. 4"
+},
+{
+"east": [
+{
+"player": "Kemba Walker",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Klay Thompson",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2015-01-05",
+"end": "2015-01-11",
+"label": "Jan. 5 – Jan. 11"
+},
+{
+"east": [
+{
+"player": "Al Horford",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Mo Williams",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2015-01-12",
+"end": "2015-01-18",
+"label": "Jan. 12 – Jan. 18"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Klay Thompson",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2015-01-19",
+"end": "2015-01-25",
+"label": "Jan. 19 – Jan. 25"
+},
+{
+"east": [
+{
+"player": "Kyrie Irving",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Zach Randolph",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2015-01-26",
+"end": "2015-02-01",
+"label": "Jan. 26 – Feb. 1"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2015-02-02",
+"end": "2015-02-08",
+"label": "Feb. 2 – Feb. 8"
+},
+{
+"east": [
+{
+"player": "Isaiah Thomas",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2015-02-23",
+"end": "2015-03-01",
+"label": "Feb. 23 – Mar. 1"
+},
+{
+"east": [
+{
+"player": "Mo Williams",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2015-03-02",
+"end": "2015-03-08",
+"label": "Mar. 2 – Mar. 8"
+},
+{
+"east": [
+{
+"player": "Kyrie Irving",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2015-03-09",
+"end": "2015-03-15",
+"label": "Mar. 9 – Mar. 15"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2015-03-16",
+"end": "2015-03-22",
+"label": "Mar. 16 – Mar. 22"
+},
+{
+"east": [
+{
+"player": "Brook Lopez",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2015-03-23",
+"end": "2015-03-29",
+"label": "Mar. 23 – Mar. 29"
+},
+{
+"east": [
+{
+"player": "Brook Lopez",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2015-03-30",
+"end": "2015-04-05",
+"label": "Mar. 30 – Apr. 5"
+},
+{
+"east": [
+{
+"player": "Isaiah Thomas",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Tim Duncan",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2015-04-06",
+"end": "2015-04-12",
+"label": "Apr. 6 – Apr. 12"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Jimmy Butler",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2014-11"
+],
+"label": "November"
+},
+{
+"east": [
+{
+"player": "Kyle Lowry",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2014-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Atlanta Hawks",
+"team": "basketball"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2015-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2015-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2015-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2015-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Jabari Parker",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Andrew Wiggins",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2014-11"
+],
+"label": "November"
+},
+{
+"east": [
+{
+"player": "Nikola Mirotić",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Andrew Wiggins",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2014-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Elfrid Payton",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Andrew Wiggins",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2015-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Marcus Smart",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Andrew Wiggins",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2015-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Nikola Mirotić",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Jordan Clarkson",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2015-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Bojan Bogdanović",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Rodney Hood",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2015-04"
+],
+"label": "April"
+}
+]
+},
+"2015-16": {
+"week": [
+{
+"east": [
+{
+"player": "Andre Drummond",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2015-10-27",
+"end": "2015-11-01",
+"label": "Oct. 27 – Nov. 1"
+},
+{
+"east": [
+{
+"player": "Andre Drummond",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2015-11-02",
+"end": "2015-11-08",
+"label": "Nov. 2 – Nov. 8"
+},
+{
+"east": [
+{
+"player": "Nicolas Batum",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "DeMarcus Cousins",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2015-11-09",
+"end": "2015-11-15",
+"label": "Nov. 9 – Nov. 15"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2015-11-16",
+"end": "2015-11-22",
+"label": "Nov. 16 – Nov. 22"
+},
+{
+"east": [
+{
+"player": "Paul George",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2015-11-23",
+"end": "2015-11-29",
+"label": "Nov. 23 – Nov. 29"
+},
+{
+"east": [
+{
+"player": "Reggie Jackson",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2015-11-30",
+"end": "2015-12-06",
+"label": "Nov. 30 – Dec. 6"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2015-12-07",
+"end": "2015-12-13",
+"label": "Dec. 7 – Dec. 13"
+},
+{
+"east": [
+{
+"player": "Reggie Jackson",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Kawhi Leonard",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2015-12-14",
+"end": "2015-12-20",
+"label": "Dec. 14 – Dec. 20"
+},
+{
+"east": [
+{
+"player": "Marcin Gortat",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2015-12-21",
+"end": "2015-12-27",
+"label": "Dec. 21 – Dec. 27"
+},
+{
+"east": [
+{
+"player": "Brook Lopez",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Draymond Green",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2015-12-28",
+"end": "2016-01-03",
+"label": "Dec. 28 – Jan. 3"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2016-01-04",
+"end": "2016-01-10",
+"label": "Jan. 4 – Jan. 10"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2016-01-11",
+"end": "2016-01-17",
+"label": "Jan. 11 – Jan. 17"
+},
+{
+"east": [
+{
+"player": "Kemba Walker",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "DeMarcus Cousins",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2016-01-18",
+"end": "2016-01-24",
+"label": "Jan. 18 – Jan. 24"
+},
+{
+"east": [
+{
+"player": "Dwyane Wade",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2016-01-25",
+"end": "2016-01-31",
+"label": "Jan. 25 – Jan. 31"
+},
+{
+"east": [
+{
+"player": "Isaiah Thomas",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2016-02-01",
+"end": "2016-02-07",
+"label": "Feb. 1 – Feb. 7"
+},
+{
+"east": [
+{
+"player": "Kyle Lowry",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2016-02-22",
+"end": "2016-02-28",
+"label": "Feb. 22 – Feb. 28"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kawhi Leonard",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2016-02-29",
+"end": "2016-03-06",
+"label": "Feb. 29 – Mar. 6"
+},
+{
+"east": [
+{
+"player": "Kemba Walker",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2016-03-07",
+"end": "2016-03-13",
+"label": "Mar. 7 – Mar. 13"
+},
+{
+"east": [
+{
+"player": "Kyle Lowry",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2016-03-14",
+"end": "2016-03-20",
+"label": "Mar. 14 – Mar. 20"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Klay Thompson",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2016-03-21",
+"end": "2016-03-27",
+"label": "Mar. 21 – Mar. 27"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "José Juan Barea",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2016-03-28",
+"end": "2016-04-03",
+"label": "Mar. 28 – Apr. 3"
+},
+{
+"east": [
+{
+"player": "Paul Millsap",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2016-04-04",
+"end": "2016-04-10",
+"label": "Apr. 4 – Apr. 10"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Paul George",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2015-10",
+"2015-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+},
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2015-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Kyle Lowry",
+"team": "Toronto Raptors"
+},
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2016-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2016-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2016-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2016-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Kristaps Porziņģis",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2015-10",
+"2015-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Kristaps Porziņģis",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2015-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Kristaps Porziņģis",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2016-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Myles Turner",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2016-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Josh Richardson",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2016-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Norman Powell",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2016-04"
+],
+"label": "April"
+}
+]
+},
+"2016-17": {
+"week": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2016-10-25",
+"end": "2016-10-30",
+"label": "Oct. 25 – Oct. 30"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "George Hill",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2016-10-31",
+"end": "2016-11-06",
+"label": "Oct. 31 – Nov. 6"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2016-11-07",
+"end": "2016-11-13",
+"label": "Nov. 7 – Nov. 13"
+},
+{
+"east": [
+{
+"player": "Jimmy Butler",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2016-11-14",
+"end": "2016-11-20",
+"label": "Nov. 14 – Nov. 20"
+},
+{
+"east": [
+{
+"player": "Kevin Love",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2016-11-21",
+"end": "2016-11-27",
+"label": "Nov. 21 – Nov. 27"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2016-11-28",
+"end": "2016-12-04",
+"label": "Nov. 28 – Dec. 4"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Marc Gasol",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2016-12-05",
+"end": "2016-12-11",
+"label": "Dec. 5 – Dec. 11"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2016-12-12",
+"end": "2016-12-18",
+"label": "Dec. 12 – Dec. 18"
+},
+{
+"east": [
+{
+"player": "Isaiah Thomas",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2016-12-19",
+"end": "2016-12-25",
+"label": "Dec. 19 – Dec. 25"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2016-12-26",
+"end": "2017-01-01",
+"label": "Dec. 26 – Jan. 1"
+},
+{
+"east": [
+{
+"player": "Jimmy Butler",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2017-01-02",
+"end": "2017-01-08",
+"label": "Jan. 2 – Jan. 8"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Gordon Hayward",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2017-01-09",
+"end": "2017-01-15",
+"label": "Jan. 9 – Jan. 15"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Kawhi Leonard",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2017-01-16",
+"end": "2017-01-22",
+"label": "Jan. 16 – Jan. 22"
+},
+{
+"east": [
+{
+"player": "Dion Waiters",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "DeMarcus Cousins",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2017-01-23",
+"end": "2017-01-29",
+"label": "Jan. 23 – Jan. 29"
+},
+{
+"east": [
+{
+"player": "Isaiah Thomas",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2017-01-30",
+"end": "2017-02-05",
+"label": "Jan. 30 – Feb. 5"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Blake Griffin",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2017-02-06",
+"end": "2017-02-12",
+"label": "Feb. 6 – Feb. 12"
+},
+{
+"east": [
+{
+"player": "Kemba Walker",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Kawhi Leonard",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2017-02-27",
+"end": "2017-03-05",
+"label": "Feb. 27 – Mar. 5"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2017-03-06",
+"end": "2017-03-12",
+"label": "Mar. 6 – Mar. 12"
+},
+{
+"east": [
+{
+"player": "Hassan Whiteside",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2017-03-13",
+"end": "2017-03-19",
+"label": "Mar. 13 – Mar. 19"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2017-03-20",
+"end": "2017-03-26",
+"label": "Mar. 20 – Mar. 26"
+},
+{
+"east": [
+{
+"player": "Jimmy Butler",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2017-03-27",
+"end": "2017-04-02",
+"label": "Mar. 27 – Apr. 2"
+},
+{
+"east": [
+{
+"player": "Paul George",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2017-04-03",
+"end": "2017-04-09",
+"label": "Apr. 3 – Apr. 9"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2016-10",
+"2016-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "John Wall",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2016-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Isaiah Thomas",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+},
+{
+"player": "Kevin Durant",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2017-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2017-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2017-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Paul George",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2017-04"
+],
+"label": "April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Jamal Murray",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2016-10",
+"2016-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Buddy Hield",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"months": [
+"2016-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Marquese Chriss",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2017-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Dario Šarić",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Yogi Ferrell",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2017-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Dario Šarić",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Buddy Hield",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2017-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Willy Hernangómez",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Tyler Ulis",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2017-04"
+],
+"label": "April"
+}
+]
+},
+"2017-18": {
+"week": [
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2017-10-17",
+"end": "2017-10-22",
+"label": "Oct. 17 – Oct. 22"
+},
+{
+"east": [
+{
+"player": "Victor Oladipo",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "DeMarcus Cousins",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2017-10-23",
+"end": "2017-10-29",
+"label": "Oct. 23 – Oct. 29"
+},
+{
+"east": [
+{
+"player": "Kristaps Porziņģis",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2017-10-30",
+"end": "2017-11-05",
+"label": "Oct. 30 – Nov. 5"
+},
+{
+"east": [
+{
+"player": "Tobias Harris",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2017-11-06",
+"end": "2017-11-12",
+"label": "Nov. 6 – Nov. 12"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2017-11-13",
+"end": "2017-11-19",
+"label": "Nov. 13 – Nov. 19"
+},
+{
+"east": [
+{
+"player": "Goran Dragić",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2017-11-20",
+"end": "2017-11-26",
+"label": "Nov. 20 – Nov. 26"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2017-11-27",
+"end": "2017-12-03",
+"label": "Nov. 27 – Dec. 3"
+},
+{
+"east": [
+{
+"player": "Victor Oladipo",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2017-12-04",
+"end": "2017-12-10",
+"label": "Dec. 4 – Dec. 10"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2017-12-11",
+"end": "2017-12-17",
+"label": "Dec. 11 – Dec. 17"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2017-12-18",
+"end": "2017-12-24",
+"label": "Dec. 18 – Dec. 24"
+},
+{
+"east": [
+{
+"player": "Bradley Beal",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Lou Williams",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2017-12-25",
+"end": "2017-12-31",
+"label": "Dec. 25 – Dec. 31"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2018-01-01",
+"end": "2018-01-07",
+"label": "Jan. 1 – Jan. 7"
+},
+{
+"east": [
+{
+"player": "Goran Dragić",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Lou Williams",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2018-01-08",
+"end": "2018-01-14",
+"label": "Jan. 8 – Jan. 14"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2018-01-15",
+"end": "2018-01-21",
+"label": "Jan. 15 – Jan. 21"
+},
+{
+"east": [
+{
+"player": "Khris Middleton",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2018-01-22",
+"end": "2018-01-28",
+"label": "Jan. 22 – Jan. 28"
+},
+{
+"east": [
+{
+"player": "Andre Drummond",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2018-01-29",
+"end": "2018-02-04",
+"label": "Jan. 29 – Feb. 4"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2018-02-05",
+"end": "2018-02-11",
+"label": "Feb. 5 – Feb. 11"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2018-02-26",
+"end": "2018-03-04",
+"label": "Feb. 26 – Mar. 4"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2018-03-05",
+"end": "2018-03-11",
+"label": "Mar. 5 – Mar. 11"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2018-03-12",
+"end": "2018-03-18",
+"label": "Mar. 12 – Mar. 18"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "LaMarcus Aldridge",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2018-03-19",
+"end": "2018-03-25",
+"label": "Mar. 19 – Mar. 25"
+},
+{
+"east": [
+{
+"player": "Victor Oladipo",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2018-03-26",
+"end": "2018-04-01",
+"label": "Mar. 26 – Apr. 1"
+},
+{
+"east": [
+{
+"player": "Ben Simmons",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2018-04-02",
+"end": "2018-04-08",
+"label": "Apr. 2 – Apr. 8"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2017-10",
+"2017-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2017-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2018-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"months": [
+"2018-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "LeBron James",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"months": [
+"2018-03",
+"2018-04"
+],
+"label": "March/April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Ben Simmons",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Kyle Kuzma",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2017-10",
+"2017-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Donovan Mitchell",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2017-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Ben Simmons",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Donovan Mitchell",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2018-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Ben Simmons",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Donovan Mitchell",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2018-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Ben Simmons",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Donovan Mitchell",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2018-03",
+"2018-04"
+],
+"label": "March/April"
+}
+]
+},
+"2018-19": {
+"week": [
+{
+"east": [
+{
+"player": "Kemba Walker",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2018-10-16",
+"end": "2018-10-21",
+"label": "Oct. 16 – Oct. 21"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2018-10-22",
+"end": "2018-10-28",
+"label": "Oct. 22 – Oct. 28"
+},
+{
+"east": [
+{
+"player": "Victor Oladipo",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2018-10-29",
+"end": "2018-11-04",
+"label": "Oct. 29 – Nov. 4"
+},
+{
+"east": [
+{
+"player": "Pascal Siakam",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "CJ McCollum",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2018-11-05",
+"end": "2018-11-11",
+"label": "Nov. 5 – Nov. 11"
+},
+{
+"east": [
+{
+"player": "Nikola Vučević",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2018-11-12",
+"end": "2018-11-18",
+"label": "Nov. 12 – Nov. 18"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Tobias Harris",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2018-11-19",
+"end": "2018-11-25",
+"label": "Nov. 19 – Nov. 25"
+},
+{
+"east": [
+{
+"player": "Kawhi Leonard",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Paul Millsap",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2018-11-26",
+"end": "2018-12-02",
+"label": "Nov. 26 – Dec. 2"
+},
+{
+"east": [
+{
+"player": "Bradley Beal",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2018-12-03",
+"end": "2018-12-09",
+"label": "Dec. 3 – Dec. 9"
+},
+{
+"east": [
+{
+"player": "Thaddeus Young",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2018-12-10",
+"end": "2018-12-16",
+"label": "Dec. 10 – Dec. 16"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Paul George",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2018-12-17",
+"end": "2018-12-23",
+"label": "Dec. 17 – Dec. 23"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2018-12-24",
+"end": "2018-12-30",
+"label": "Dec. 24 – Dec. 30"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2018-12-31",
+"end": "2019-01-06",
+"label": "Dec. 31 – Jan. 6"
+},
+{
+"east": [
+{
+"player": "Kawhi Leonard",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Donovan Mitchell",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2019-01-07",
+"end": "2019-01-13",
+"label": "Jan. 7 – Jan. 13"
+},
+{
+"east": [
+{
+"player": "D'Angelo Russell",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2019-01-14",
+"end": "2019-01-20",
+"label": "Jan. 14 – Jan. 20"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Paul George",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2019-01-21",
+"end": "2019-01-27",
+"label": "Jan. 21 – Jan. 27"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2019-01-28",
+"end": "2019-02-03",
+"label": "Jan. 28 – Feb. 3"
+},
+{
+"east": [
+{
+"player": "Bojan Bogdanović",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Paul George",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2019-02-04",
+"end": "2019-02-10",
+"label": "Feb. 4 – Feb. 10"
+},
+{
+"east": [
+{
+"player": "Ben Simmons",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Donovan Mitchell",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2019-02-25",
+"end": "2019-03-03",
+"label": "Feb. 25 – Mar. 3"
+},
+{
+"east": [
+{
+"player": "Andre Drummond",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Mike Conley Jr.",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2019-03-04",
+"end": "2019-03-10",
+"label": "Mar. 4 – Mar. 10"
+},
+{
+"east": [
+{
+"player": "Bradley Beal",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Rudy Gobert",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2019-03-11",
+"end": "2019-03-17",
+"label": "Mar. 11 – Mar. 17"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2019-03-18",
+"end": "2019-03-24",
+"label": "Mar. 18 – Mar. 24"
+},
+{
+"east": [
+{
+"player": "Andre Drummond",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2019-03-25",
+"end": "2019-03-31",
+"label": "Mar. 25 – Mar. 31"
+},
+{
+"east": [
+{
+"player": "Kemba Walker",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Russell Westbrook",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2019-04-01",
+"end": "2019-04-07",
+"label": "Apr. 1 – Apr. 7"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Tobias Harris",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"months": [
+"2018-10",
+"2018-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2018-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2019-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Paul George",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2019-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2019-03",
+"2019-04"
+],
+"label": "March/April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2018-10",
+"2018-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Kevin Knox II",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2018-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2019-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2019-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2019-03",
+"2019-04"
+],
+"label": "March/April"
+}
+]
+},
+"2019-20": {
+"week": [
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2019-10-22",
+"end": "2019-10-27",
+"label": "Oct. 22 – Oct. 27"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2019-10-28",
+"end": "2019-11-03",
+"label": "Oct. 28 – Nov. 3"
+},
+{
+"east": [
+{
+"player": "Pascal Siakam",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2019-11-04",
+"end": "2019-11-10",
+"label": "Nov. 4 – Nov. 10"
+},
+{
+"east": [
+{
+"player": "Nikola Vučević",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2019-11-11",
+"end": "2019-11-17",
+"label": "Nov. 11 – Nov. 17"
+},
+{
+"east": [
+{
+"player": "Spencer Dinwiddie",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2019-11-18",
+"end": "2019-11-24",
+"label": "Nov. 18 – Nov. 24"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Carmelo Anthony",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2019-11-25",
+"end": "2019-12-01",
+"label": "Nov. 25 – Dec. 1"
+},
+{
+"east": [
+{
+"player": "Jimmy Butler",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2019-12-02",
+"end": "2019-12-08",
+"label": "Dec. 2 – Dec. 8"
+},
+{
+"east": [
+{
+"player": "Bam Adebayo",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2019-12-09",
+"end": "2019-12-15",
+"label": "Dec. 9 – Dec. 15"
+},
+{
+"east": [
+{
+"player": "Kyle Lowry",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Dennis Schröder",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2019-12-16",
+"end": "2019-12-22",
+"label": "Dec. 16 – Dec. 22"
+},
+{
+"east": [
+{
+"player": "Jaylen Brown",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Brandon Ingram",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2019-12-23",
+"end": "2019-12-29",
+"label": "Dec. 23 – Dec. 29"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2019-12-30",
+"end": "2020-01-05",
+"label": "Dec. 30 – Jan. 5"
+},
+{
+"east": [
+{
+"player": "Josh Richardson",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "DeMar DeRozan",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2020-01-06",
+"end": "2020-01-12",
+"label": "Jan. 6 – Jan. 12"
+},
+{
+"east": [
+{
+"player": "Ben Simmons",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Kawhi Leonard",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2020-01-13",
+"end": "2020-01-19",
+"label": "Jan. 13 – Jan. 19"
+},
+{
+"east": [
+{
+"player": "Pascal Siakam",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2020-01-20",
+"end": "2020-01-26",
+"label": "Jan. 20 – Jan. 26"
+},
+{
+"east": [
+{
+"player": "Jaylen Brown",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2020-01-27",
+"end": "2020-02-02",
+"label": "Jan. 27 – Feb. 2"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2020-02-03",
+"end": "2020-02-09",
+"label": "Feb. 3 – Feb. 9"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Kristaps Porziņģis",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2020-02-24",
+"end": "2020-03-01",
+"label": "Feb. 24 – Mar. 1"
+},
+{
+"east": [
+{
+"player": "Norman Powell",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2020-03-02",
+"end": "2020-03-08",
+"label": "Mar. 2 – Mar. 8"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2019-10",
+"2019-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2019-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2020-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2020-02"
+],
+"label": "February"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Kendrick Nunn",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Ja Morant",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2019-10",
+"2019-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Kendrick Nunn",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Ja Morant",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2019-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Kendrick Nunn",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Ja Morant",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2020-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Coby White",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Zion Williamson",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"months": [
+"2020-02"
+],
+"label": "February"
+}
+]
+},
+"2020-21": {
+"week": [
+{
+"east": [
+{
+"player": "Domantas Sabonis",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Brandon Ingram",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2020-12-22",
+"end": "2020-12-27",
+"label": "Dec. 22 – Dec. 27"
+},
+{
+"east": [
+{
+"player": "Tobias Harris",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2020-12-28",
+"end": "2021-01-03",
+"label": "Dec. 28 – Jan. 3"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2021-01-04",
+"end": "2021-01-10",
+"label": "Jan. 4 – Jan. 10"
+},
+{
+"east": [
+{
+"player": "Kevin Durant",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2021-01-11",
+"end": "2021-01-17",
+"label": "Jan. 11 – Jan. 17"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2021-01-18",
+"end": "2021-01-24",
+"label": "Jan. 18 – Jan. 24"
+},
+{
+"east": [
+{
+"player": "James Harden",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2021-01-25",
+"end": "2021-01-31",
+"label": "Jan. 25 – Jan. 31"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "De'Aaron Fox",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2021-02-01",
+"end": "2021-02-07",
+"label": "Feb. 1 – Feb. 7"
+},
+{
+"east": [
+{
+"player": "Saddiq Bey",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2021-02-08",
+"end": "2021-02-14",
+"label": "Feb. 8 – Feb. 14"
+},
+{
+"east": [
+{
+"player": "James Harden",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2021-02-15",
+"end": "2021-02-21",
+"label": "Feb. 15 – Feb. 21"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2021-02-22",
+"end": "2021-02-28",
+"label": "Feb. 22 – Feb. 28"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2021-03-15",
+"end": "2021-03-21",
+"label": "Mar. 15 – Mar. 21"
+},
+{
+"east": [
+{
+"player": "Terry Rozier",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "De'Aaron Fox",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2021-03-22",
+"end": "2021-03-28",
+"label": "Mar. 22 – Mar. 28"
+},
+{
+"east": [
+{
+"player": "Jrue Holiday",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2021-03-29",
+"end": "2021-04-04",
+"label": "Mar. 29 – Apr. 4"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Paul George",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2021-04-05",
+"end": "2021-04-11",
+"label": "Apr. 5 – Apr. 11"
+},
+{
+"east": [
+{
+"player": "Julius Randle",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2021-04-12",
+"end": "2021-04-18",
+"label": "Apr. 12 – Apr. 18"
+},
+{
+"east": [
+{
+"player": "Bradley Beal",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2021-04-19",
+"end": "2021-04-25",
+"label": "Apr. 19 – Apr. 25"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2021-04-26",
+"end": "2021-05-02",
+"label": "Apr. 26 – May 2"
+},
+{
+"east": [
+{
+"player": "Russell Westbrook",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Bojan Bogdanović",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2021-05-03",
+"end": "2021-05-09",
+"label": "May 3 – May 9"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2021-05-10",
+"end": "2021-05-16",
+"label": "May 10 – May 16"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2020-12",
+"2021-01"
+],
+"label": "December/January"
+},
+{
+"east": [
+{
+"player": "James Harden",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2021-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "James Harden",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2021-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Julius Randle",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2021-04"
+],
+"label": "April"
+},
+{
+"east": [
+{
+"player": "Russell Westbrook",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2021-05"
+],
+"label": "May"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "LaMelo Ball",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Tyrese Haliburton",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2020-12",
+"2021-01"
+],
+"label": "December/January"
+},
+{
+"east": [
+{
+"player": "LaMelo Ball",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Tyrese Haliburton",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2021-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "LaMelo Ball",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Anthony Edwards",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2021-03"
+],
+"label": "March"
+},
+{
+"east": [
+{
+"player": "Malachi Flynn",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Anthony Edwards",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2021-04"
+],
+"label": "April"
+},
+{
+"east": [
+{
+"player": "R. J. Hampton",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Anthony Edwards",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"months": [
+"2021-05"
+],
+"label": "May"
+}
+]
+},
+"2021-22": {
+"week": [
+{
+"east": [
+{
+"player": "Miles Bridges",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2021-10-19",
+"end": "2021-10-24",
+"label": "Oct. 19 – Oct. 24"
+},
+{
+"east": [
+{
+"player": "Jimmy Butler",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Rudy Gobert",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2021-10-25",
+"end": "2021-10-31",
+"label": "Oct. 25 – Oct. 31"
+},
+{
+"east": [
+{
+"player": "Jarrett Allen",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Paul George",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2021-11-01",
+"end": "2021-11-07",
+"label": "Nov. 1 – Nov. 7"
+},
+{
+"east": [
+{
+"player": "Kevin Durant",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2021-11-08",
+"end": "2021-11-14",
+"label": "Nov. 8 – Nov. 14"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2021-11-15",
+"end": "2021-11-21",
+"label": "Nov. 15 – Nov. 21"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2021-11-22",
+"end": "2021-11-28",
+"label": "Nov. 22 – Nov. 28"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Donovan Mitchell",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2021-11-29",
+"end": "2021-12-05",
+"label": "Nov. 29 – Dec. 5"
+},
+{
+"east": [
+{
+"player": "Domantas Sabonis",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2021-12-06",
+"end": "2021-12-12",
+"label": "Dec. 6 – Dec. 12"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2021-12-13",
+"end": "2021-12-19",
+"label": "Dec. 13 – Dec. 19"
+},
+{
+"east": [
+{
+"player": "Kemba Walker",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2021-12-20",
+"end": "2021-12-26",
+"label": "Dec. 20 – Dec. 26"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Ja Morant",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2021-12-27",
+"end": "2022-01-02",
+"label": "Dec. 27 – Jan. 2"
+},
+{
+"east": [
+{
+"player": "Fred VanVleet",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Ja Morant",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2022-01-03",
+"end": "2022-01-09",
+"label": "Jan. 3 – Jan. 9"
+},
+{
+"east": [
+{
+"player": "Darius Garland",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2022-01-10",
+"end": "2022-01-16",
+"label": "Jan. 10 – Jan. 16"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2022-01-17",
+"end": "2022-01-23",
+"label": "Jan. 17 – Jan. 23"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Chris Paul",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2022-01-24",
+"end": "2022-01-30",
+"label": "Jan. 24 – Jan. 30"
+},
+{
+"east": [
+{
+"player": "Pascal Siakam",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Brandon Ingram",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2022-01-31",
+"end": "2022-02-06",
+"label": "Jan. 31 – Feb. 6"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2022-02-07",
+"end": "2022-02-13",
+"label": "Feb. 7 – Feb. 13"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2022-02-28",
+"end": "2022-03-06",
+"label": "Feb. 28 – Mar. 6"
+},
+{
+"east": [
+{
+"player": "Kevin Durant",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2022-03-07",
+"end": "2022-03-13",
+"label": "Mar. 7 – Mar. 13"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Karl-Anthony Towns",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2022-03-14",
+"end": "2022-03-20",
+"label": "Mar. 14 – Mar. 20"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2022-03-21",
+"end": "2022-03-27",
+"label": "Mar. 21 – Mar. 27"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2022-03-28",
+"end": "2022-04-03",
+"label": "Mar. 28 – Apr. 3"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2022-04-04",
+"end": "2022-04-10",
+"label": "Apr. 4 – Apr. 10"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Kevin Durant",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2021-10",
+"2021-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Donovan Mitchell",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2021-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2022-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2022-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2022-03",
+"2022-04"
+],
+"label": "March/April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Evan Mobley",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Josh Giddey",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2021-10",
+"2021-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Franz Wagner",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Josh Giddey",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2021-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Cade Cunningham",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Josh Giddey",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2022-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Scottie Barnes",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Josh Giddey",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2022-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Scottie Barnes",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Jalen Green",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2022-03",
+"2022-04"
+],
+"label": "March/April"
+}
+]
+},
+"2022-23": {
+"week": [
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2022-10-18",
+"end": "2022-10-23",
+"label": "Oct. 18 – Oct. 23"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2022-10-24",
+"end": "2022-10-30",
+"label": "Oct. 24 – Oct. 30"
+},
+{
+"east": [
+{
+"player": "Kevin Durant",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Paul George",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2022-10-31",
+"end": "2022-11-06",
+"label": "Oct. 31 – Nov. 6"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2022-11-07",
+"end": "2022-11-13",
+"label": "Nov. 7 – Nov. 13"
+},
+{
+"east": [
+{
+"player": "Tyrese Haliburton",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "De'Aaron Fox",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2022-11-14",
+"end": "2022-11-20",
+"label": "Nov. 14 – Nov. 20"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Deandre Ayton",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2022-11-21",
+"end": "2022-11-27",
+"label": "Nov. 21 – Nov. 27"
+},
+{
+"east": [
+{
+"player": "Kevin Durant",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2022-11-28",
+"end": "2022-12-04",
+"label": "Nov. 28 – Dec. 4"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Zion Williamson",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2022-12-05",
+"end": "2022-12-11",
+"label": "Dec. 5 – Dec. 11"
+},
+{
+"east": [
+{
+"player": "Donovan Mitchell",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2022-12-12",
+"end": "2022-12-18",
+"label": "Dec. 12 – Dec. 18"
+},
+{
+"east": [
+{
+"player": "Pascal Siakam",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2022-12-19",
+"end": "2022-12-25",
+"label": "Dec. 19 – Dec. 25"
+},
+{
+"east": [
+{
+"player": "Kristaps Porziņģis",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2022-12-26",
+"end": "2023-01-01",
+"label": "Dec. 26 – Jan. 1"
+},
+{
+"east": [
+{
+"player": "Donovan Mitchell",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2023-01-02",
+"end": "2023-01-08",
+"label": "Jan. 2 – Jan. 8"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Domantas Sabonis",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2023-01-09",
+"end": "2023-01-15",
+"label": "Jan. 9 – Jan. 15"
+},
+{
+"east": [
+{
+"player": "Jrue Holiday",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2023-01-16",
+"end": "2023-01-22",
+"label": "Jan. 16 – Jan. 22"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2023-01-23",
+"end": "2023-01-29",
+"label": "Jan. 23 – Jan. 29"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2023-01-30",
+"end": "2023-02-05",
+"label": "Jan. 30 – Feb. 5"
+},
+{
+"east": [
+{
+"player": "Derrick White",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2023-02-06",
+"end": "2023-02-12",
+"label": "Feb. 6 – Feb. 12"
+},
+{
+"east": [
+{
+"player": "Julius Randle",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2023-02-27",
+"end": "2023-03-05",
+"label": "Feb. 27 – Mar. 5"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Domantas Sabonis",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2023-03-06",
+"end": "2023-03-12",
+"label": "Mar. 6 – Mar. 12"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Domantas Sabonis",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2023-03-13",
+"end": "2023-03-19",
+"label": "Mar. 13 – Mar. 19"
+},
+{
+"east": [
+{
+"player": "Jaylen Brown",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Brandon Ingram",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"start": "2023-03-20",
+"end": "2023-03-26",
+"label": "Mar. 20 – Mar. 26"
+},
+{
+"east": [
+{
+"player": "Mikal Bridges",
+"team": "Brooklyn Nets"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2023-03-27",
+"end": "2023-04-02",
+"label": "Mar. 27 – Apr. 2"
+},
+{
+"east": [
+{
+"player": "Bobby Portis",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Kawhi Leonard",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2023-04-03",
+"end": "2023-04-09",
+"label": "Apr. 3 – Apr. 9"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2022-10",
+"2022-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2022-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2023-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2023-02"
+],
+"label": "February"
+},
+{
+"east": [],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2023-03",
+"2023-04"
+],
+"label": "March/April"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Bennedict Mathurin",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Jalen Williams",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2022-10",
+"2022-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Paolo Banchero",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Keegan Murray",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2022-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Paolo Banchero",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Keegan Murray",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2023-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Paolo Banchero",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Walker Kessler",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2023-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Paolo Banchero",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Jalen Williams",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2023-03",
+"2023-04"
+],
+"label": "March/April"
+}
+]
+},
+"2023-24": {
+"week": [
+{
+"east": [
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2023-10-24",
+"end": "2023-10-29",
+"label": "Oct. 24 – Oct. 29"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Stephen Curry",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"start": "2023-10-30",
+"end": "2023-11-05",
+"label": "Oct. 30 – Nov. 5"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Anthony Edwards",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2023-11-06",
+"end": "2023-11-12",
+"label": "Nov. 6 – Nov. 12"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "De'Aaron Fox",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2023-11-13",
+"end": "2023-11-19",
+"label": "Nov. 13 – Nov. 19"
+},
+{
+"east": [
+{
+"player": "Paolo Banchero",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2023-11-20",
+"end": "2023-11-26",
+"label": "Nov. 20 – Nov. 26"
+},
+{
+"east": [
+{
+"player": "Julius Randle",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "De'Aaron Fox",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2023-11-27",
+"end": "2023-12-03",
+"label": "Nov. 27 – Dec. 3"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2023-12-11",
+"end": "2023-12-17",
+"label": "Dec. 11 – Dec. 17"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Ja Morant",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2023-12-18",
+"end": "2023-12-24",
+"label": "Dec. 18 – Dec. 24"
+},
+{
+"east": [
+{
+"player": "Tyrese Haliburton",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2023-12-25",
+"end": "2023-12-31",
+"label": "Dec. 25 – Dec. 31"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Alperen Şengün",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2024-01-01",
+"end": "2024-01-07",
+"label": "Jan. 1 – Jan. 7"
+},
+{
+"east": [
+{
+"player": "Bam Adebayo",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Lauri Markkanen",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"start": "2024-01-08",
+"end": "2024-01-14",
+"label": "Jan. 8 – Jan. 14"
+},
+{
+"east": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2024-01-15",
+"end": "2024-01-21",
+"label": "Jan. 15 – Jan. 21"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2024-01-22",
+"end": "2024-01-28",
+"label": "Jan. 22 – Jan. 28"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Kawhi Leonard",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2024-01-29",
+"end": "2024-02-04",
+"label": "Jan. 29 – Feb. 4"
+},
+{
+"east": [
+{
+"player": "Donovan Mitchell",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2024-02-05",
+"end": "2024-02-11",
+"label": "Feb. 5 – Feb. 11"
+},
+{
+"east": [
+{
+"player": "Jaylen Brown",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2024-02-26",
+"end": "2024-03-03",
+"label": "Feb. 26 – Mar. 3"
+},
+{
+"east": [
+{
+"player": "DeMar DeRozan",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2024-03-04",
+"end": "2024-03-10",
+"label": "Mar. 4 – Mar. 10"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Jalen Green",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2024-03-11",
+"end": "2024-03-17",
+"label": "Mar. 11 – Mar. 17"
+},
+{
+"east": [
+{
+"player": "Derrick White",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2024-03-18",
+"end": "2024-03-24",
+"label": "Mar. 18 – Mar. 24"
+},
+{
+"east": [
+{
+"player": "Dejounte Murray",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2024-03-25",
+"end": "2024-03-31",
+"label": "Mar. 25 – Mar. 31"
+},
+{
+"east": [
+{
+"player": "Kristaps Porziņģis",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Kyrie Irving",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2024-04-01",
+"end": "2024-04-07",
+"label": "Apr. 1 – Apr. 7"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2024-04-08",
+"end": "2024-04-14",
+"label": "Apr. 8 – Apr. 14"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2023-10",
+"2023-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2023-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Donovan Mitchell",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"months": [
+"2024-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2024-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2024-03"
+],
+"label": "March"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Jaime Jaquez Jr.",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Chet Holmgren",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2023-10",
+"2023-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Jaime Jaquez Jr.",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Chet Holmgren",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2023-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Brandon Miller",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2024-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Brandon Miller",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2024-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Brandon Miller",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2024-03"
+],
+"label": "March"
+}
+]
+},
+"2024-25": {
+"week": [
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Anthony Davis",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2024-10-22",
+"end": "2024-10-27",
+"label": "Oct. 22 – Oct. 27"
+},
+{
+"east": [
+{
+"player": "Donovan Mitchell",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2024-10-28",
+"end": "2024-11-03",
+"label": "Oct. 28 – Nov. 3"
+},
+{
+"east": [
+{
+"player": "Darius Garland",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2024-11-04",
+"end": "2024-11-10",
+"label": "Nov. 4 – Nov. 10"
+},
+{
+"east": [
+{
+"player": "Franz Wagner",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "De'Aaron Fox",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2024-11-11",
+"end": "2024-11-17",
+"label": "Nov. 11 – Nov. 17"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Harrison Barnes",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2024-11-18",
+"end": "2024-11-24",
+"label": "Nov. 18 – Nov. 24"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Alperen Şengün",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2024-11-25",
+"end": "2024-12-01",
+"label": "Nov. 25 – Dec. 1"
+},
+{
+"east": [
+{
+"player": "Tyler Herro",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"start": "2024-12-02",
+"end": "2024-12-08",
+"label": "Dec. 2 – Dec. 8"
+},
+{
+"east": [
+{
+"player": "Cade Cunningham",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2024-12-16",
+"end": "2024-12-22",
+"label": "Dec. 16 – Dec. 22"
+},
+{
+"east": [
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2024-12-23",
+"end": "2024-12-29",
+"label": "Dec. 23 – Dec. 29"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2024-12-30",
+"end": "2025-01-05",
+"label": "Dec. 30 – Jan. 5"
+},
+{
+"east": [
+{
+"player": "Darius Garland",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Domantas Sabonis",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2025-01-06",
+"end": "2025-01-12",
+"label": "Jan. 6 – Jan. 12"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Jalen Green",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2025-01-13",
+"end": "2025-01-19",
+"label": "Jan. 13 – Jan. 19"
+},
+{
+"east": [
+{
+"player": "Scottie Barnes",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Jaren Jackson Jr.",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2025-01-20",
+"end": "2025-01-26",
+"label": "Jan. 20 – Jan. 26"
+},
+{
+"east": [
+{
+"player": "Donovan Mitchell",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2025-01-27",
+"end": "2025-02-02",
+"label": "Jan. 27 – Feb. 2"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2025-02-03",
+"end": "2025-02-09",
+"label": "Feb. 3 – Feb. 9"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Zach LaVine",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"start": "2025-02-24",
+"end": "2025-03-02",
+"label": "Feb. 24 – Mar. 2"
+},
+{
+"east": [
+{
+"player": "Trae Young",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2025-03-03",
+"end": "2025-03-09",
+"label": "Mar. 3 – Mar. 9"
+},
+{
+"east": [
+{
+"player": "Coby White",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Anthony Edwards",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2025-03-10",
+"end": "2025-03-16",
+"label": "Mar. 10 – Mar. 16"
+},
+{
+"east": [
+{
+"player": "Coby White",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Kevin Durant",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2025-03-17",
+"end": "2025-03-23",
+"label": "Mar. 17 – Mar. 23"
+},
+{
+"east": [
+{
+"player": "Paolo Banchero",
+"team": "Orlando Magic"
+}
+],
+"west": [
+{
+"player": "Jalen Green",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"start": "2025-03-24",
+"end": "2025-03-30",
+"label": "Mar. 24 – Mar. 30"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Kawhi Leonard",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2025-03-31",
+"end": "2025-04-06",
+"label": "Mar. 31 – Apr. 6"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "James Harden",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2025-04-07",
+"end": "2025-04-13",
+"label": "Apr. 7 – Apr. 13"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2024-10",
+"2024-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Karl-Anthony Towns",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2024-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2025-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Donovan Mitchell",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2025-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Coby White",
+"team": "Chicago Bulls"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2025-03"
+],
+"label": "March"
+}
+],
+"defense": [
+{
+"east": [
+{
+"player": "Dyson Daniels",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2024-10",
+"2024-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Evan Mobley",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Jaren Jackson Jr.",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2024-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Andrew Nembhard",
+"team": "Indiana Pacers"
+}
+],
+"west": [
+{
+"player": "Amen Thompson",
+"team": "Houston Rockets"
+}
+],
+"other": [],
+"months": [
+"2025-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Evan Mobley",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Toumani Camara",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"months": [
+"2025-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Dyson Daniels",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Draymond Green",
+"team": "Golden State Warriors"
+}
+],
+"other": [],
+"months": [
+"2025-03"
+],
+"label": "March"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Jared McCain",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Jaylen Wells",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"months": [
+"2024-10",
+"2024-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Alex Sarr",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Yves Missi",
+"team": "New Orleans Pelicans"
+}
+],
+"other": [],
+"months": [
+"2024-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Kel'el Ware",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Stephon Castle",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2025-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Zaccharie Risacher",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Isaiah Collier",
+"team": "Utah Jazz"
+}
+],
+"other": [],
+"months": [
+"2025-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Zaccharie Risacher",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Stephon Castle",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2025-03"
+],
+"label": "March"
+}
+]
+},
+"2025-26": {
+"week": [
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Milwaukee Bucks"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2025-10-21",
+"end": "2025-10-26",
+"label": "Oct. 21 – Oct. 26"
+},
+{
+"east": [
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2025-10-27",
+"end": "2025-11-02",
+"label": "Oct. 27 – Nov. 2"
+},
+{
+"east": [
+{
+"player": "Cade Cunningham",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2025-11-03",
+"end": "2025-11-09",
+"label": "Nov. 3 – Nov. 9"
+},
+{
+"east": [
+{
+"player": "Jalen Johnson",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2025-11-10",
+"end": "2025-11-16",
+"label": "Nov. 10 – Nov. 16"
+},
+{
+"east": [
+{
+"player": "Donovan Mitchell",
+"team": "Cleveland Cavaliers"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2025-11-17",
+"end": "2025-11-23",
+"label": "Nov. 17 – Nov. 23"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2025-11-24",
+"end": "2025-11-30",
+"label": "Nov. 24 – Nov. 30"
+},
+{
+"east": [
+{
+"player": "Jaylen Brown",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Jamal Murray",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2025-12-01",
+"end": "2025-12-07",
+"label": "Dec. 1 – Dec. 7"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Jaren Jackson Jr.",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2025-12-15",
+"end": "2025-12-21",
+"label": "Dec. 15 – Dec. 21"
+},
+{
+"east": [
+{
+"player": "Jaylen Brown",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Kawhi Leonard",
+"team": "Los Angeles Clippers"
+}
+],
+"other": [],
+"start": "2025-12-22",
+"end": "2025-12-28",
+"label": "Dec. 22 – Dec. 28"
+},
+{
+"east": [
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Deni Avdija",
+"team": "Portland Trail Blazers"
+}
+],
+"other": [],
+"start": "2025-12-29",
+"end": "2026-01-04",
+"label": "Dec. 29 – Jan. 4"
+},
+{
+"east": [
+{
+"player": "Scottie Barnes",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Peyton Watson",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2026-01-05",
+"end": "2026-01-11",
+"label": "Jan. 5 – Jan. 11"
+},
+{
+"east": [
+{
+"player": "Bam Adebayo",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2026-01-12",
+"end": "2026-01-18",
+"label": "Jan. 12 – Jan. 18"
+},
+{
+"east": [
+{
+"player": "Immanuel Quickley",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2026-01-19",
+"end": "2026-01-25",
+"label": "Jan. 19 – Jan. 25"
+},
+{
+"east": [
+{
+"player": "Brandon Miller",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Dillon Brooks",
+"team": "Phoenix Suns"
+}
+],
+"other": [],
+"start": "2026-01-26",
+"end": "2026-02-01",
+"label": "Jan. 26 – Feb. 1"
+},
+{
+"east": [
+{
+"player": "Jalen Johnson",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Stephon Castle",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2026-02-02",
+"end": "2026-02-08",
+"label": "Feb. 2 – Feb. 8"
+},
+{
+"east": [
+{
+"player": "Jalen Duren",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Anthony Edwards",
+"team": "Minnesota Timberwolves"
+}
+],
+"other": [],
+"start": "2026-02-23",
+"end": "2026-03-01",
+"label": "Feb. 23 – Mar. 1"
+},
+{
+"east": [
+{
+"player": "Tyler Herro",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2026-03-02",
+"end": "2026-03-08",
+"label": "Mar. 2 – Mar. 8"
+},
+{
+"east": [
+{
+"player": "Bam Adebayo",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2026-03-09",
+"end": "2026-03-15",
+"label": "Mar. 9 – Mar. 15"
+},
+{
+"east": [
+{
+"player": "LaMelo Ball",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2026-03-16",
+"end": "2026-03-22",
+"label": "Mar. 16 – Mar. 22"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2026-03-23",
+"end": "2026-03-29",
+"label": "Mar. 23 – Mar. 29"
+},
+{
+"east": [
+{
+"player": "Jaylen Brown",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"start": "2026-03-30",
+"end": "2026-04-05",
+"label": "Mar. 30 – Apr. 5"
+},
+{
+"east": [
+{
+"player": "Brandon Ingram",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "LeBron James",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2026-04-06",
+"end": "2026-04-12",
+"label": "Apr. 6 – Apr. 12"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Cade Cunningham",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"months": [
+"2025-10",
+"2025-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2025-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Jaylen Brown",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2026-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Cade Cunningham",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2026-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Jalen Johnson",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"months": [
+"2026-03"
+],
+"label": "March"
+}
+],
+"defense": [
+{
+"east": [
+{
+"player": "Scottie Barnes",
+"team": "Toronto Raptors"
+}
+],
+"west": [
+{
+"player": "Cason Wallace",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2025-10",
+"2025-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Isaiah Stewart",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Chet Holmgren",
+"team": "Oklahoma City Thunder"
+}
+],
+"other": [],
+"months": [
+"2025-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Ausar Thompson",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2026-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Derrick White",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2026-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "Ausar Thompson",
+"team": "Detroit Pistons"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2026-03"
+],
+"label": "March"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "Kon Knueppel",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Cooper Flagg",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2025-10",
+"2025-11"
+],
+"label": "October/November"
+},
+{
+"east": [
+{
+"player": "Kon Knueppel",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Cooper Flagg",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2025-12"
+],
+"label": "December"
+},
+{
+"east": [
+{
+"player": "Kon Knueppel",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Cooper Flagg",
+"team": "Dallas Mavericks"
+}
+],
+"other": [],
+"months": [
+"2026-01"
+],
+"label": "January"
+},
+{
+"east": [
+{
+"player": "Kon Knueppel",
+"team": "Charlotte Hornets"
+}
+],
+"west": [
+{
+"player": "Dylan Harper",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2026-02"
+],
+"label": "February"
+},
+{
+"east": [
+{
+"player": "V. J. Edgecombe",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Maxime Raynaud",
+"team": "Sacramento Kings"
+}
+],
+"other": [],
+"months": [
+"2026-03"
+],
+"label": "March"
+}
+]
+},
+"2026-27": {
+"week": [
+{
+"east": [
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers"
+}
+],
+"west": [
+{
+"player": "Ty Jerome",
+"team": "Memphis Grizzlies"
+}
+],
+"other": [],
+"start": "2026-10-20",
+"end": "2026-10-25",
+"label": "Oct. 20 – Oct. 25"
+},
+{
+"east": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2026-10-26",
+"end": "2026-11-01",
+"label": "Oct. 26 – Nov. 1"
+},
+{
+"east": [
+{
+"player": "Jalen Brunson",
+"team": "New York Knicks"
+}
+],
+"west": [
+{
+"player": "Luka Dončić",
+"team": "Los Angeles Lakers"
+}
+],
+"other": [],
+"start": "2026-11-02",
+"end": "2026-11-08",
+"label": "Nov. 2 – Nov. 8"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2026-11-09",
+"end": "2026-11-15",
+"label": "Nov. 9 – Nov. 15"
+},
+{
+"east": [
+{
+"player": "Anthony Davis",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Nikola Jokić",
+"team": "Denver Nuggets"
+}
+],
+"other": [],
+"start": "2026-11-16",
+"end": "2026-11-22",
+"label": "Nov. 16 – Nov. 22"
+},
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": "Miami Heat"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"start": "2026-11-23",
+"end": "2026-11-29",
+"label": "Nov. 23 – Nov. 29"
+}
+],
+"month": [
+{
+"east": [
+{
+"player": "Giannis Antetokounmpo",
+"team": ""
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": ""
+}
+],
+"other": [],
+"months": [
+"2026-10",
+"2026-11"
+],
+"label": "October/November"
+}
+]
+}
+},
+"updated": {
+"2001-02": "2026-12-01",
+"2002-03": "2026-12-01",
+"2003-04": "2026-12-01",
+"2004-05": "2026-12-01",
+"2005-06": "2026-12-01",
+"2006-07": "2026-12-01",
+"2007-08": "2026-12-01",
+"2008-09": "2026-12-01",
+"2009-10": "2026-12-01",
+"2010-11": "2026-12-01",
+"2011-12": "2026-12-01",
+"2012-13": "2026-12-01",
+"2013-14": "2026-12-01",
+"2014-15": "2026-12-01",
+"2015-16": "2026-12-01",
+"2016-17": "2026-12-01",
+"2017-18": "2026-12-01",
+"2018-19": "2026-12-01",
+"2019-20": "2026-12-01",
+"2020-21": "2026-12-01",
+"2021-22": "2026-12-01",
+"2022-23": "2026-12-01",
+"2023-24": "2026-12-01",
+"2024-25": "2026-12-01",
+"2025-26": "2026-12-01",
+"2026-27": "2026-12-01"
+},
+"hash": {
+"2001-02": "3f577c4b053d7837",
+"2002-03": "3f190fbe468d949a",
+"2003-04": "24c22ef74242c800",
+"2004-05": "b1331109618648d2",
+"2005-06": "af1c106cfcf74ff3",
+"2006-07": "451376cf70e2f83d",
+"2007-08": "2b100d3f5a5236b8",
+"2008-09": "687bbc8009f81352",
+"2009-10": "766c6397913be122",
+"2010-11": "287fd89516b9884b",
+"2011-12": "24af4caa47d3d7a3",
+"2012-13": "6a101724d43c0077",
+"2013-14": "234c78ca5b80aab8",
+"2014-15": "8a985e5ace167989",
+"2015-16": "fa188c73023f20f5",
+"2016-17": "1509023fcda1e581",
+"2017-18": "0689a8741f91006a",
+"2018-19": "7153aabba10225ed",
+"2019-20": "fb506e8c8a2896ec",
+"2020-21": "a2be82a2a38d9d60",
+"2021-22": "01600d587416ce23",
+"2022-23": "c8547774128c4f43",
+"2023-24": "4e187bce9e5c199c",
+"2024-25": "924535db7bb2eae9",
+"2025-26": "83fa17ed6562341f",
+"2026-27": "4c684927396395d5"
+}
+}

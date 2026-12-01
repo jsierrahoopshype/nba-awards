@@ -32,6 +32,15 @@ ALIASES = {
     # Wikipedia spellings (1983-84 to 2000-01 weekly tables)
     "bobby hansen": "bob hansen",
     "clifford r robinson": "clifford robinson",
+    # Wikipedia spellings (2001-02 on, dated weekly / monthly tables)
+    "dennis schroder": "dennis schroeder",
+    "hedo turkoglu": "hidayet turkoglu",
+    "j r smith": "smith",                # the key "JR Smith" already gets (the Jr rule drops "jr")
+    "kevin knox ii": "kevin knox",
+    "o j mayo": "oj mayo",
+    "peja stojakovic": "predrag stojakovic",
+    "r j hampton": "rj hampton",
+    "v j edgecombe": "vj edgecombe",
 }
 
 _JR = re.compile(r"\b(jr|jnr)\b\.?", re.I)

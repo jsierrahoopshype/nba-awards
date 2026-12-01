@@ -2,8 +2,9 @@ name: nightly-rebuild
 
 # Re-downloads awards.json and awardVotes.json (plus the roster, headshot and
 # player-season team files the build matches names and teams with) from
-# jsierrahoopshype/nba-player-data, rebuilds docs/, runs the tests and commits
-# only when the built site changed. No secrets or tokens beyond the default
+# jsierrahoopshype/nba-player-data, refreshes the current season's dated weekly /
+# monthly winners (Wikipedia) and stat lines (aderoa/nba-boxscores), rebuilds docs/,
+# runs the tests and commits only when the built site changed. No secrets or tokens beyond the default
 # GITHUB_TOKEN.
 on:
   schedule:
@@ -30,6 +31,21 @@ jobs:
 
       - name: Download sources (one retry)
         run: python scripts/fetch_sources.py || { sleep 30; python scripts/fetch_sources.py; }
+
+      # Current season only: dated weekly / monthly winners (Wikipedia) and box scores
+      # (aderoa/nba-boxscores). Either source being down never stops the rebuild.
+      - name: Current-season weekly and monthly dates (Wikipedia)
+        continue-on-error: true
+        run: |
+          python scripts/fetch_wikipedia_modern.py cache/wiki current
+          python scripts/parse_wikipedia_modern.py cache/wiki
+
+      - name: Current-season stat lines (box scores)
+        continue-on-error: true
+        run: |
+          Y=$(python -c "from datetime import date; t=date.today(); print(t.year + 1 if t.month >= 8 else t.year)")
+          python scripts/fetch_boxscores.py cache/boxscores $((Y - 1)) $Y
+          python scripts/stats.py cache/boxscores
 
       - name: Build site
         run: python scripts/build.py

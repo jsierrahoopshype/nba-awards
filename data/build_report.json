@@ -4,7 +4,9 @@
   "season": 81,
   "player_indexed": 972,
   "player_noindex": 331,
-  "sitemap_urls": 1092
+  "team": 44,
+  "hubs": 6,
+  "sitemap_urls": 1139
  },
  "names": {
   "distinct_players": 1303,
@@ -86,9 +88,138 @@
    "month": 6
   }
  },
+ "modern_wikipedia_seasons": {
+  "2001-02": {
+   "month": 6,
+   "rookie": 6
+  },
+  "2002-03": {
+   "month": 6,
+   "rookie": 6
+  },
+  "2003-04": {
+   "month": 6,
+   "rookie": 6
+  },
+  "2004-05": {
+   "month": 6,
+   "rookie": 6
+  },
+  "2005-06": {
+   "month": 6,
+   "rookie": 6
+  },
+  "2006-07": {
+   "month": 6,
+   "rookie": 6
+  },
+  "2007-08": {
+   "week": 23,
+   "month": 6,
+   "rookie": 6
+  },
+  "2008-09": {
+   "week": 23,
+   "month": 6,
+   "rookie": 6
+  },
+  "2009-10": {
+   "week": 23,
+   "month": 6,
+   "rookie": 6
+  },
+  "2010-11": {
+   "week": 23,
+   "month": 6,
+   "rookie": 6
+  },
+  "2011-12": {
+   "week": 16,
+   "month": 4,
+   "rookie": 4
+  },
+  "2012-13": {
+   "week": 23,
+   "month": 6,
+   "rookie": 6
+  },
+  "2013-14": {
+   "week": 23,
+   "month": 6,
+   "rookie": 6
+  },
+  "2014-15": {
+   "week": 22,
+   "month": 6,
+   "rookie": 6
+  },
+  "2015-16": {
+   "week": 22,
+   "month": 6,
+   "rookie": 6
+  },
+  "2016-17": {
+   "week": 22,
+   "month": 6,
+   "rookie": 6
+  },
+  "2017-18": {
+   "week": 23,
+   "month": 5,
+   "rookie": 5
+  },
+  "2018-19": {
+   "week": 23,
+   "month": 5,
+   "rookie": 5
+  },
+  "2019-20": {
+   "week": 18,
+   "month": 4,
+   "rookie": 4
+  },
+  "2020-21": {
+   "week": 19,
+   "month": 5,
+   "rookie": 5
+  },
+  "2021-22": {
+   "week": 23,
+   "month": 5,
+   "rookie": 5
+  },
+  "2022-23": {
+   "week": 23,
+   "month": 5,
+   "rookie": 5
+  },
+  "2023-24": {
+   "week": 22,
+   "month": 5,
+   "rookie": 5
+  },
+  "2024-25": {
+   "week": 22,
+   "month": 5,
+   "defense": 5,
+   "rookie": 5
+  },
+  "2025-26": {
+   "week": 22,
+   "month": 5,
+   "defense": 5,
+   "rookie": 5
+  },
+  "2026-27": {
+   "week": 6,
+   "month": 1
+  }
+ },
  "notes": [
-  "Hustle Award 2021-22: winner taken from awardVotes.json (missing in awards.json)"
+  "Player of the Month 2014-15: Wikipedia lists 12, awards.json 16; kept awards.json (undated)",
+  "Player of the Month 2022-23: Wikipedia lists 9, awards.json 10; kept awards.json (undated)",
+  "Rookie of the Month 2011-12: Wikipedia lists 7, awards.json 8; kept awards.json (undated)"
  ],
- "team_corrections_count": 3125,
+ "team_corrections_count": 2312,
  "team_unverified_hidden": 3
 }

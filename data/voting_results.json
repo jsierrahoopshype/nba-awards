@@ -1,0 +1,18 @@
+{
+ "note": "Official NBA voting results pages (full ballots), keyed by season end year. Each link checked by hand (HTTP 200) on 2026-12-02.",
+ "links": {
+  "2014": "https://official.nba.com/2014-nba-year-annual-award-voting-results/",
+  "2015": "https://official.nba.com/2015-nba-year-annual-award-voting-results/",
+  "2016": "https://official.nba.com/2015-16-nba-annual-award-voting-results/",
+  "2017": "https://official.nba.com/2016-17-nba-annual-award-voting-results/",
+  "2018": "https://pr.nba.com/voting-results-2017-18-nba-regular-season-awards/",
+  "2019": "https://pr.nba.com/voting-results-2018-19-nba-regular-season-awards/",
+  "2020": "https://pr.nba.com/voting-results-2019-20-nba-regular-season-awards/",
+  "2021": "https://pr.nba.com/voting-results-2020-21-nba-regular-season-awards/",
+  "2022": "https://pr.nba.com/voting-results-2021-22-nba-regular-season-awards/",
+  "2023": "https://pr.nba.com/voting-results-2022-23-nba-regular-season-awards/",
+  "2024": "https://pr.nba.com/voting-results-2023-24-nba-regular-season-awards/",
+  "2025": "https://pr.nba.com/voting-results-2024-25-nba-regular-season-awards/",
+  "2026": "https://pr.nba.com/voting-results-2025-26-nba-regular-season-awards/"
+ }
+}

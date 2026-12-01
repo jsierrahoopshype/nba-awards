@@ -15,9 +15,15 @@ other sections; pages carry their own footer, which hides itself when the Worker
 
 ```
 python scripts/fetch_sources.py   # refresh data/source/ from nba-player-data (no keys)
+python scripts/fetch_wikipedia_modern.py cache/wiki [current]   # 2001-02 on (or only this season)
+python scripts/parse_wikipedia_modern.py cache/wiki             # -> data/wiki_modern.json
+python scripts/fetch_boxscores.py cache/boxscores               # aderoa/nba-boxscores, ~400 MB, not committed
+python scripts/stats.py cache/boxscores                         # -> data/stat_lines.json, data/season_openers.json
 python scripts/build.py           # writes docs/, data/sitemap_lastmod.json, data/build_report.json
 python -m unittest discover -s tests -v
 ```
+
+build.py reads only committed files, so CI can rebuild and check docs/ has not drifted.
 
 Only the Python standard library is used.
 
@@ -33,6 +39,12 @@ Only the Python standard library is used.
 | `data/raw/gr_historical_awards_3.csv` | Global Rating retro lists (unchanged upload). |
 | `data/raw/All-NBA_Global_Rating_-_All-NBA_3rd_Teams_1.csv` | Verified retro All-NBA 3rd Teams 1951-52 to 1987-88 (unchanged upload). |
 | `data/real_weekly_monthly.json` | Dated Player of the Week / Month 1983-84 to 2000-01 from Wikipedia (CC BY-SA). One-off pull: `scripts/fetch_wikipedia_raw.py` then `scripts/parse_wikipedia_weekly.py`. |
+| `data/bbref_weekly_monthly.json` | Dated Player of the Week / Month for the six seasons Wikipedia lacks (weekly 1991-92, 1993-94, 1994-95, 1998-99, 1999-00, 2000-01; monthly 1991-92, 1993-94, 1994-95), from Basketball-Reference's award pages (two requests). `scripts/parse_bbref_weekly.py`. |
+| `data/wiki_modern.json` | Dated East/West Players of the Week, Players / Rookies / Defensive Players of the Month, 2001-02 on, from Wikipedia season pages. The nightly job refreshes the current season; `updated` is the day a season's rows last changed (shown as "Updated" under Latest awards). A season where Wikipedia lists fewer winners than awards.json keeps the awards.json list. |
+| `data/manual_awards.json` | Real awards missing from awards.json (Hustle 2021-22 Marcus Smart, 2024-25 Draymond Green; NBA.com). Merged only when awards.json lacks the row. |
+| `data/stat_lines.json` | Totals per (sample, player) from aderoa/nba-boxscores, see `scripts/scopes.py` for the samples (regular season, playoffs, Finals, one series, one week or month). Steals, blocks and turnovers are null before 1983-84; any missing number makes that stat n/a. |
+| `data/voting_results.json` | Official NBA voting results pages, 2013-14 on, each checked by hand. |
+| `data/search_aliases.json` | Nicknames for the search box (SGA, Shaq, MJ, Sonics...). |
 | `data/sitemap_lastmod.json` | Content hash + lastmod per sitemap URL. A URL's lastmod only moves when its page changes. |
 | `data/build_report.json` | Page counts, unmatched names, Wikipedia coverage, notes. |
 | `data/team_corrections.json` | Every row where awards.json's TEAM disagreed with the season data, and what is shown instead. |
@@ -53,6 +65,12 @@ Real always wins; retro only fills gaps, and is tagged "Retro".
   Playoff Sixth Man, Playoff Clutch Player, Playoff Defensive Player, All-Playoff Defensive 1st/2nd/3rd, Playoff Hustle Award,
   All-Defensive 3rd Team ("real teams kept", 2016-17 to 2025-26).
 - 1946-47 to 1950-51: real awards only.
+
+## Counting honors
+
+Career accolade leaders count one honor per player per award, season and week/month. Co-winners each get one,
+East and West weekly winners each count, vote finishes and retro places 2-5 never count. The default view is
+official NBA honors without weekly/monthly awards; "Official + Retro" adds the retro picks.
 
 ## Nightly
 

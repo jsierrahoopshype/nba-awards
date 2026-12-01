@@ -1,0 +1,9 @@
+{
+ "note": "Real awards missing from nba-player-data awards.json. Merged only when awards.json has no row for the same award, season end year and player, so nothing doubles once the source catches up.",
+ "rows": [
+  {"PLAYER / COACH": "Marcus Smart", "AWARD": "Hustle Award", "YEAR": "2022", "TEAM": "Boston Celtics",
+   "source": "https://www.nba.com/news/history-hustle-award-winners"},
+  {"PLAYER / COACH": "Draymond Green", "AWARD": "Hustle Award", "YEAR": "2025", "TEAM": "Golden State Warriors",
+   "source": "https://www.nba.com/news/history-hustle-award-winners"}
+ ]
+}
