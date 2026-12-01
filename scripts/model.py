@@ -112,6 +112,10 @@ def load_sources():
     with open(DATA / "raw" / "All-NBA_Global_Rating_-_All-NBA_3rd_Teams_1.csv",
               encoding="utf-8-sig", newline="") as f:
         third = list(csv.DictReader(f))
+    hc = src / "headshot_check.json"
+    if hc.exists():   # keep only headshots whose face-fill file exists
+        ok = json.loads(hc.read_text(encoding="utf-8"))
+        heads = {n: s for n, s in heads.items() if ok.get(s)}
     pst = json.loads((src / "player_season_teams.json").read_text(encoding="utf-8"))
     wpath = DATA / "real_weekly_monthly.json"
     wiki = json.loads(wpath.read_text(encoding="utf-8")) if wpath.exists() else {"seasons": {}}
