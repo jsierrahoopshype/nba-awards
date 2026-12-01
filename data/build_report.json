@@ -1,0 +1,94 @@
+{
+ "pages": {
+  "award": 36,
+  "season": 81,
+  "player_indexed": 972,
+  "player_noindex": 331,
+  "sitemap_urls": 1092
+ },
+ "names": {
+  "distinct_players": 1303,
+  "unmatched_count": 0,
+  "unmatched": []
+ },
+ "weekly_monthly_no_retro_match": [],
+ "wikipedia_seasons": {
+  "1983-84": {
+   "week": 23,
+   "month": 5
+  },
+  "1984-85": {
+   "week": 23,
+   "month": 5
+  },
+  "1985-86": {
+   "week": 23,
+   "month": 5
+  },
+  "1986-87": {
+   "week": 23,
+   "month": 5
+  },
+  "1987-88": {
+   "week": 23,
+   "month": 6
+  },
+  "1988-89": {
+   "week": 23,
+   "month": 6
+  },
+  "1989-90": {
+   "week": 23,
+   "month": 6
+  },
+  "1990-91": {
+   "week": 23,
+   "month": 6
+  },
+  "1991-92": {
+   "week": 0,
+   "month": 0
+  },
+  "1992-93": {
+   "week": 23,
+   "month": 6
+  },
+  "1993-94": {
+   "week": 0,
+   "month": 0
+  },
+  "1994-95": {
+   "week": 0,
+   "month": 0
+  },
+  "1995-96": {
+   "week": 21,
+   "month": 6
+  },
+  "1996-97": {
+   "week": 24,
+   "month": 6
+  },
+  "1997-98": {
+   "week": 23,
+   "month": 6
+  },
+  "1998-99": {
+   "week": 0,
+   "month": 3
+  },
+  "1999-00": {
+   "week": 0,
+   "month": 6
+  },
+  "2000-01": {
+   "week": 0,
+   "month": 6
+  }
+ },
+ "notes": [
+  "Hustle Award 2021-22: winner taken from awardVotes.json (missing in awards.json)"
+ ],
+ "team_corrections_count": 3125,
+ "team_unverified_hidden": 3
+}

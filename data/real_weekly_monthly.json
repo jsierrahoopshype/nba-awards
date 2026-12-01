@@ -1,0 +1,2770 @@
+{
+ "source": "Wikipedia season pages (https://en.wikipedia.org/wiki/<season>_NBA_season), 'Player of the week' and 'Player of the month' tables. CC BY-SA.",
+ "fetched": "2026-12-01",
+ "seasons": {
+  "1983-84": {
+   "week": [
+    {
+     "label": "Oct. 28 – Nov. 6",
+     "start": "1983-10-28",
+     "end": "1983-11-06",
+     "player": "Eddie Johnson",
+     "team": "Kansas City Kings"
+    },
+    {
+     "label": "Nov. 7 – Nov. 13",
+     "start": "1983-11-07",
+     "end": "1983-11-13",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Nov. 14 – Nov. 20",
+     "start": "1983-11-14",
+     "end": "1983-11-20",
+     "player": "Kiki Vandeweghe",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Nov. 21 – Nov. 27",
+     "start": "1983-11-21",
+     "end": "1983-11-27",
+     "player": "Mark Aguirre",
+     "team": "Dallas Mavericks"
+    },
+    {
+     "label": "Nov. 28 – Dec. 4",
+     "start": "1983-11-28",
+     "end": "1983-12-04",
+     "player": "Rickey Green",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Dec. 5 – Dec. 11",
+     "start": "1983-12-05",
+     "end": "1983-12-11",
+     "player": "Jeff Ruland",
+     "team": "Washington Bullets"
+    },
+    {
+     "label": "Dec. 12 – Dec. 18",
+     "start": "1983-12-12",
+     "end": "1983-12-18",
+     "player": "Adrian Dantley",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Dec. 19 – Dec. 26",
+     "start": "1983-12-19",
+     "end": "1983-12-26",
+     "player": "Dan Roundfield",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Dec. 27 – Jan. 2",
+     "start": "1983-12-27",
+     "end": "1984-01-02",
+     "player": "Isiah Thomas",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "Jan. 3 – Jan. 8",
+     "start": "1984-01-03",
+     "end": "1984-01-08",
+     "player": "Purvis Short",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Jan. 9 – Jan. 15",
+     "start": "1984-01-09",
+     "end": "1984-01-15",
+     "player": "Kelly Tripucka",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "Jan. 16 – Jan. 22",
+     "start": "1984-01-16",
+     "end": "1984-01-22",
+     "player": "Buck Williams",
+     "team": "New Jersey Nets"
+    },
+    {
+     "label": "Jan. 31 – Feb. 5",
+     "start": "1984-01-31",
+     "end": "1984-02-05",
+     "player": "Bernard King",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Feb. 6 – Feb. 12",
+     "start": "1984-02-06",
+     "end": "1984-02-12",
+     "player": "Kareem Abdul-Jabbar",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Feb. 13 – Feb. 19",
+     "start": "1984-02-13",
+     "end": "1984-02-19",
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "Feb. 20 – Feb. 26",
+     "start": "1984-02-20",
+     "end": "1984-02-26",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Feb. 27 – Mar. 4",
+     "start": "1984-02-27",
+     "end": "1984-03-04",
+     "player": "Mickey Johnson",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Mar. 5 – Mar. 11",
+     "start": "1984-03-05",
+     "end": "1984-03-11",
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "Mar. 12 – Mar. 18",
+     "start": "1984-03-12",
+     "end": "1984-03-18",
+     "player": "Adrian Dantley",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Mar. 19 – Mar. 25",
+     "start": "1984-03-19",
+     "end": "1984-03-25",
+     "player": "Moses Malone",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Mar. 26 – Apr. 1",
+     "start": "1984-03-26",
+     "end": "1984-04-01",
+     "player": "Isiah Thomas",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "Apr. 2 – Apr. 8",
+     "start": "1984-04-02",
+     "end": "1984-04-08",
+     "player": "Kareem Abdul-Jabbar",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Apr. 9 – Apr. 15",
+     "start": "1984-04-09",
+     "end": "1984-04-15",
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1983-11"
+     ],
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1983-12"
+     ],
+     "player": "Jeff Ruland",
+     "team": "Washington Bullets"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1984-01"
+     ],
+     "player": "Mark Aguirre",
+     "team": "Dallas Mavericks"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1984-02"
+     ],
+     "player": "Bernard King",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1984-03"
+     ],
+     "player": "Kareem Abdul-Jabbar",
+     "team": "Los Angeles Lakers"
+    }
+   ]
+  },
+  "1984-85": {
+   "week": [
+    {
+     "label": "Oct. 26 – Nov. 4",
+     "start": "1984-10-26",
+     "end": "1984-11-04",
+     "player": "Larry Nance",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Nov. 5 – Nov. 11",
+     "start": "1984-11-05",
+     "end": "1984-11-11",
+     "player": "Alex English",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Nov. 12 – Nov. 18",
+     "start": "1984-11-12",
+     "end": "1984-11-18",
+     "player": "Moses Malone",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Nov. 19 – Nov. 25",
+     "start": "1984-11-19",
+     "end": "1984-11-25",
+     "player": "Bernard King",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Nov. 26 – Dec. 2",
+     "start": "1984-11-26",
+     "end": "1984-12-02",
+     "player": "Jack Sikma",
+     "team": "Seattle SuperSonics"
+    },
+    {
+     "label": "Dec. 3 – Dec. 9",
+     "start": "1984-12-03",
+     "end": "1984-12-09",
+     "player": "Orlando Woolridge",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Dec. 10 – Dec. 16",
+     "start": "1984-12-10",
+     "end": "1984-12-16",
+     "player": "Derek Smith",
+     "team": "Los Angeles Clippers"
+    },
+    {
+     "label": "Dec. 17 – Dec. 23",
+     "start": "1984-12-17",
+     "end": "1984-12-23",
+     "player": "Terry Cummings",
+     "team": "Milwaukee Bucks"
+    },
+    {
+     "label": "Dec. 25 – Dec. 30",
+     "start": "1984-12-25",
+     "end": "1984-12-30",
+     "player": "Micheal Ray Richardson",
+     "team": "New Jersey Nets"
+    },
+    {
+     "label": "Jan. 1 – Jan. 6",
+     "start": "1985-01-01",
+     "end": "1985-01-06",
+     "player": "Isiah Thomas",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "Jan. 7 – Jan. 13",
+     "start": "1985-01-07",
+     "end": "1985-01-13",
+     "player": "World B. Free",
+     "team": "Cleveland Cavaliers"
+    },
+    {
+     "label": "Jan. 14 – Jan. 20",
+     "start": "1985-01-14",
+     "end": "1985-01-20",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Jan. 21 – Jan. 27",
+     "start": "1985-01-21",
+     "end": "1985-01-27",
+     "player": "Tom McMillen",
+     "team": "Washington Bullets"
+    },
+    {
+     "label": "Jan. 28 – Feb. 3",
+     "start": "1985-01-28",
+     "end": "1985-02-03",
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Feb. 4 – Feb. 17",
+     "start": "1985-02-04",
+     "end": "1985-02-17",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Feb. 18 – Feb. 24",
+     "start": "1985-02-18",
+     "end": "1985-02-24",
+     "player": "Mark Aguirre",
+     "team": "Dallas Mavericks"
+    },
+    {
+     "label": "Feb. 25 – Mar. 3",
+     "start": "1985-02-25",
+     "end": "1985-03-03",
+     "player": "Sleepy Floyd",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Mar. 4 – Mar. 10",
+     "start": "1985-03-04",
+     "end": "1985-03-10",
+     "player": "Darrell Griffith",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Mar. 11 – Mar. 17",
+     "start": "1985-03-11",
+     "end": "1985-03-17",
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "Mar. 18 – Mar. 24",
+     "start": "1985-03-18",
+     "end": "1985-03-24",
+     "player": "Kareem Abdul-Jabbar",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Mar. 25 – Mar. 31",
+     "start": "1985-03-25",
+     "end": "1985-03-31",
+     "player": "Calvin Natt",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Apr. 1 – Apr. 7",
+     "start": "1985-04-01",
+     "end": "1985-04-07",
+     "player": "Derek Smith",
+     "team": "Los Angeles Clippers"
+    },
+    {
+     "label": "Apr. 8 – Apr. 14",
+     "start": "1985-04-08",
+     "end": "1985-04-14",
+     "player": "Micheal Ray Richardson",
+     "team": "New Jersey Nets"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1984-11"
+     ],
+     "player": "Alex English",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1984-12"
+     ],
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1985-01"
+     ],
+     "player": "Terry Cummings",
+     "team": "Milwaukee Bucks"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1985-02"
+     ],
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1985-03"
+     ],
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    }
+   ]
+  },
+  "1985-86": {
+   "week": [
+    {
+     "label": "Oct. 25 – Nov. 3",
+     "start": "1985-10-25",
+     "end": "1985-11-03",
+     "player": "Derek Smith",
+     "team": "Los Angeles Clippers"
+    },
+    {
+     "label": "Nov. 4 – Nov. 10",
+     "start": "1985-11-04",
+     "end": "1985-11-10",
+     "player": "Buck Williams",
+     "team": "New Jersey Nets"
+    },
+    {
+     "label": "Nov. 11 – Nov. 17",
+     "start": "1985-11-11",
+     "end": "1985-11-17",
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Nov. 17 – Nov. 24",
+     "start": "1985-11-17",
+     "end": "1985-11-24",
+     "player": "Alex English",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Nov. 25 – Dec. 1",
+     "start": "1985-11-25",
+     "end": "1985-12-01",
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "Dec. 2 – Dec. 8",
+     "start": "1985-12-02",
+     "end": "1985-12-08",
+     "player": "Jeff Ruland",
+     "team": "Washington Bullets"
+    },
+    {
+     "label": "Dec. 9 – Dec. 15",
+     "start": "1985-12-09",
+     "end": "1985-12-15",
+     "player": "Alvin Robertson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Dec. 16 – Dec. 22",
+     "start": "1985-12-16",
+     "end": "1985-12-22",
+     "player": "Larry Nance",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Dec. 23 – Dec. 29",
+     "start": "1985-12-23",
+     "end": "1985-12-29",
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Dec. 30 – Jan. 5",
+     "start": "1985-12-30",
+     "end": "1986-01-05",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Jan. 6 – Jan. 12",
+     "start": "1986-01-06",
+     "end": "1986-01-12",
+     "player": "Calvin Natt",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Jan. 13 – Jan. 19",
+     "start": "1986-01-13",
+     "end": "1986-01-19",
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "Jan. 20 – Jan. 26",
+     "start": "1986-01-20",
+     "end": "1986-01-26",
+     "player": "Charles Barkley",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Jan. 27 – Feb. 2",
+     "start": "1986-01-27",
+     "end": "1986-02-02",
+     "player": "Alex English",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Feb. 3 – Feb. 16",
+     "start": "1986-02-03",
+     "end": "1986-02-16",
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "Feb. 17 – Feb. 23",
+     "start": "1986-02-17",
+     "end": "1986-02-23",
+     "player": "Sidney Moncrief",
+     "team": "Milwaukee Bucks"
+    },
+    {
+     "label": "Feb. 24 – Mar. 2",
+     "start": "1986-02-24",
+     "end": "1986-03-02",
+     "player": "Charles Barkley",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Mar. 3 – Mar. 9",
+     "start": "1986-03-03",
+     "end": "1986-03-09",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Mar. 10 – Mar. 16",
+     "start": "1986-03-10",
+     "end": "1986-03-16",
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "Mar. 17 – Mar. 23",
+     "start": "1986-03-17",
+     "end": "1986-03-23",
+     "player": "Adrian Dantley",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Mar. 24 – Mar. 30",
+     "start": "1986-03-24",
+     "end": "1986-03-30",
+     "player": "Charles Barkley",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Mar. 31 – Apr. 6",
+     "start": "1986-03-31",
+     "end": "1986-04-06",
+     "player": "Herb Williams",
+     "team": "Indiana Pacers"
+    },
+    {
+     "label": "Apr. 7 – Apr. 13",
+     "start": "1986-04-07",
+     "end": "1986-04-13",
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1985-11"
+     ],
+     "player": "Akeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1985-12"
+     ],
+     "player": "Alvin Robertson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1986-01"
+     ],
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1986-02"
+     ],
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1986-03"
+     ],
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    }
+   ]
+  },
+  "1986-87": {
+   "week": [
+    {
+     "label": "October 31 – November 9",
+     "start": "1986-10-31",
+     "end": "1986-11-09",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "November 10 – November 16",
+     "start": "1986-11-10",
+     "end": "1986-11-16",
+     "player": "Robert Parish",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "November 17 – November 23",
+     "start": "1986-11-17",
+     "end": "1986-11-23",
+     "player": "Alvin Robertson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "November 24 – November 30",
+     "start": "1986-11-24",
+     "end": "1986-11-30",
+     "player": "Hot Rod Williams",
+     "team": "Cleveland Cavaliers"
+    },
+    {
+     "label": "December 1 – December 7",
+     "start": "1986-12-01",
+     "end": "1986-12-07",
+     "player": "Tom Chambers",
+     "team": "Seattle SuperSonics"
+    },
+    {
+     "label": "December 8 – December 14",
+     "start": "1986-12-08",
+     "end": "1986-12-14",
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "December 15 – December 21",
+     "start": "1986-12-15",
+     "end": "1986-12-21",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "December 22 – December 28",
+     "start": "1986-12-22",
+     "end": "1986-12-28",
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "December 29 – January 4",
+     "start": "1986-12-29",
+     "end": "1987-01-04",
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "January 5 – January 11",
+     "start": "1987-01-05",
+     "end": "1987-01-11",
+     "player": "Isiah Thomas",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "January 12 – January 19",
+     "start": "1987-01-12",
+     "end": "1987-01-19",
+     "player": "Otis Thorpe",
+     "team": "Sacramento Kings"
+    },
+    {
+     "label": "January 20 – January 26",
+     "start": "1987-01-20",
+     "end": "1987-01-26",
+     "player": "Alex English",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "January 27 – February 1",
+     "start": "1987-01-27",
+     "end": "1987-02-01",
+     "player": "Fat Lever",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "February 2 – February 15",
+     "start": "1987-02-02",
+     "end": "1987-02-15",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "February 16 – February 22",
+     "start": "1987-02-16",
+     "end": "1987-02-22",
+     "player": "Moses Malone",
+     "team": "Washington Bullets"
+    },
+    {
+     "label": "February 23 – March 1",
+     "start": "1987-02-23",
+     "end": "1987-03-01",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "March 2 – March 8",
+     "start": "1987-03-02",
+     "end": "1987-03-08",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "March 9 – March 15",
+     "start": "1987-03-09",
+     "end": "1987-03-15",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "March 16 – March 22",
+     "start": "1987-03-16",
+     "end": "1987-03-22",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "March 23 – March 29",
+     "start": "1987-03-23",
+     "end": "1987-03-29",
+     "player": "Larry Smith",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "March 30 – April 5",
+     "start": "1987-03-30",
+     "end": "1987-04-05",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "April 6 – April 12",
+     "start": "1987-04-06",
+     "end": "1987-04-12",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "April 13 – April 15",
+     "start": "1987-04-13",
+     "end": "1987-04-15",
+     "player": "Julius Erving",
+     "team": "Philadelphia 76ers"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1986-11"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1986-12"
+     ],
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1987-01"
+     ],
+     "player": "Charles Barkley",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1987-02"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1987-03"
+     ],
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    }
+   ]
+  },
+  "1987-88": {
+   "week": [
+    {
+     "label": "Nov. 6 – Nov. 15",
+     "start": "1987-11-06",
+     "end": "1987-11-15",
+     "player": "Larry Bird",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "Nov. 16 – Nov. 22",
+     "start": "1987-11-16",
+     "end": "1987-11-22",
+     "player": "Xavier McDaniel",
+     "team": "Seattle SuperSonics"
+    },
+    {
+     "label": "Nov. 23 – Nov. 29",
+     "start": "1987-11-23",
+     "end": "1987-11-29",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Nov. 30 – Dec. 6",
+     "start": "1987-11-30",
+     "end": "1987-12-06",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Dec. 7 – Dec. 13",
+     "start": "1987-12-07",
+     "end": "1987-12-13",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Dec. 14 – Dec. 20",
+     "start": "1987-12-14",
+     "end": "1987-12-20",
+     "player": "Larry Nance",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Dec. 21 – Dec. 27",
+     "start": "1987-12-21",
+     "end": "1987-12-27",
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Dec. 28 – Jan. 3",
+     "start": "1987-12-28",
+     "end": "1988-01-03",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Jan. 4 – Jan. 10",
+     "start": "1988-01-04",
+     "end": "1988-01-10",
+     "player": "Byron Scott",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Jan. 11 – Jan. 17",
+     "start": "1988-01-11",
+     "end": "1988-01-17",
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Jan. 18 – Jan. 24",
+     "start": "1988-01-18",
+     "end": "1988-01-24",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Jan. 25 – Jan. 31",
+     "start": "1988-01-25",
+     "end": "1988-01-31",
+     "player": "Bernard King",
+     "team": "Washington Bullets"
+    },
+    {
+     "label": "Feb. 1 – Feb. 14",
+     "start": "1988-02-01",
+     "end": "1988-02-14",
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Feb. 15 – Feb. 21",
+     "start": "1988-02-15",
+     "end": "1988-02-21",
+     "player": "John Stockton",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Feb. 22 – Feb. 28",
+     "start": "1988-02-22",
+     "end": "1988-02-28",
+     "player": "Roy Tarpley",
+     "team": "Dallas Mavericks"
+    },
+    {
+     "label": "Feb. 29 – Mar. 6",
+     "start": "1988-02-29",
+     "end": "1988-03-06",
+     "player": "Bobby Hansen",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Feb. 7 – Mar. 13",
+     "start": "1988-02-07",
+     "end": "1988-03-13",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Mar. 14 – Mar. 20",
+     "start": "1988-03-14",
+     "end": "1988-03-20",
+     "player": "Charles Barkley",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Mar. 21 – Mar. 27",
+     "start": "1988-03-21",
+     "end": "1988-03-27",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Mar. 28 – Apr. 3",
+     "start": "1988-03-28",
+     "end": "1988-04-03",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Apr. 4 – Apr. 10",
+     "start": "1988-04-04",
+     "end": "1988-04-10",
+     "player": "Harold Pressley",
+     "team": "Sacramento Kings"
+    },
+    {
+     "label": "Apr. 11 – Apr. 17",
+     "start": "1988-04-11",
+     "end": "1988-04-17",
+     "player": "Lafayette Lever",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Apr. 18 – Apr. 24",
+     "start": "1988-04-18",
+     "end": "1988-04-24",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1987-11"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1987-12"
+     ],
+     "player": "Larry Nance",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1988-01"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1988-02"
+     ],
+     "player": "John Stockton",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1988-03"
+     ],
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "April",
+     "months": [
+      "1988-04"
+     ],
+     "player": "Lafayette Lever",
+     "team": "Denver Nuggets"
+    }
+   ]
+  },
+  "1988-89": {
+   "week": [
+    {
+     "label": "Nov. 4 – Nov. 13",
+     "start": "1988-11-04",
+     "end": "1988-11-13",
+     "player": "Akeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Nov. 14 – Nov. 20",
+     "start": "1988-11-14",
+     "end": "1988-11-20",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Nov. 21 – Nov. 27",
+     "start": "1988-11-21",
+     "end": "1988-11-27",
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Nov. 28 – Dec. 4",
+     "start": "1988-11-28",
+     "end": "1988-12-04",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Dec. 5 – Dec. 11",
+     "start": "1988-12-05",
+     "end": "1988-12-11",
+     "player": "Michael Adams",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Dec. 12 – Dec. 18",
+     "start": "1988-12-12",
+     "end": "1988-12-18",
+     "player": "Robert Parish",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "Dec. 20 – Dec. 25",
+     "start": "1988-12-20",
+     "end": "1988-12-25",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Dec. 26 – Dec. 30",
+     "start": "1988-12-26",
+     "end": "1988-12-30",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Jan. 2 – Jan. 8",
+     "start": "1989-01-02",
+     "end": "1989-01-08",
+     "player": "Dale Ellis",
+     "team": "Seattle SuperSonics"
+    },
+    {
+     "label": "Jan. 9 – Jan. 15",
+     "start": "1989-01-09",
+     "end": "1989-01-15",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Jan. 16 – Jan. 22",
+     "start": "1989-01-16",
+     "end": "1989-01-22",
+     "player": "Chris Mullin",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Jan. 23 – Jan. 29",
+     "start": "1989-01-23",
+     "end": "1989-01-29",
+     "player": "Tom Chambers",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Jan. 30 – Feb. 5",
+     "start": "1989-01-30",
+     "end": "1989-02-05",
+     "player": "Ron Harper",
+     "team": "Cleveland Cavaliers"
+    },
+    {
+     "label": "Feb. 6 – Feb. 19",
+     "start": "1989-02-06",
+     "end": "1989-02-19",
+     "player": "Akeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Feb. 20 – Feb. 26",
+     "start": "1989-02-20",
+     "end": "1989-02-26",
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Feb. 27 – Mar. 5",
+     "start": "1989-02-27",
+     "end": "1989-03-05",
+     "player": "Chuck Person",
+     "team": "Indiana Pacers"
+    },
+    {
+     "label": "Mar. 6 – Mar. 12",
+     "start": "1989-03-06",
+     "end": "1989-03-12",
+     "player": "Isiah Thomas",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "Mar. 13 – Mar. 19",
+     "start": "1989-03-13",
+     "end": "1989-03-19",
+     "player": "Kevin Johnson",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Mar. 20 – Mar. 26",
+     "start": "1989-03-20",
+     "end": "1989-03-26",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Mar. 27 – Apr. 2",
+     "start": "1989-03-27",
+     "end": "1989-04-02",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Apr. 3 – Apr. 9",
+     "start": "1989-04-03",
+     "end": "1989-04-09",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Apr. 10 – Apr. 16",
+     "start": "1989-04-10",
+     "end": "1989-04-16",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Apr. 17 – Apr. 23",
+     "start": "1989-04-17",
+     "end": "1989-04-23",
+     "player": "Xavier McDaniel",
+     "team": "Seattle SuperSonics"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1988-11"
+     ],
+     "player": "Charles Barkley",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1988-12"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1989-01"
+     ],
+     "player": "Chris Mullin",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1989-02"
+     ],
+     "player": "Kevin Johnson",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1989-03"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "April",
+     "months": [
+      "1989-04"
+     ],
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    }
+   ]
+  },
+  "1989-90": {
+   "week": [
+    {
+     "label": "Nov. 3 – Nov. 12",
+     "start": "1989-11-03",
+     "end": "1989-11-12",
+     "player": "Vern Fleming",
+     "team": "Indiana Pacers"
+    },
+    {
+     "label": "Nov. 13 – Nov. 19",
+     "start": "1989-11-13",
+     "end": "1989-11-19",
+     "player": "John Stockton",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Nov. 20 – Nov. 26",
+     "start": "1989-11-20",
+     "end": "1989-11-26",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Nov. 27 – Dec. 3",
+     "start": "1989-11-27",
+     "end": "1989-12-03",
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Dec. 4 – Dec. 10",
+     "start": "1989-12-04",
+     "end": "1989-12-10",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Dec. 11 – Dec. 17",
+     "start": "1989-12-11",
+     "end": "1989-12-17",
+     "player": "Chris Mullin",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Dec. 18 – Dec. 23",
+     "start": "1989-12-18",
+     "end": "1989-12-23",
+     "player": "Terry Cummings",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Dec. 25 – Dec. 30",
+     "start": "1989-12-25",
+     "end": "1989-12-30",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Jan. 2 – Jan. 7",
+     "start": "1990-01-02",
+     "end": "1990-01-07",
+     "player": "Terry Teagle",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Jan. 8 – Jan. 14",
+     "start": "1990-01-08",
+     "end": "1990-01-14",
+     "player": "Ron Harper",
+     "team": "Los Angeles Clippers"
+    },
+    {
+     "label": "Jan. 15 – Jan. 21",
+     "start": "1990-01-15",
+     "end": "1990-01-21",
+     "player": "Alvin Robertson",
+     "team": "Milwaukee Bucks"
+    },
+    {
+     "label": "Jan. 22 – Jan. 28",
+     "start": "1990-01-22",
+     "end": "1990-01-28",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Jan. 29 – Feb. 4",
+     "start": "1990-01-29",
+     "end": "1990-02-04",
+     "player": "Tim Hardaway",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Feb. 5 – Feb. 18",
+     "start": "1990-02-05",
+     "end": "1990-02-18",
+     "player": "Tom Chambers",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Feb. 19 – Feb. 25",
+     "start": "1990-02-19",
+     "end": "1990-02-25",
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Feb. 26 – Mar. 4",
+     "start": "1990-02-26",
+     "end": "1990-03-04",
+     "player": "Akeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Mar. 5 – Mar. 11",
+     "start": "1990-03-05",
+     "end": "1990-03-11",
+     "player": "Rony Seikaly",
+     "team": "Miami Heat"
+    },
+    {
+     "label": "Mar. 12 – Mar. 18",
+     "start": "1990-03-12",
+     "end": "1990-03-18",
+     "player": "Kevin Johnson",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Mar. 19 – Mar. 25",
+     "start": "1990-03-19",
+     "end": "1990-03-25",
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Mar. 26 – Apr. 1",
+     "start": "1990-03-26",
+     "end": "1990-04-01",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Apr. 2 – Apr. 8",
+     "start": "1990-04-02",
+     "end": "1990-04-08",
+     "player": "Charles Barkley",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Apr. 9 – Apr. 15",
+     "start": "1990-04-09",
+     "end": "1990-04-15",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Apr. 16 – Apr. 22",
+     "start": "1990-04-16",
+     "end": "1990-04-22",
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1989-11"
+     ],
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1989-12"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1990-01"
+     ],
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1990-02"
+     ],
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1990-03"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "April",
+     "months": [
+      "1990-04"
+     ],
+     "player": "Akeem Olajuwon",
+     "team": "Houston Rockets"
+    }
+   ]
+  },
+  "1990-91": {
+   "week": [
+    {
+     "label": "Nov. 2 – Nov. 11",
+     "start": "1990-11-02",
+     "end": "1990-11-11",
+     "player": "Chris Mullin",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Nov. 12 – Nov. 18",
+     "start": "1990-11-12",
+     "end": "1990-11-18",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Nov. 19 – Nov. 25",
+     "start": "1990-11-19",
+     "end": "1990-11-25",
+     "player": "Charles Barkley",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Nov. 26 – Dec. 2",
+     "start": "1990-11-26",
+     "end": "1990-12-02",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Dec. 3 – Dec. 9",
+     "start": "1990-12-03",
+     "end": "1990-12-09",
+     "player": "John Stockton",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Dec. 10 – Dec. 16",
+     "start": "1990-12-10",
+     "end": "1990-12-16",
+     "player": "Kevin Johnson",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Dec. 17 – Dec. 23",
+     "start": "1990-12-17",
+     "end": "1990-12-23",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Dec. 25 – Dec. 29",
+     "start": "1990-12-25",
+     "end": "1990-12-29",
+     "player": "Ricky Pierce",
+     "team": "Milwaukee Bucks"
+    },
+    {
+     "label": "Dec. 30 – Jan. 6",
+     "start": "1990-12-30",
+     "end": "1991-01-06",
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Jan. 7 – Jan. 13",
+     "start": "1991-01-07",
+     "end": "1991-01-13",
+     "player": "Bernard King",
+     "team": "Washington Bullets"
+    },
+    {
+     "label": "Jan. 14 – Jan. 20",
+     "start": "1991-01-14",
+     "end": "1991-01-20",
+     "player": "Tim Hardaway",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Jan. 21 – Jan. 27",
+     "start": "1991-01-21",
+     "end": "1991-01-27",
+     "player": "Michael Adams",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Jan. 28 – Feb. 3",
+     "start": "1991-01-28",
+     "end": "1991-02-03",
+     "player": "Otis Thorpe",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Feb. 4 – Feb. 17",
+     "start": "1991-02-04",
+     "end": "1991-02-17",
+     "player": "Lionel Simmons",
+     "team": "Sacramento Kings"
+    },
+    {
+     "label": "Feb. 18 – Feb. 24",
+     "start": "1991-02-18",
+     "end": "1991-02-24",
+     "player": "Reggie Miller",
+     "team": "Indiana Pacers"
+    },
+    {
+     "label": "Feb. 25 – Mar. 3",
+     "start": "1991-02-25",
+     "end": "1991-03-03",
+     "player": "Gerald Wilkins",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Mar. 4 – Mar. 10",
+     "start": "1991-03-04",
+     "end": "1991-03-10",
+     "player": "Dennis Scott",
+     "team": "Orlando Magic"
+    },
+    {
+     "label": "Mar. 11 – Mar. 17",
+     "start": "1991-03-11",
+     "end": "1991-03-17",
+     "player": "Kenny Smith",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Mar. 18 – Mar. 24",
+     "start": "1991-03-18",
+     "end": "1991-03-24",
+     "player": "Mitch Richmond",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "Mar. 25 – Mar. 31",
+     "start": "1991-03-25",
+     "end": "1991-03-31",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Apr. 1 – Apr. 7",
+     "start": "1991-04-01",
+     "end": "1991-04-07",
+     "player": "Magic Johnson",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Apr. 8 – Apr. 14",
+     "start": "1991-04-08",
+     "end": "1991-04-14",
+     "player": "Clyde Drexler",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Apr. 15 – Apr. 21",
+     "start": "1991-04-15",
+     "end": "1991-04-21",
+     "player": "Scott Skiles",
+     "team": "Orlando Magic"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1990-11"
+     ],
+     "player": "Chris Mullin",
+     "team": "Golden State Warriors"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1990-12"
+     ],
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1991-01"
+     ],
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1991-02"
+     ],
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1991-03"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "April",
+     "months": [
+      "1991-04"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    }
+   ]
+  },
+  "1991-92": {
+   "week": [],
+   "month": []
+  },
+  "1992-93": {
+   "week": [
+    {
+     "label": "Nov. 6&nbsp;– Nov. 15",
+     "start": "1992-11-06",
+     "end": "1992-11-15",
+     "player": "Shaquille O'Neal",
+     "team": "Orlando Magic"
+    },
+    {
+     "label": "Nov. 16&nbsp;– Nov. 22",
+     "start": "1992-11-16",
+     "end": "1992-11-22",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Nov. 23&nbsp;– Nov. 29",
+     "start": "1992-11-23",
+     "end": "1992-11-29",
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Nov. 30&nbsp;– Dec. 6",
+     "start": "1992-11-30",
+     "end": "1992-12-06",
+     "player": "Dražen Petrović",
+     "team": "New Jersey Nets"
+    },
+    {
+     "label": "Dec. 7&nbsp;– Dec. 13",
+     "start": "1992-12-07",
+     "end": "1992-12-13",
+     "player": "Charles Barkley",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Dec. 14&nbsp;– Dec. 20",
+     "start": "1992-12-14",
+     "end": "1992-12-20",
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Dec. 21&nbsp;– Dec. 27",
+     "start": "1992-12-21",
+     "end": "1992-12-27",
+     "player": "Sean Elliott",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Dec. 28&nbsp;– Jan. 3",
+     "start": "1992-12-28",
+     "end": "1993-01-03",
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Jan. 4&nbsp;– Jan. 10",
+     "start": "1993-01-04",
+     "end": "1993-01-10",
+     "player": "Shawn Kemp",
+     "team": "Seattle SuperSonics"
+    },
+    {
+     "label": "Jan. 10&nbsp;– Jan. 17",
+     "start": "1993-01-10",
+     "end": "1993-01-17",
+     "player": "Hakeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Jan. 18&nbsp;– Jan. 24",
+     "start": "1993-01-18",
+     "end": "1993-01-24",
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Jan. 25&nbsp;– Jan. 31",
+     "start": "1993-01-25",
+     "end": "1993-01-31",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Feb. 1&nbsp;– Feb. 7",
+     "start": "1993-02-01",
+     "end": "1993-02-07",
+     "player": "Nick Anderson",
+     "team": "Orlando Magic"
+    },
+    {
+     "label": "Feb. 8&nbsp;– Feb. 14",
+     "start": "1993-02-08",
+     "end": "1993-02-14",
+     "player": "Larry Johnson",
+     "team": "Charlotte Hornets"
+    },
+    {
+     "label": "Feb. 23&nbsp;– Feb. 28",
+     "start": "1993-02-23",
+     "end": "1993-02-28",
+     "player": "Hakeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Mar. 1&nbsp;– Mar. 7",
+     "start": "1993-03-01",
+     "end": "1993-03-07",
+     "player": "Rony Seikaly",
+     "team": "Miami Heat"
+    },
+    {
+     "label": "Mar. 8&nbsp;– Mar. 14",
+     "start": "1993-03-08",
+     "end": "1993-03-14",
+     "player": "Rumeal Robinson",
+     "team": "New Jersey Nets"
+    },
+    {
+     "label": "Mar. 15&nbsp;– Mar. 21",
+     "start": "1993-03-15",
+     "end": "1993-03-21",
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Mar. 22&nbsp;– Mar. 28",
+     "start": "1993-03-22",
+     "end": "1993-03-28",
+     "player": "Dikembe Mutombo",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Mar. 29&nbsp;– Apr. 4",
+     "start": "1993-03-29",
+     "end": "1993-04-04",
+     "player": "Charles Barkley",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Apr. 5&nbsp;– Apr. 11",
+     "start": "1993-04-05",
+     "end": "1993-04-11",
+     "player": "Hakeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Apr. 12&nbsp;– Apr. 18",
+     "start": "1993-04-12",
+     "end": "1993-04-18",
+     "player": "Alonzo Mourning",
+     "team": "Charlotte Hornets"
+    },
+    {
+     "label": "Apr. 19&nbsp;– Apr. 25",
+     "start": "1993-04-19",
+     "end": "1993-04-25",
+     "player": "Larry Johnson",
+     "team": "Charlotte Hornets"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1992-11"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1992-12"
+     ],
+     "player": "Charles Barkley",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1993-01"
+     ],
+     "player": "Hakeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1993-02"
+     ],
+     "player": "Dominique Wilkins",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1993-03"
+     ],
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "April",
+     "months": [
+      "1993-04"
+     ],
+     "player": "Hakeem Olajuwon",
+     "team": "Houston Rockets"
+    }
+   ]
+  },
+  "1993-94": {
+   "week": [],
+   "month": []
+  },
+  "1994-95": {
+   "week": [],
+   "month": []
+  },
+  "1995-96": {
+   "week": [
+    {
+     "label": "Nov. 3 – Nov. 12",
+     "start": "1995-11-03",
+     "end": "1995-11-12",
+     "player": "Penny Hardaway",
+     "team": "Orlando Magic"
+    },
+    {
+     "label": "Nov. 13 – Nov. 19",
+     "start": "1995-11-13",
+     "end": "1995-11-19",
+     "player": "Cedric Ceballos",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Nov. 20 – Nov. 26",
+     "start": "1995-11-20",
+     "end": "1995-11-26",
+     "player": "Shawn Kemp",
+     "team": "Seattle SuperSonics"
+    },
+    {
+     "label": "Nov. 27 – Dec. 3",
+     "start": "1995-11-27",
+     "end": "1995-12-03",
+     "player": "Terrell Brandon",
+     "team": "Cleveland Cavaliers"
+    },
+    {
+     "label": "Dec. 4 – Dec. 10",
+     "start": "1995-12-04",
+     "end": "1995-12-10",
+     "player": "Dikembe Mutombo",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Dec. 11 – Dec. 17",
+     "start": "1995-12-11",
+     "end": "1995-12-17",
+     "player": "Scottie Pippen",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Dec. 18 – Dec. 24",
+     "start": "1995-12-18",
+     "end": "1995-12-24",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Dec. 25 – Dec. 30",
+     "start": "1995-12-25",
+     "end": "1995-12-30",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Jan. 2 – Jan. 7",
+     "start": "1996-01-02",
+     "end": "1996-01-07",
+     "player": "Clifford R. Robinson",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Jan. 8 – Jan. 14",
+     "start": "1996-01-08",
+     "end": "1996-01-14",
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Jan. 15 – Jan. 21",
+     "start": "1996-01-15",
+     "end": "1996-01-21",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Jan. 22 – Jan. 28",
+     "start": "1996-01-22",
+     "end": "1996-01-28",
+     "player": "Reggie Miller",
+     "team": "Indiana Pacers"
+    },
+    {
+     "label": "Jan. 29 – Feb. 4",
+     "start": "1996-01-29",
+     "end": "1996-02-04",
+     "player": "Jason Kidd",
+     "team": "Dallas Mavericks"
+    },
+    {
+     "label": "Feb. 13 – Feb. 18",
+     "start": "1996-02-13",
+     "end": "1996-02-18",
+     "player": "Armen Gilliam",
+     "team": "New Jersey Nets"
+    },
+    {
+     "label": "Feb. 19 – Feb. 25",
+     "start": "1996-02-19",
+     "end": "1996-02-25",
+     "player": "Shawn Kemp",
+     "team": "Seattle SuperSonics"
+    },
+    {
+     "label": "rowspan=\"2\" align=\"center\" |Feb. 26 – Mar. 3 (tie)",
+     "start": null,
+     "end": "1996-03-03",
+     "player": "Hakeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Mar. 4 – Mar. 10",
+     "start": "1996-03-04",
+     "end": "1996-03-10",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Mar. 11 – Mar. 17",
+     "start": "1996-03-11",
+     "end": "1996-03-17",
+     "player": "Grant Hill",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "Mar. 18 – Mar. 24",
+     "start": "1996-03-18",
+     "end": "1996-03-24",
+     "player": "Chris Gatling",
+     "team": "Miami Heat"
+    },
+    {
+     "label": "Mar. 25 – Mar. 31",
+     "start": "1996-03-25",
+     "end": "1996-03-31",
+     "player": "Arvydas Sabonis",
+     "team": "Portland Trail Blazers"
+    },
+    {
+     "label": "Apr. 1 – Apr. 7",
+     "start": "1996-04-01",
+     "end": "1996-04-07",
+     "player": "Kevin Johnson",
+     "team": "Phoenix Suns"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1995-11"
+     ],
+     "player": "Penny Hardaway",
+     "team": "Orlando Magic"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1995-12"
+     ],
+     "player": "Scottie Pippen",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1996-01"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1996-02"
+     ],
+     "player": "Charles Barkley",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1996-03"
+     ],
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "April",
+     "months": [
+      "1996-04"
+     ],
+     "player": "Juwan Howard",
+     "team": "Washington Bullets"
+    }
+   ]
+  },
+  "1996-97": {
+   "week": [
+    {
+     "label": "Nov. 1 – Nov. 10",
+     "start": "1996-11-01",
+     "end": "1996-11-10",
+     "player": "Hakeem Olajuwon",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Nov. 11 – Nov. 17",
+     "start": "1996-11-11",
+     "end": "1996-11-17",
+     "player": "Dale Ellis",
+     "team": "Denver Nuggets"
+    },
+    {
+     "label": "Nov. 18 – Nov. 24 (tie)",
+     "start": "1996-11-18",
+     "end": "1996-11-24",
+     "player": "Charles Barkley",
+     "team": "Houston Rockets"
+    },
+    {
+     "label": "Nov. 18 – Nov. 24 (tie)",
+     "start": "1996-11-18",
+     "end": "1996-11-24",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Nov. 25 – Dec. 1",
+     "start": "1996-11-25",
+     "end": "1996-12-01",
+     "player": "Dikembe Mutombo",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Dec. 2 – Dec. 8",
+     "start": "1996-12-02",
+     "end": "1996-12-08",
+     "player": "Terry Mills",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "Dec. 9 – Dec. 15",
+     "start": "1996-12-09",
+     "end": "1996-12-15",
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Dec. 16 – Dec. 22",
+     "start": "1996-12-16",
+     "end": "1996-12-22",
+     "player": "Terrell Brandon",
+     "team": "Cleveland Cavaliers"
+    },
+    {
+     "label": "Dec. 23 – Dec. 29",
+     "start": "1996-12-23",
+     "end": "1996-12-29",
+     "player": "Tim Hardaway",
+     "team": "Miami Heat"
+    },
+    {
+     "label": "Dec. 30 – Jan. 5",
+     "start": "1996-12-30",
+     "end": "1997-01-05",
+     "player": "Glen Rice",
+     "team": "Charlotte Hornets"
+    },
+    {
+     "label": "Jan. 6 – Jan. 12",
+     "start": "1997-01-06",
+     "end": "1997-01-12",
+     "player": "Glenn Robinson",
+     "team": "Milwaukee Bucks"
+    },
+    {
+     "label": "Jan. 13 – Jan. 19",
+     "start": "1997-01-13",
+     "end": "1997-01-19",
+     "player": "Grant Hill",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "Jan. 20 – Jan. 26",
+     "start": "1997-01-20",
+     "end": "1997-01-26",
+     "player": "Mitch Richmond",
+     "team": "Sacramento Kings"
+    },
+    {
+     "label": "Jan. 27 – Feb. 2",
+     "start": "1997-01-27",
+     "end": "1997-02-02",
+     "player": "Glen Rice",
+     "team": "Charlotte Hornets"
+    },
+    {
+     "label": "Feb. 11 – Feb. 16",
+     "start": "1997-02-11",
+     "end": "1997-02-16",
+     "player": "Alonzo Mourning",
+     "team": "Miami Heat"
+    },
+    {
+     "label": "Feb. 17 – Feb. 23",
+     "start": "1997-02-17",
+     "end": "1997-02-23",
+     "player": "Scottie Pippen",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Feb. 24 – Mar. 2",
+     "start": "1997-02-24",
+     "end": "1997-03-02",
+     "player": "Loy Vaught",
+     "team": "Los Angeles Clippers"
+    },
+    {
+     "label": "Mar. 3 – Mar. 9",
+     "start": "1997-03-03",
+     "end": "1997-03-09",
+     "player": "Patrick Ewing",
+     "team": "New York Knicks"
+    },
+    {
+     "label": "Mar. 10 – Mar. 16",
+     "start": "1997-03-10",
+     "end": "1997-03-16",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Mar. 17 – Mar. 23",
+     "start": "1997-03-17",
+     "end": "1997-03-23",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Mar. 24 – Mar. 30",
+     "start": "1997-03-24",
+     "end": "1997-03-30",
+     "player": "Kevin Johnson",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Apr. 1 – Apr. 6",
+     "start": "1997-04-01",
+     "end": "1997-04-06",
+     "player": "Grant Hill",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "Apr. 7 – Apr. 13",
+     "start": "1997-04-07",
+     "end": "1997-04-13",
+     "player": "Allen Iverson",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Apr. 14 – Apr. 20",
+     "start": "1997-04-14",
+     "end": "1997-04-20",
+     "player": "Chris Webber",
+     "team": "Washington Bullets"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1996-11"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1996-12"
+     ],
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1997-01"
+     ],
+     "player": "Grant Hill",
+     "team": "Detroit Pistons"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1997-02"
+     ],
+     "player": "Glen Rice",
+     "team": "Charlotte Hornets"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1997-03"
+     ],
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "April",
+     "months": [
+      "1997-04"
+     ],
+     "player": "Kevin Johnson",
+     "team": "Phoenix Suns"
+    }
+   ]
+  },
+  "1997-98": {
+   "week": [
+    {
+     "label": "Oct. 31 – Nov. 8",
+     "start": "1997-10-31",
+     "end": "1997-11-08",
+     "player": "Dikembe Mutombo",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Nov. 9 – Nov. 15",
+     "start": "1997-11-09",
+     "end": "1997-11-15",
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Nov. 16 – Nov. 22",
+     "start": "1997-11-16",
+     "end": "1997-11-22",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Nov. 23 – Nov. 29",
+     "start": "1997-11-23",
+     "end": "1997-11-29",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Nov. 30 – Dec. 6",
+     "start": "1997-11-30",
+     "end": "1997-12-06",
+     "player": "Wesley Person",
+     "team": "Cleveland Cavaliers"
+    },
+    {
+     "label": "Dec. 7 – Dec. 13",
+     "start": "1997-12-07",
+     "end": "1997-12-13",
+     "player": "Glen Rice",
+     "team": "Charlotte Hornets"
+    },
+    {
+     "label": "Dec. 14 – Dec. 20",
+     "start": "1997-12-14",
+     "end": "1997-12-20",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Dec. 21 – Dec. 27",
+     "start": "1997-12-21",
+     "end": "1997-12-27",
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Dec. 28 – Jan. 3",
+     "start": "1997-12-28",
+     "end": "1998-01-03",
+     "player": "Rik Smits",
+     "team": "Indiana Pacers"
+    },
+    {
+     "label": "Jan. 4 – Jan. 10",
+     "start": "1998-01-04",
+     "end": "1998-01-10",
+     "player": "Steve Smith",
+     "team": "Atlanta Hawks"
+    },
+    {
+     "label": "Jan. 11 – Jan. 17",
+     "start": "1998-01-11",
+     "end": "1998-01-17",
+     "player": "Allen Iverson",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "Jan. 18 – Jan. 24",
+     "start": "1998-01-18",
+     "end": "1998-01-24",
+     "player": "Jayson Williams",
+     "team": "New Jersey Nets"
+    },
+    {
+     "label": "Jan. 25 – Jan. 31",
+     "start": "1998-01-25",
+     "end": "1998-01-31",
+     "player": "David Robinson",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Feb. 10 – Feb. 14",
+     "start": "1998-02-10",
+     "end": "1998-02-14",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Feb. 15 – Feb. 21",
+     "start": "1998-02-15",
+     "end": "1998-02-21",
+     "player": "Nick Anderson",
+     "team": "Orlando Magic"
+    },
+    {
+     "label": "Feb. 22 – Feb. 28",
+     "start": "1998-02-22",
+     "end": "1998-02-28",
+     "player": "Tim Duncan",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "Mar. 1 – Mar. 7",
+     "start": "1998-03-01",
+     "end": "1998-03-07",
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "Mar. 8 – Mar. 14",
+     "start": "1998-03-08",
+     "end": "1998-03-14",
+     "player": "Jason Kidd",
+     "team": "Phoenix Suns"
+    },
+    {
+     "label": "Mar. 15 – Mar. 21",
+     "start": "1998-03-15",
+     "end": "1998-03-21",
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "Mar. 22 – Mar. 28",
+     "start": "1998-03-22",
+     "end": "1998-03-28",
+     "player": "Alonzo Mourning",
+     "team": "Miami Heat"
+    },
+    {
+     "label": "Mar. 29 – Apr. 4",
+     "start": "1998-03-29",
+     "end": "1998-04-04",
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "Apr. 5 – Apr. 11",
+     "start": "1998-04-05",
+     "end": "1998-04-11",
+     "player": "Sam Cassell",
+     "team": "New Jersey Nets"
+    },
+    {
+     "label": "Apr. 12 – Apr. 18",
+     "start": "1998-04-12",
+     "end": "1998-04-18",
+     "player": "Jason Kidd",
+     "team": "Phoenix Suns"
+    }
+   ],
+   "month": [
+    {
+     "label": "November",
+     "months": [
+      "1997-11"
+     ],
+     "player": "Eddie Jones",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1997-12"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "January",
+     "months": [
+      "1998-01"
+     ],
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "February",
+     "months": [
+      "1998-02"
+     ],
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1998-03"
+     ],
+     "player": "Michael Jordan",
+     "team": "Chicago Bulls"
+    },
+    {
+     "label": "April",
+     "months": [
+      "1998-04"
+     ],
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    }
+   ]
+  },
+  "1998-99": {
+   "week": [],
+   "month": [
+    {
+     "label": "February",
+     "months": [
+      "1999-02"
+     ],
+     "player": "Allen Iverson",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "March",
+     "months": [
+      "1999-03"
+     ],
+     "player": "Tim Duncan",
+     "team": "San Antonio Spurs"
+    },
+    {
+     "label": "April",
+     "months": [
+      "1999-04"
+     ],
+     "player": "Jason Kidd",
+     "team": "Phoenix Suns"
+    }
+   ]
+  },
+  "1999-00": {
+   "week": [],
+   "month": [
+    {
+     "label": "October – November",
+     "months": [
+      "1999-10",
+      "1999-11"
+     ],
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "December",
+     "months": [
+      "1999-12"
+     ],
+     "player": "Alonzo Mourning",
+     "team": "Miami Heat"
+    },
+    {
+     "label": "January",
+     "months": [
+      "2000-01"
+     ],
+     "player": "Kevin Garnett",
+     "team": "Minnesota Timberwolves"
+    },
+    {
+     "label": "February",
+     "months": [
+      "2000-02"
+     ],
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "March",
+     "months": [
+      "2000-03"
+     ],
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "April",
+     "months": [
+      "2000-04"
+     ],
+     "player": "Gary Payton",
+     "team": "Seattle SuperSonics"
+    }
+   ]
+  },
+  "2000-01": {
+   "week": [],
+   "month": [
+    {
+     "label": "October – November",
+     "months": [
+      "2000-10",
+      "2000-11"
+     ],
+     "player": "Karl Malone",
+     "team": "Utah Jazz"
+    },
+    {
+     "label": "December",
+     "months": [
+      "2000-12"
+     ],
+     "player": "Kobe Bryant",
+     "team": "Los Angeles Lakers"
+    },
+    {
+     "label": "January",
+     "months": [
+      "2001-01"
+     ],
+     "player": "Allen Iverson",
+     "team": "Philadelphia 76ers"
+    },
+    {
+     "label": "February",
+     "months": [
+      "2001-02"
+     ],
+     "player": "Tracy McGrady",
+     "team": "Orlando Magic"
+    },
+    {
+     "label": "March",
+     "months": [
+      "2001-03"
+     ],
+     "player": "Paul Pierce",
+     "team": "Boston Celtics"
+    },
+    {
+     "label": "April",
+     "months": [
+      "2001-04"
+     ],
+     "player": "Shaquille O'Neal",
+     "team": "Los Angeles Lakers"
+    }
+   ]
+  }
+ },
+ "report": {
+  "1983-84": {
+   "week": 23,
+   "month": 5
+  },
+  "1984-85": {
+   "week": 23,
+   "month": 5
+  },
+  "1985-86": {
+   "week": 23,
+   "month": 5
+  },
+  "1986-87": {
+   "week": 23,
+   "month": 5
+  },
+  "1987-88": {
+   "week": 23,
+   "month": 6
+  },
+  "1988-89": {
+   "week": 23,
+   "month": 6
+  },
+  "1989-90": {
+   "week": 23,
+   "month": 6
+  },
+  "1990-91": {
+   "week": 23,
+   "month": 6
+  },
+  "1991-92": {
+   "week": 0,
+   "month": 0
+  },
+  "1992-93": {
+   "week": 23,
+   "month": 6
+  },
+  "1993-94": {
+   "week": 0,
+   "month": 0
+  },
+  "1994-95": {
+   "week": 0,
+   "month": 0
+  },
+  "1995-96": {
+   "week": 21,
+   "month": 6
+  },
+  "1996-97": {
+   "week": 24,
+   "month": 6
+  },
+  "1997-98": {
+   "week": 23,
+   "month": 6
+  },
+  "1998-99": {
+   "week": 0,
+   "month": 3
+  },
+  "1999-00": {
+   "week": 0,
+   "month": 6
+  },
+  "2000-01": {
+   "week": 0,
+   "month": 6
+  }
+ }
+}

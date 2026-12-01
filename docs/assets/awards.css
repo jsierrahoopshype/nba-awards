@@ -1,0 +1,140 @@
+/* HoopsMatic NBA Awards. (c) 2026 Jorge Sierra / HoopsMatic.com, https://hoopsmatic.com
+   Original work. Unauthorized copying, reproduction, redistribution or derivative use of this
+   code, its text, or its design is prohibited. build-id: awards-2026-12-01
+   Design tokens follow the NBA Polymarket tracker section. */
+
+:root{
+  --bg:#f5f5f7;--surface:#fff;--surface-hover:#f0f0f2;--border:#d1d1d6;
+  --text:#1d1d1f;--text-secondary:#6e6e73;--accent:#2563eb;--accent-dim:rgba(59,130,246,.15);
+  --green:#1d8a40;--orange:#8a5300;--orange-dim:rgba(245,158,11,.18);
+  --head-bg:#ececef;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:115%;-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);
+  color:var(--text);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;
+  touch-action:manipulation;overflow-x:hidden}
+.container{max-width:1400px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.container.narrow{max-width:1100px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.6rem 1rem;border:1px solid var(--border);z-index:10}
+
+h1{font-size:1.55rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;text-wrap:balance;margin-bottom:.4rem}
+h2{font-size:1.1rem;font-weight:700;letter-spacing:-.01em;margin:1.8rem 0 .7rem;text-wrap:balance;scroll-margin-top:1rem}
+h3{font-size:.95rem;font-weight:700}
+.glabel{font-size:.8rem;font-weight:600;color:var(--text-secondary);margin:.6rem 0 .3rem}
+.subtitle{color:var(--text-secondary);font-size:.9rem;margin-bottom:1rem;max-width:48rem}
+.small{color:var(--text-secondary);font-size:.78rem;margin:-.3rem 0 .7rem}
+.note{font-size:.78rem;color:var(--orange);background:var(--orange-dim);border-radius:8px;padding:.5rem .7rem;margin:.2rem 0 .6rem}
+.empty{color:var(--text-secondary)}
+
+.back{font-size:.78rem;font-family:'JetBrains Mono',monospace;color:var(--text-secondary);
+  display:inline-flex;align-items:center;min-height:44px;margin-bottom:.4rem}
+.back:hover{color:var(--accent);text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border:1px solid var(--border);
+  border-radius:8px;background:var(--surface);font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:600;
+  color:var(--text)}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.pager{display:flex;justify-content:space-between;gap:.5rem;margin:.4rem 0 .6rem}
+.more{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+
+.tag-retro{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;padding:.08rem .4rem;border-radius:4px;
+  background:var(--orange-dim);color:var(--orange);white-space:nowrap;vertical-align:middle}
+
+/* award block */
+.award{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.7rem .8rem .5rem;margin-bottom:.7rem}
+.season-card{content-visibility:auto;contain-intrinsic-size:auto 320px}
+.ahead{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.3rem}
+.ahead h2,.ahead h3{margin:0}
+.ahead h2{font-size:1rem}
+.ahead a{display:inline-flex;align-items:center;min-height:44px}
+
+/* player rows: headshot (when we have one) always starts the line */
+.plist{list-style:none}
+.plist>li{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.2rem 0;border-top:1px solid var(--surface-hover)}
+.plist>li:first-child{border-top:none}
+.hs{width:40px;height:40px;border-radius:50%;background:var(--head-bg);object-fit:cover;flex:none}
+.who{display:flex;flex-direction:column;min-width:0;flex:1}
+.pn{font-weight:600;color:var(--text);display:inline-flex;align-items:center;min-height:28px;overflow-wrap:anywhere}
+.pn:hover{color:var(--accent)}
+.tm{font-size:.74rem;color:var(--text-secondary);overflow-wrap:anywhere}
+.mk{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-secondary);white-space:nowrap;text-align:right}
+.plist>li.win .mk{color:var(--green);font-weight:700}
+.plist>li.win .pn{font-weight:700}
+/* stretched link: the whole row (48px+) is the name's tap target */
+.plist>li{position:relative}
+.plist .pn::after{content:"";position:absolute;inset:0}
+
+.weeks{list-style:none}
+.weeks>.wk{padding:.35rem 0;border-top:1px solid var(--border)}
+.weeks>.wk:first-child{border-top:none}
+.wkl{display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-secondary);font-weight:600}
+
+/* chips (season links on player pages, hubs) */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .5rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .7rem;border:1px solid var(--border);
+  border-radius:8px;background:var(--surface);font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:600;color:var(--text)}
+.chip:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.chip .pl{color:var(--text-secondary);font-weight:500}
+.lbl{font-size:.72rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;font-weight:600;margin-top:.3rem}
+.names{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:0 1rem}
+.names a{display:flex;align-items:center;min-height:44px}
+
+/* player header */
+.phead{display:flex;align-items:center;gap:1rem;margin-bottom:.5rem}
+.phead .hs{width:96px;height:96px}
+.phead h1{margin-bottom:.2rem}
+
+/* season totals table on player pages */
+table.tot{border-collapse:collapse;font-size:.84rem;margin:.2rem 0 .4rem;min-width:14rem}
+table.tot th,table.tot td{padding:.15rem .9rem .15rem 0;text-align:left;font-variant-numeric:tabular-nums}
+table.tot thead th{font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-secondary)}
+table.tot tbody th a{display:inline-flex;align-items:center;min-height:44px;font-family:'JetBrains Mono',monospace;font-size:.78rem}
+
+/* main page */
+.otd{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.6rem .8rem;min-height:12rem}
+.otd-season{margin-bottom:.3rem}
+.grid-wrap{overflow:auto;max-width:100%;max-height:min(70vh,640px);background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;overscroll-behavior-x:contain}
+table.grid{border-collapse:separate;border-spacing:0;font-size:.8rem;min-width:56rem;width:100%}
+table.grid th,table.grid td{padding:.35rem .55rem;border-bottom:1px solid var(--surface-hover);text-align:left;vertical-align:top}
+table.grid thead th{position:sticky;top:0;z-index:2;background:var(--head-bg);font-size:.66rem;text-transform:uppercase;
+  letter-spacing:.04em;color:var(--text-secondary);white-space:nowrap}
+table.grid tbody th{position:sticky;left:0;z-index:1;background:var(--surface);font-family:'JetBrains Mono',monospace;
+  font-size:.74rem;white-space:nowrap}
+table.grid thead th:first-child{left:0;z-index:3}
+table.grid a{display:inline-flex;align-items:center;min-height:44px}
+table.grid .pn{font-weight:500;overflow-wrap:normal}
+table.grid td{min-width:8.5rem}
+table.grid td.na{color:var(--text-secondary)}
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+table.lb{width:100%;border-collapse:collapse;font-size:.84rem}
+table.lb thead th{background:var(--surface-hover);color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;
+  font-size:.62rem;font-weight:600;padding:.6rem .4rem;text-align:center;border-bottom:1px solid var(--border)}
+table.lb thead th.left{text-align:left}
+table.lb td{padding:.25rem .4rem;text-align:center;font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--surface-hover)}
+table.lb td.nm{text-align:left;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:.5rem}
+table.lb td.nm .hs{width:32px;height:32px}
+table.lb td.nm .pn{min-height:44px}
+table.lb td.rk{color:var(--text-secondary);width:2rem}
+table.lb td.gain{color:var(--green);font-weight:700}
+
+.aw-footer{max-width:880px;margin:0 auto;padding:1.5rem 1rem 2.5rem;text-align:center;font-size:.8125rem;line-height:1.6;color:var(--text-secondary)}
+.aw-footer a{display:inline-block;min-height:44px;line-height:44px}
+.aw-footer .credit{margin-bottom:.4rem}
+/* on hoopsmatic.com the Worker adds the shared footer with the same two lines */
+body:has(.hm-site-footer) .aw-contact{display:none}
+
+@media (max-width:560px){
+  h1{font-size:1.3rem}
+  .container{padding:1rem .75rem 2.5rem}
+  .award{padding:.6rem .65rem .4rem}
+  .phead .hs{width:72px;height:72px}
+  table.lb thead th{font-size:.56rem;padding:.5rem .25rem}
+  table.lb td{padding:.2rem .25rem;font-size:.78rem}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

@@ -1,0 +1,50 @@
+name: nightly-rebuild
+
+# Re-downloads awards.json and awardVotes.json (plus the roster, headshot and
+# player-season team files the build matches names and teams with) from
+# jsierrahoopshype/nba-player-data, rebuilds docs/, runs the tests and commits
+# only when the built site changed. No secrets or tokens beyond the default
+# GITHUB_TOKEN.
+on:
+  schedule:
+    - cron: "20 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download sources (one retry)
+        run: python scripts/fetch_sources.py || { sleep 30; python scripts/fetch_sources.py; }
+
+      - name: Build site
+        run: python scripts/build.py
+
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit if the site changed
+        run: |
+          if [ -z "$(git status --porcelain docs)" ]; then
+            echo "Built site unchanged, nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs data
+          git commit -m "nightly: rebuild awards $(date -u '+%Y-%m-%d') UTC"
+          git push
