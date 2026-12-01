@@ -163,3 +163,34 @@ def franchise_name(code, season_end):
         if lo <= season_end <= hi:
             return name
     return None
+
+
+# ---------------------------------------------------------------------------
+# Franchise pages: one page per franchise, under the slug of its current (or, for a
+# defunct franchise, its last) name. Every season keeps the name it played under.
+def _slug(s):
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", s.lower().replace(".", "")).strip("-")
+
+
+FRANCHISE_SLUG = {code: _slug(spans[-1][2]) for code, spans in FRANCHISE.items()}
+for _c, _s in list(FRANCHISE_SLUG.items()):        # a defunct franchise sharing an active one's name
+    if FRANCHISE[_c][-1][1] != 9999 and list(FRANCHISE_SLUG.values()).count(_s) > 1:
+        FRANCHISE_SLUG[_c] = f"{_s}-{FRANCHISE[_c][0][0] - 1}-{str(FRANCHISE[_c][-1][1])[-2:]}"
+FRANCHISE_NOW = {code: spans[-1][2] for code, spans in FRANCHISE.items()}
+ACTIVE = {code for code, spans in FRANCHISE.items() if spans[-1][1] == 9999}
+_BY_NAME = {}
+for _code, _spans in FRANCHISE.items():
+    for _lo, _hi, _name in _spans:
+        _BY_NAME.setdefault(_name, []).append((_lo, _hi, _code))
+
+
+def franchise_of(name, season_end):
+    """Franchise code for a team name as it was that season (None if unknown)."""
+    spans = _BY_NAME.get(clean_team(name))
+    if not spans:
+        return None
+    for lo, hi, code in spans:
+        if lo <= season_end <= hi:
+            return code
+    return min(spans, key=lambda s: min(abs(season_end - s[0]), abs(season_end - s[1])))[2]

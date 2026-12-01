@@ -1,24 +1,14 @@
 /* HoopsMatic NBA Awards. (c) 2026 Jorge Sierra / HoopsMatic.com, https://hoopsmatic.com
    Original work. Unauthorized copying, reproduction, redistribution or derivative use of this
-   code, its text, or its design is prohibited. build-id: awards-2026-12-01 */
+   code, its text, or its design is prohibited. build-id: awards-2026-12-02 */
 (function () {
   "use strict";
-  var box = document.getElementById("otd");
-  var src = document.getElementById("otd-data");
-  if (!box || !src) return;
-  var seasons;
-  try { seasons = JSON.parse(src.textContent); } catch (err) { return; }
-  if (!seasons || !seasons.length) return;
-
-  // Same season for everyone on a given UTC day; moves to the next one each day.
-  var now = new Date();
-  var day = Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 864e5);
-  var pick = seasons[(day * 7919) % seasons.length];
-
-  // Links in the data are site-relative ("players/x/"); this page is the section root.
-  var base = "";
   var _hmSig = "hm-awards-f5773dea-s";
+  var doc = document.documentElement;
+  doc.classList.add("js");
   var IMG = "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/";
+  var resBox = document.getElementById("q-res");
+  var ROOT = resBox ? resBox.getAttribute("data-root") : "./";
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -26,33 +16,304 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  var frag = document.createDocumentFragment();
-  var p = el("p", "otd-season");
-  var a = el("a", "btn", pick[0] + " season");
-  a.href = base + "seasons/" + pick[0] + "/";
-  p.appendChild(a);
-  frag.appendChild(p);
-  var ol = el("ol", "plist");
-  pick[1].forEach(function (it) {
-    var li = el("li");
-    if (it[4]) {
-      var img = el("img", "hs");
-      img.src = IMG + encodeURIComponent(it[4]) + ".webp";
-      img.alt = ""; img.width = 40; img.height = 40; img.decoding = "async";
-      img.onerror = function () { this.remove(); };
-      li.appendChild(img);
-    }
-    var who = el("span", "who");
-    var pn = el("a", "pn", it[1]);
-    pn.href = base + it[2];
-    who.appendChild(pn);
-    who.appendChild(el("span", "tm", it[0]));
-    li.appendChild(who);
-    var mk = el("span", "mk");
-    if (it[3]) mk.appendChild(el("span", "tag-retro", "Retro"));
-    li.appendChild(mk);
-    ol.appendChild(li);
+  function fold(s) {
+    return String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
+      .replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function getJSON(path) {
+    return fetch(ROOT + path, { credentials: "omit" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  }
+
+  /* ---- More stats (phones): expands in place ---- */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".mst") : null;
+    if (!b) return;
+    var li = b.closest(".r");
+    if (!li) return;
+    var open = li.classList.toggle("open");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.textContent = open ? "Fewer stats" : "More stats";
   });
-  frag.appendChild(ol);
-  box.replaceChildren(frag);
+
+  /* ---- Winner vs runner-up: open the panel a link points at; share that exact view ---- */
+  function openHash() {
+    if (!location.hash) return;
+    var t;
+    try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    if (t && t.tagName === "DETAILS") t.open = true;
+  }
+  openHash();
+  window.addEventListener("hashchange", openHash);
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest ? ev.target.closest("a.share") : null;
+    if (!a) return;
+    var url = location.href.split("#")[0] + a.getAttribute("href");
+    if (navigator.share) {
+      ev.preventDefault();
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      ev.preventDefault();
+      history.replaceState(null, "", a.getAttribute("href"));
+      navigator.clipboard.writeText(url).then(function () { a.textContent = "Link copied"; }, function () {});
+    }
+  });
+
+  /* ---- Search: inline results below the field (no overlay) ---- */
+  var input = document.getElementById("q");
+  var idx = null, loading = null, sel = -1, links = [];
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    if (!loading) loading = getJSON("assets/search.json").then(function (d) { idx = d; return d; });
+    return loading;
+  }
+  function wordsMatch(hay, toks) {
+    // every query token is the start of a word in hay
+    var ws = (" " + hay).split(" ");
+    return toks.every(function (t) { return ws.some(function (w) { return w.indexOf(t) === 0; }); });
+  }
+  function phraseIn(q, phrase) {
+    return phrase && (" " + q + " ").indexOf(" " + phrase + " ") >= 0;
+  }
+  function findAward(q) {
+    var best = null, len = 0;
+    idx.a.forEach(function (a) {
+      [a[2]].concat(a[3]).forEach(function (p) {
+        if (phraseIn(q, p) && p.length > len) { best = a; len = p.length; }
+      });
+    });
+    return best ? { a: best, phrase: best && longest(best, q) } : null;
+  }
+  function longest(a, q) {
+    var l = "";
+    [a[2]].concat(a[3]).forEach(function (p) { if (phraseIn(q, p) && p.length > l.length) l = p; });
+    return l;
+  }
+  function seasonOf(q) {
+    var m = q.match(/\b(19[4-9]\d|20[0-3]\d)(?: (\d{2}))?\b/);
+    if (!m) return null;
+    var y = +m[1];
+    var lab = m[2] ? y + "-" + m[2] : (y - 1) + "-" + String(y).slice(2);
+    var hit = idx.s.filter(function (s) { return s[0] === lab; })[0];
+    return hit ? { s: hit, raw: m[0] } : null;
+  }
+  function strip(q, part) {
+    return (" " + q + " ").replace(" " + part + " ", " ").replace(/\s+/g, " ").trim();
+  }
+  function players(q, n) {
+    var toks = q.split(" ").filter(Boolean);
+    if (!toks.length) return [];
+    var out = [];
+    idx.p.forEach(function (p) {
+      var alias = p[4].some(function (a) { return a === q || (q.length > 2 && a.indexOf(q) === 0); });
+      if (alias || wordsMatch(p[2], toks)) out.push({ p: p, s: (alias ? 1e6 : 0) + p[3] });
+    });
+    out.sort(function (a, b) { return b.s - a.s; });
+    return out.slice(0, n).map(function (x) { return x.p; });
+  }
+  function teams(q) {
+    var toks = q.split(" ").filter(Boolean);
+    return idx.t.filter(function (t) {
+      return t[3].some(function (a) { return a === q || (q.length > 2 && a.indexOf(q) === 0); }) ||
+        t[2].some(function (n) { return wordsMatch(n, toks); });
+    }).slice(0, 5);
+  }
+  function search(raw) {
+    var q = fold(raw), groups = [];
+    if (!q) return groups;
+    var top = [];
+    var aw = findAward(q), ss = seasonOf(q);
+    var rest = q;
+    if (aw) rest = strip(rest, aw.phrase);
+    if (ss) rest = strip(rest, fold(ss.raw));
+    var who = rest ? players(rest, 1) : [];
+    if (aw && who.length) {
+      top.push([who[0][0] + ": " + aw.a[0], who[0][1] + "#a-" + aw.a[1].replace(/\/$/, ""), "Player honors"]);
+    }
+    if (aw && ss) {
+      var has = (idx.have[aw.a[1].replace(/\/$/, "")] || []).indexOf(ss.s[0]) >= 0;
+      top.push([ss.s[0] + " " + aw.a[0], has ? aw.a[1] + "#s-" + ss.s[0] : ss.s[1], has ? "Award, that season" : "Season"]);
+    }
+    if (top.length) groups.push(["Best match", top]);
+    var pl = players(q, 8);
+    if (!pl.length && rest && rest !== q) pl = players(rest, 8);
+    if (pl.length) groups.push(["Players", pl.map(function (p) { return [p[0], p[1], p[3] ? p[3] + " honors" : ""]; })]);
+    var al = idx.a.filter(function (a) {
+      var toks = q.split(" ");
+      return wordsMatch(a[2], toks) || a[3].some(function (x) { return x === q || (q.length > 1 && x.indexOf(q) === 0); });
+    });
+    if (aw && al.indexOf(aw.a) < 0) al.unshift(aw.a);
+    if (al.length) groups.push(["Awards", al.slice(0, 6).map(function (a) { return [a[0], a[1], ""]; })]);
+    var sl = ss ? [ss.s] : idx.s.filter(function (s) { return s[0].indexOf(q.replace(" ", "-")) === 0; }).slice(0, 5);
+    if (sl.length) groups.push(["Seasons", sl.map(function (s) { return [s[0] + " season", s[1], ""]; })]);
+    var tl = teams(q);
+    if (!tl.length && rest && rest !== q) tl = teams(rest);
+    if (tl.length) groups.push(["Teams", tl.map(function (t) { return [t[0], t[1], ""]; })]);
+    return groups;
+  }
+  function render(groups, raw) {
+    resBox.replaceChildren();
+    links = []; sel = -1;
+    if (!raw.trim()) { resBox.hidden = true; return; }
+    if (!groups.length) {
+      resBox.appendChild(el("p", "none", "No players, awards, seasons or teams match “" + raw.trim() + "”."));
+    }
+    groups.forEach(function (g, gi) {
+      var h = el("h2", null, g[0]); h.id = "qg" + gi;
+      var ul = el("ul"); ul.setAttribute("aria-labelledby", h.id);
+      g[1].forEach(function (it) {
+        var li = el("li"), a = el("a", null, it[0]);
+        a.href = ROOT + it[1];
+        if (it[2]) a.appendChild(el("small", null, it[2]));
+        a.setAttribute("aria-selected", "false");
+        li.appendChild(a); ul.appendChild(li); links.push(a);
+      });
+      resBox.appendChild(h); resBox.appendChild(ul);
+    });
+    resBox.hidden = false;
+  }
+  function mark(i) {
+    links.forEach(function (a, j) { a.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    sel = i;
+  }
+  var timer;
+  if (input && resBox) {
+    var params = new URLSearchParams(location.search);
+    input.addEventListener("focus", function () { load().catch(function () {}); }, { once: true });
+    input.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var v = input.value;
+        load().then(function () { render(search(v), v); }).catch(function () {
+          resBox.replaceChildren(el("p", "none", "Search is unavailable right now."));
+          resBox.hidden = false;
+        });
+      }, 80);
+    });
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown" && links.length) { ev.preventDefault(); mark((sel + 1) % links.length); }
+      else if (ev.key === "ArrowUp" && links.length) { ev.preventDefault(); mark(sel <= 0 ? links.length - 1 : sel - 1); }
+      else if (ev.key === "Enter") {
+        ev.preventDefault();
+        if (ev.isComposing || ev.keyCode === 229) return;       // IME confirming a character
+        var a = links[sel >= 0 ? sel : 0];
+        if (a) location.href = a.href;
+      } else if (ev.key === "Escape") { input.value = ""; render([], ""); }
+    });
+    if (params.get("q")) {
+      input.value = params.get("q");
+      load().then(function () { render(search(input.value), input.value); }).catch(function () {});
+    }
+  }
+
+  /* ---- Career accolade leaders: view + filters in the URL (?view=, ?filter=) ---- */
+  var lead = document.getElementById("lead-body");
+  if (!lead) return;
+  var DEF_VIEW = "official", DEF_CATS = ["major", "team", "playoff"];
+  var data = null;
+  var viewBtns = [].slice.call(document.querySelectorAll(".tg[data-view]"));
+  var catBtns = [].slice.call(document.querySelectorAll(".tg[data-cat]"));
+  function state() {
+    var p = new URLSearchParams(location.search);
+    var v = p.get("view");
+    if (["official", "retro", "gains"].indexOf(v) < 0) v = DEF_VIEW;
+    var f = p.get("filter");
+    var cats = f ? f.split(",").filter(function (c) { return ["major", "team", "playoff", "weekly"].indexOf(c) >= 0; }) : DEF_CATS.slice();
+    if (!cats.length) cats = DEF_CATS.slice();
+    return { view: v, cats: cats };
+  }
+  function urlFor(st) {
+    var p = new URLSearchParams(location.search);
+    p.delete("view"); p.delete("filter");
+    if (st.view !== DEF_VIEW) p.set("view", st.view);
+    var c = st.cats.slice().sort().join(","), d = DEF_CATS.slice().sort().join(",");
+    if (c !== d) p.set("filter", st.cats.join(","));
+    var s = p.toString().replace(/%2C/gi, ",");
+    return location.pathname + (s ? "?" + s : "") + location.hash;
+  }
+  function rankLabels(vals) {
+    var cnt = {};
+    vals.forEach(function (v) { cnt[v] = (cnt[v] || 0) + 1; });
+    return vals.map(function (v) { var r = vals.indexOf(v) + 1; return cnt[v] > 1 ? "T-" + r : String(r); });
+  }
+  function draw(st) {
+    viewBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === st.view ? "true" : "false"); });
+    catBtns.forEach(function (b) { b.setAttribute("aria-pressed", st.cats.indexOf(b.dataset.cat) >= 0 ? "true" : "false"); });
+    var col = document.getElementById("lead-col");
+    if (col) col.textContent = { official: "NBA", retro: "NBA + Retro", gains: "Retro gains" }[st.view];
+    if (!data) return;
+    var rows = [];
+    data.players.forEach(function (p) {
+      var nba = 0, retro = 0, parts = [];
+      Object.keys(p[3]).forEach(function (i) {
+        var aw = data.awards[+i];
+        if (st.cats.indexOf(aw[2]) < 0) return;
+        var c = p[3][i];
+        nba += c[0]; retro += c[1];
+        var n = st.view === "official" ? c[0] : st.view === "gains" ? c[1] : c[0] + c[1];
+        if (n) parts.push([+i, n, aw]);
+      });
+      var t = st.view === "official" ? nba : st.view === "gains" ? retro : nba + retro;
+      if (t > 0) rows.push({ t: t, nba: nba, p: p, parts: parts });
+    });
+    rows.sort(function (a, b) {
+      return b.t - a.t || b.nba - a.nba || (a.p[1] < b.p[1] ? -1 : a.p[1] > b.p[1] ? 1 : 0);
+    });
+    rows = rows.slice(0, 50);
+    var ranks = rankLabels(rows.map(function (r) { return r.t; }));
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (r, i) {
+      var tr = el("tr");
+      tr.appendChild(el("td", "rk", ranks[i]));
+      var td = el("td", "l");
+      if (r.p[2]) {
+        var ph = el("span", "ph"); ph.style.setProperty("--s", "24px");
+        var img = el("img"); img.src = IMG + encodeURIComponent(r.p[2]) + ".webp"; img.alt = "";
+        img.width = 24; img.height = 24; img.loading = "lazy";
+        img.onerror = function () { ph.remove(); };
+        ph.appendChild(img); td.appendChild(ph);
+      }
+      var a = el("a", "pn", r.p[1]); a.href = ROOT + "players/" + r.p[0] + "/";
+      td.appendChild(a);
+      var sm = el("small", "bd");
+      r.parts.sort(function (x, y) { return x[0] - y[0]; }).forEach(function (pt, j) {
+        if (j) sm.appendChild(document.createTextNode(" · "));
+        var l = el("a", null, pt[1] + " " + pt[2][1]);
+        l.href = ROOT + "players/" + r.p[0] + "/#a-" + pt[2][0];
+        sm.appendChild(l);
+      });
+      td.appendChild(sm);
+      tr.appendChild(td);
+      tr.appendChild(el("td", "tot", String(r.t)));
+      frag.appendChild(tr);
+    });
+    lead.replaceChildren(frag);
+  }
+  function ensure(st) {
+    draw(st);
+    if (data) return;
+    getJSON("assets/leaders.json").then(function (d) { data = d; draw(state()); }).catch(function () {
+      var note = document.getElementById("lead-scope");
+      if (note) note.textContent = "Couldn't load the other views. Reload the page to try again; the table shows official honors.";
+    });
+  }
+  function go(st) {
+    history.pushState(st, "", urlFor(st));
+    ensure(st);
+  }
+  viewBtns.forEach(function (b) {
+    b.addEventListener("click", function () { var st = state(); st.view = b.dataset.view; go(st); });
+  });
+  catBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var st = state(), i = st.cats.indexOf(b.dataset.cat);
+      if (i >= 0) { if (st.cats.length > 1) st.cats.splice(i, 1); } else st.cats.push(b.dataset.cat);
+      go(st);
+    });
+  });
+  window.addEventListener("popstate", function () { ensure(state()); });
+  var st0 = state();
+  if (st0.view !== DEF_VIEW || st0.cats.slice().sort().join() !== DEF_CATS.slice().sort().join()) ensure(st0);
 })();

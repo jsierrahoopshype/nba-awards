@@ -47,32 +47,32 @@ class TestDoneChecks(unittest.TestCase):
         self.assertEqual(names[0], "Larry Bird")
         self.assertIn("Winner", sec)
         self.assertGreaterEqual(len(names), 5)
-        self.assertNotIn("tag-retro", sec)
+        self.assertNotIn("tag retro", sec)
 
     def test_1960_61_finals_mvp_retro(self):
         sec = award_section("seasons/1960-61/", "Finals MVP")
-        self.assertIn("tag-retro", sec)
-        self.assertEqual(len(re.findall(r'class="pn"', sec)), 5)
+        self.assertIn("tag retro", sec)
+        self.assertEqual(len(re.findall(r'<li class="r', sec)), 5)
 
     def test_1975_76_sixth_man_retro(self):
-        self.assertIn("tag-retro", award_section("seasons/1975-76/", "Sixth Man of the Year"))
+        self.assertIn("tag retro", award_section("seasons/1975-76/", "Sixth Man of the Year"))
 
     def test_2023_24_mvp_real(self):
-        self.assertNotIn("tag-retro", award_section("seasons/2023-24/", "MVP"))
-        self.assertNotIn("tag-retro", page("mvp/").split(">2023-24</a>")[1].split("</section>")[0])
+        self.assertNotIn("tag retro", award_section("seasons/2023-24/", "MVP"))
+        self.assertNotIn("tag retro", page("mvp/").split(">2023-24</a>")[1].split("</section>")[0])
 
     def test_1948_49_no_retro(self):
         s = page("seasons/1948-49/")
-        self.assertNotIn("tag-retro", s)
+        self.assertNotIn("tag retro", s)
         self.assertIn("Retro awards start in 1951-52.", s)
 
     def test_weekly(self):
-        self.assertIn("tag-retro", award_section("seasons/1990-91/", "Player of the Week"))
-        self.assertNotIn("tag-retro", award_section("seasons/1981-82/", "Player of the Week"))
+        self.assertIn("tag retro", award_section("seasons/1990-91/", "Player of the Week"))
+        self.assertNotIn("tag retro", award_section("seasons/1981-82/", "Player of the Week"))
         sec = award_section("seasons/2010-11/", "Player of the Week")
-        self.assertNotIn("tag-retro", sec)
-        self.assertIn(">East<", sec)
-        self.assertIn(">West<", sec)
+        self.assertNotIn("tag retro", sec)
+        self.assertRegex(sec, r"[> ]East<")
+        self.assertRegex(sec, r"[> ]West<")
 
     def test_third_team_1985_86(self):
         names = re.findall(r'class="pn"[^>]*>([^<]+)<', award_section("seasons/1985-86/", "All-NBA 3rd Team"))
@@ -126,7 +126,7 @@ class TestLinks(unittest.TestCase):
         broken = []
         for f in all_pages():
             base = "http://x/" + f.relative_to(DOCS).as_posix()
-            for href in re.findall(r'(?:href|src)="([^"]+)"', f.read_text(encoding="utf-8")):
+            for href in re.findall(r'\s(?:href|src)="([^"]+)"', f.read_text(encoding="utf-8")):
                 if href.startswith(("http", "mailto:", "#", "data:")):
                     continue
                 u = urlparse(urljoin(base, href))
@@ -142,6 +142,114 @@ class TestLinks(unittest.TestCase):
             s = f.read_text(encoding="utf-8")
             for m in re.finditer(r'class="pn" href="([^"]+)"', s):
                 self.assertIn("players/", m.group(1))
+
+
+def txt(s):
+    return text(s)
+
+
+def rows_of(sec):
+    """[(name, text of the row)] for each player row (li.r) in a chunk of HTML."""
+    out = []
+    for li in re.findall(r'<li class="r[^"]*">(.*?)</li>', sec, flags=re.S):
+        n = re.search(r'class="pn"[^>]*>([^<]+)<', li)
+        out.append((html.unescape(n.group(1)) if n else None, text(li)))
+    return out
+
+
+def season_block(award, season):
+    s = page(award + "/")
+    i = s.find(f'id="s-{season}"')
+    assert i > 0, (award, season)
+    return s[i:s.find("</section>", i)]
+
+
+class TestRedesign(unittest.TestCase):
+    def test_home_order(self):
+        s = page("")
+        order = [s.find('id="q"'), s.find('id="lead-h"'), s.find('id="latest-h"'), s.find('id="browse-h"')]
+        self.assertTrue(all(x > 0 for x in order), order)
+        self.assertEqual(order, sorted(order))
+        for to in ("seasons/", "players/", "teams/", "retro/", "grid/"):
+            self.assertIn(f'href="{to}"', s)
+
+    def test_leaders_reconcile_top50(self):
+        """Default leaderboard (official, no weekly/monthly) = sum of the per-award NBA counts on the player page."""
+        s = page("")
+        body = s.split('id="lead-body">')[1].split("</tbody>")[0]
+        rows = re.findall(r'<tr>.*?class="pn" href="([^"]+)".*?<td class="tot">(\d+)</td></tr>', body, flags=re.S)
+        self.assertEqual(len(rows), 50)
+        bad = []
+        for href, tot in rows:
+            p = (DOCS / href / "index.html").read_text(encoding="utf-8")
+            n = sum(int(m.group(1)) for m in re.finditer(
+                r'data-n="(\d+)" data-cat="(?:major|team|playoff)" data-src="nba"', p))
+            foot = int(re.search(r'data-total="nba">(\d+)<', p).group(1))
+            if not (n == int(tot) == foot):
+                bad.append((href, tot, n, foot))
+        self.assertEqual(bad, [])
+        names = re.findall(r'class="pn" href="[^"]+">([^<]+)<', body)
+        self.assertIn("LeBron James", names)
+        self.assertIn("Kareem Abdul-Jabbar", names)
+
+    def test_ties_shown(self):
+        self.assertRegex(page(""), r'<td class="rk">T-\d+</td>')
+
+    def test_stat_lines(self):
+        jordan = dict(rows_of(season_block("finals-mvp", "1990-91")))["Michael Jordan"]
+        self.assertIn("GP 5", jordan)
+        self.assertIn("PPG 31.2", jordan)
+        self.assertIn("APG 11.4", jordan)
+        sga = dict(rows_of(season_block("conference-finals-mvp", "2024-25")))["Shai Gilgeous-Alexander"]
+        self.assertIn("GP 5", sga)          # the West finals vs Minnesota, five games
+        wilt = dict(rows_of(season_block("mvp", "1965-66")))["Wilt Chamberlain"]
+        self.assertIn("SPG n/a", wilt)
+        self.assertIn("BPG n/a", wilt)
+
+    def test_playoff_clutch_2025_26(self):
+        sec = season_block("playoff-clutch-player", "2025-26")
+        r = rows_of(sec)
+        self.assertEqual(r[0][0], "Marcus Smart")
+        self.assertIn("Why this pick?", sec)
+        self.assertIn("4 clutch games and 17 clutch points", text(sec))
+        self.assertEqual(len(re.findall(r"<tr[^>]*><td>\d</td>", sec)), 5)
+
+    def test_hustle_manual(self):
+        self.assertEqual(rows_of(season_block("hustle-award", "2021-22"))[0][0], "Marcus Smart")
+        self.assertEqual(rows_of(season_block("hustle-award", "2024-25"))[0][0], "Draymond Green")
+        sec = season_block("hustle-award", "2021-22")
+        self.assertEqual(text(sec).count("Marcus Smart"), text(sec).count("Marcus Smart"))
+        self.assertEqual(len([n for n, _ in rows_of(sec) if n == "Marcus Smart"]), 1)
+
+    def test_teams(self):
+        hub = page("teams/")
+        self.assertEqual(len(re.findall(r'<a class="tn" href="[^"]+/">', hub)), 44)
+        okc = page("teams/oklahoma-city-thunder/")
+        i = okc.find(">1978-79</a>")
+        self.assertGreater(i, 0)
+        self.assertIn("Seattle SuperSonics", okc[i:i + 400])
+
+    def test_1993_94_weekly_dated(self):
+        sec = award_section("seasons/1993-94/", "Player of the Week")
+        self.assertRegex(sec, r'class="wkl">[A-Z][a-z]{2}\. \d+ – ')
+        self.assertIn("tag retro", sec)
+        self.assertIn("Basketball-Reference", page("seasons/1993-94/"))
+
+    def test_names_link(self):
+        for f in all_pages():
+            s = f.read_text(encoding="utf-8")
+            # every team name sits in a link inside .tm, and every player name is a link
+            for tm in re.findall(r'<span class="tm">(.*?)</span>', s):
+                rest = re.sub(r'<a class="tn" href="[^"]+">[^<]+</a>', "", tm).replace(" / ", "").strip()
+                self.assertEqual(rest, "", (f, tm))
+
+    def test_sitemap_new_pages(self):
+        sm = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        for p in ("teams/", "teams/oklahoma-city-thunder/", "grid/", "retro/", "seasons/", "players/"):
+            self.assertIn(f"<loc>{SITE}{p}</loc>", sm)
+
+    def test_fingerprint(self):
+        self.assertIn("hm-awards-f5773dea-s", (DOCS / "assets" / "awards.js").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

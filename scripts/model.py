@@ -84,12 +84,13 @@ award("all-rookie-2nd-team", "All-Rookie 2nd Team", R, "team", real="All-Rookie 
 award("all-star", "All-Star", R, "allstar", real="All-Star")
 award("all-star-mvp", "All-Star MVP", R, "indiv", real="All-Star MVP")
 award("player-of-the-week", "Player of the Week", R, "periodic", real="Player of the Week",
-      wiki="week", csv="Player of the Week")
+      wiki="week", csv="Player of the Week", modern="week")
 award("player-of-the-month", "Player of the Month", R, "periodic", real="Player of the Month",
-      wiki="month", csv="Player of the Month")
+      wiki="month", csv="Player of the Month", modern="month")
 award("defensive-player-of-the-month", "Defensive Player of the Month", R, "periodic",
-      real="Defensive Player of the Month", csv="Defensive Player of the Month", retro_rng=(2017, 2024))
-award("rookie-of-the-month", "Rookie of the Month", R, "periodic", real="Rookie of the Month")
+      real="Defensive Player of the Month", csv="Defensive Player of the Month", retro_rng=(2017, 2024),
+      modern="defense")
+award("rookie-of-the-month", "Rookie of the Month", R, "periodic", real="Rookie of the Month", modern="rookie")
 
 AWARDS = A
 BY_SLUG = {a["slug"]: a for a in A}
@@ -119,7 +120,39 @@ def load_sources():
     pst = json.loads((src / "player_season_teams.json").read_text(encoding="utf-8"))
     wpath = DATA / "real_weekly_monthly.json"
     wiki = json.loads(wpath.read_text(encoding="utf-8")) if wpath.exists() else {"seasons": {}}
-    return dict(awards=awards, votes=votes, bio=bio, heads=heads, gr=gr, third=third, wiki=wiki, pst=pst)
+    # Basketball-Reference fills the seasons Wikipedia has no weekly / monthly table for
+    # (only those seasons, only the kinds Wikipedia lacks there).
+    bpath = DATA / "bbref_weekly_monthly.json"
+    if bpath.exists():
+        bb = json.loads(bpath.read_text(encoding="utf-8"))
+        for lab, kinds in bb.get("seasons", {}).items():
+            ws = wiki.setdefault("seasons", {}).setdefault(lab, {})
+            for kind, rows in kinds.items():
+                if not ws.get(kind) and rows:
+                    ws[kind] = [dict(r, label=r.get("label") or week_label(r["start"], r["end"]))
+                                for r in rows]
+    # Real awards missing from awards.json (data/manual_awards.json): merged only when
+    # awards.json has no row for that award, season and player.
+    mpath = DATA / "manual_awards.json"
+    if mpath.exists():
+        have = {(a["AWARD"], a["YEAR"], base_key(a["PLAYER / COACH"])) for a in awards}
+        for r in json.loads(mpath.read_text(encoding="utf-8")).get("rows", []):
+            if (r["AWARD"], r["YEAR"], base_key(r["PLAYER / COACH"])) not in have:
+                awards.append({k: r[k] for k in ("PLAYER / COACH", "AWARD", "YEAR", "TEAM")})
+    modern = {}
+    mp = DATA / "wiki_modern.json"
+    if mp.exists():
+        modern = json.loads(mp.read_text(encoding="utf-8"))
+    op = DATA / "season_openers.json"
+    openers = json.loads(op.read_text(encoding="utf-8")) if op.exists() else {}
+    return dict(awards=awards, votes=votes, bio=bio, heads=heads, gr=gr, third=third, wiki=wiki, pst=pst,
+                modern=modern, openers=openers)
+
+
+def week_label(start, end):
+    a, b = date.fromisoformat(start), date.fromisoformat(end)
+    f = lambda d: d.strftime("%b. %-d").replace("May.", "May")   # noqa: E731
+    return f"{f(a)} – {f(b)}"
 
 
 class Model:
@@ -307,7 +340,7 @@ class Model:
             place = int(r["PLACE"])
             out.append(self.row(r["PLAYER_NAME"], "Global Rating CSV", se, codes=r["TEAMS"],
                                 win=(team_kind != "indiv") or place == 1, place=place,
-                                note=r["NOTE"] if team_kind == "allstar" else None))
+                                note=r["NOTE"] if team_kind == "allstar" else None, csv=r))
         return out
 
     def _retro(self):
@@ -347,7 +380,7 @@ class Model:
             na, nb = (" / ".join(codes_to_names(c, se)) or c for c in (a, b))
             kind = "Division Finals MVP" if se < 1971 else "Conference Finals MVP"
             e = self.entries["conference-finals-mvp"].setdefault(se, dict(src="retro", groups=[]))
-            e["groups"].append(dict(label=f"{kind}: {na} vs. {nb}",
+            e["groups"].append(dict(label=f"{kind}: {na} vs. {nb}", pair=[na, nb],
                                     rows=self._retro_rows(rows, se, "indiv")))
         # All-Star 1998-99 (no game played): "All-Star after 25 games"
         if 1999 not in self.entries["all-star"]:
@@ -384,6 +417,8 @@ class Model:
 
     def _periodic(self):
         wiki = self.s["wiki"].get("seasons", {})
+        modern = self.s.get("modern", {}).get("seasons", {})
+        openers = self.s.get("openers", {})
         self.unmatched_periods = []
         for aw in AWARDS:
             if aw["kind"] != "periodic":
@@ -394,16 +429,50 @@ class Model:
                 years |= set(range(aw["retro_rng"][0], aw["retro_rng"][1] + 1))
             if aw.get("wiki"):
                 years |= {season_end(k) for k, v in wiki.items() if v.get(aw["wiki"])}
+            mkind = aw.get("modern")
+            if mkind:
+                years |= {season_end(k) for k, v in modern.items() if v.get(mkind)}
             for se in sorted(years):
                 lab = season_label(se)
-                e = dict(src="real", dated=[], undated=[], retro_only=[])
+                e = dict(src="real", dated=[], undated=[], retro_only=[], dated2=[])
                 wrows = wiki.get(lab, {}).get(aw.get("wiki") or "", [])
+                mrows = modern.get(lab, {}).get(mkind or "", [])
+                n_real = len(self.by.get((aw["real"], se), []))
+                n_wiki = sum(len(w.get(s, [])) for w in mrows for s in ("east", "west", "other"))
+                if mrows and n_wiki < n_real:
+                    # Wikipedia's table is missing winners awards.json has: keep the awards.json list
+                    self.notes.append(f"{aw['name']} {lab}: Wikipedia lists {n_wiki}, awards.json {n_real}; "
+                                      f"kept awards.json (undated)")
+                    mrows = []
+                if mkind and se > WIKI_RANGE[1] and mrows:
+                    # 2001-02 on: East and West winners with their published dates (Wikipedia)
+                    e["wiki"] = True
+                    for w in mrows:
+                        item = dict(label=w["label"], start=w.get("start"), end=w.get("end"),
+                                    months=w.get("months"), east=[], west=[], other=[])
+                        for side in ("east", "west", "other"):
+                            for p in w.get(side, []):
+                                key = self.k(p["player"], "Wikipedia", se)
+                                team = clean_team(p.get("team", ""))
+                                known = self.csv_teams(key, se)
+                                if known and team not in known:
+                                    team = " / ".join(known) if not team else team
+                                item[side].append(dict(key=key, team=team or " / ".join(known), win=True,
+                                                       conf=side.capitalize() if side != "other" else None))
+                        e["dated2"].append(item)
+                    self.entries[aw["slug"]][se] = e
+                    continue
                 if aw.get("wiki") and WIKI_RANGE[0] <= se <= WIKI_RANGE[1] and wrows:
                     self.wiki_seasons.add(se)
                     e["src"] = "mixed"
                     e["wiki"] = True
+                    if any(w.get("src") == "Basketball-Reference" for w in wrows):
+                        e["bbref"] = True
                     periods = self._csv_periods(se, aw["csv"])
                     for w in wrows:
+                        if w.get("first") and openers.get(lab) and openers[lab] < w["start"]:
+                            # the first award of the season covers opening night to that Sunday
+                            w = dict(w, start=openers[lab], label=week_label(openers[lab], w["end"]))
                         key = self.k(w["player"], "Wikipedia", se)
                         real = dict(key=key, team=clean_team(w["team"]) or " / ".join(self.csv_teams(key, se)),
                                     win=True)
@@ -419,12 +488,15 @@ class Model:
                                     retro = self.row(cand[0]["PLAYER_NAME"], "Global Rating CSV", se,
                                                      codes=cand[0]["TEAMS"], win=True)
                                     retro["conf"] = other
+                                    retro["period"] = per
+                                    retro["csv"] = cand[0]
                         if not retro:
                             self.unmatched_periods.append(dict(award=aw["name"], season=lab,
                                                                period=w["label"], player=w["player"],
                                                                reason="no CSV period" if not per else "conference unknown"))
                         real["conf"] = conf
-                        e["dated"].append(dict(label=w["label"], real=real, retro=retro))
+                        e["dated"].append(dict(label=w["label"], real=real, retro=retro, start=w.get("start"),
+                                               end=w.get("end"), months=w.get("months")))
                 elif se in real_years:
                     e["undated"] = self._undated(aw, se)
                 elif aw.get("retro_rng") and aw["retro_rng"][0] <= se <= aw["retro_rng"][1]:
@@ -433,12 +505,14 @@ class Model:
                         continue
                     e["src"] = "retro"
                     for per in sorted(periods):
-                        item = dict(label=month_label(per), east=None, west=None)
+                        item = dict(label=month_label(per), east=None, west=None, period=per)
                         for conf in ("East", "West"):
                             c = [r for r in periods[per].get(conf, []) if r["PLACE"] == "1"]
                             if c:
                                 item[conf.lower()] = self.row(c[0]["PLAYER_NAME"], "Global Rating CSV", se,
                                                               codes=c[0]["TEAMS"], win=True)
+                                item[conf.lower()]["csv"] = c[0]
+                                item[conf.lower()]["period"] = per
                         e["retro_only"].append(item)
                 else:
                     continue
