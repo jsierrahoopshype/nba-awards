@@ -1,5 +1,5 @@
 {
- "source": "Basketball-Reference, https://www.basketball-reference.com/awards/pow.html and pom.html",
+ "source": "Basketball-Reference, https://www.basketball-reference.com/awards/pow.html, pom.html and rom.html",
  "fetched": "2026-12-01",
  "seasons": {
   "1991-92": {
@@ -1240,6 +1240,3000 @@
   },
   "2000-01": {
    "week": 23
+  }
+ },
+ "split_fetched": "2026-12-02",
+ "split": {
+  "2001-02": {
+   "week": [
+    {
+     "start": "2001-10-30",
+     "end": "2001-11-04",
+     "label": "Oct. 30 – Nov. 4",
+     "east": [
+      {
+       "player": "Ray Allen",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2001-11-05",
+     "end": "2001-11-11",
+     "label": "Nov. 5 – Nov. 11",
+     "east": [
+      {
+       "player": "Vince Carter",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2001-11-12",
+     "end": "2001-11-18",
+     "label": "Nov. 12 – Nov. 18",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2001-11-19",
+     "end": "2001-11-25",
+     "label": "Nov. 19 – Nov. 25",
+     "east": [
+      {
+       "player": "Shareef Abdur-Rahim",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2001-11-26",
+     "end": "2001-12-02",
+     "label": "Nov. 26 – Dec. 2",
+     "east": [
+      {
+       "player": "Paul Pierce",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Stephon Marbury",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2001-12-03",
+     "end": "2001-12-09",
+     "label": "Dec. 3 – Dec. 9",
+     "east": [
+      {
+       "player": "Andre Miller",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Elton Brand",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2001-12-10",
+     "end": "2001-12-16",
+     "label": "Dec. 10 – Dec. 16",
+     "east": [
+      {
+       "player": "Richard Hamilton",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Nash",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2001-12-17",
+     "end": "2001-12-23",
+     "label": "Dec. 17 – Dec. 23",
+     "east": [
+      {
+       "player": "Jermaine O'Neal",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Gary Payton",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2001-12-24",
+     "end": "2001-12-30",
+     "label": "Dec. 24 – Dec. 30",
+     "east": [
+      {
+       "player": "Jason Kidd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2001-12-31",
+     "end": "2002-01-06",
+     "label": "Dec. 31 – Jan. 6",
+     "east": [
+      {
+       "player": "Eddie Jones",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Chris Webber",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-01-07",
+     "end": "2002-01-13",
+     "label": "Jan. 7 – Jan. 13",
+     "east": [
+      {
+       "player": "Ray Allen",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-01-14",
+     "end": "2002-01-20",
+     "label": "Jan. 14 – Jan. 20",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-01-21",
+     "end": "2002-01-27",
+     "label": "Jan. 21 – Jan. 27",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Dirk Nowitzki",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-01-28",
+     "end": "2002-02-03",
+     "label": "Jan. 28 – Feb. 3",
+     "east": [
+      {
+       "player": "Jason Kidd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shaquille O'Neal",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-02-11",
+     "end": "2002-02-17",
+     "label": "Feb. 11 – Feb. 17",
+     "east": [
+      {
+       "player": "Andre Miller",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Karl Malone",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-02-18",
+     "end": "2002-02-24",
+     "label": "Feb. 18 – Feb. 24",
+     "east": [
+      {
+       "player": "Ben Wallace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shaquille O'Neal",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-02-25",
+     "end": "2002-03-03",
+     "label": "Feb. 25 – Mar. 3",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Rasheed Wallace",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-03-04",
+     "end": "2002-03-10",
+     "label": "Mar. 4 – Mar. 10",
+     "east": [
+      {
+       "player": "Kurt Thomas",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shaquille O'Neal",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-03-11",
+     "end": "2002-03-17",
+     "label": "Mar. 11 – Mar. 17",
+     "east": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-03-18",
+     "end": "2002-03-24",
+     "label": "Mar. 18 – Mar. 24",
+     "east": [
+      {
+       "player": "Jason Kidd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-03-25",
+     "end": "2002-03-31",
+     "label": "Mar. 25 – Mar. 31",
+     "east": [
+      {
+       "player": "Ben Wallace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shawn Marion",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-04-01",
+     "end": "2002-04-07",
+     "label": "Apr. 1 – Apr. 7",
+     "east": [
+      {
+       "player": "Paul Pierce",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    }
+   ]
+  },
+  "2002-03": {
+   "week": [
+    {
+     "start": "2002-10-29",
+     "end": "2002-11-03",
+     "label": "Oct. 29 – Nov. 3",
+     "east": [
+      {
+       "player": "Glenn Robinson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-11-04",
+     "end": "2002-11-10",
+     "label": "Nov. 4 – Nov. 10",
+     "east": [
+      {
+       "player": "Jerry Stackhouse",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Dirk Nowitzki",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-11-11",
+     "end": "2002-11-17",
+     "label": "Nov. 11 – Nov. 17",
+     "east": [
+      {
+       "player": "Metta World Peace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Rashard Lewis",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-11-18",
+     "end": "2002-11-24",
+     "label": "Nov. 18 – Nov. 24",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-11-25",
+     "end": "2002-12-01",
+     "label": "Nov. 25 – Dec. 1",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Stephon Marbury",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-12-02",
+     "end": "2002-12-08",
+     "label": "Dec. 2 – Dec. 8",
+     "east": [
+      {
+       "player": "Paul Pierce",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-12-09",
+     "end": "2002-12-15",
+     "label": "Dec. 9 – Dec. 15",
+     "east": [
+      {
+       "player": "Antoine Walker",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Chris Webber",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-12-16",
+     "end": "2002-12-22",
+     "label": "Dec. 16 – Dec. 22",
+     "east": [
+      {
+       "player": "Jason Kidd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-12-23",
+     "end": "2002-12-29",
+     "label": "Dec. 23 – Dec. 29",
+     "east": [
+      {
+       "player": "Lucious Harris",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2002-12-30",
+     "end": "2003-01-05",
+     "label": "Dec. 30 – Jan. 5",
+     "east": [
+      {
+       "player": "Michael Jordan",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Dirk Nowitzki",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-01-06",
+     "end": "2003-01-12",
+     "label": "Jan. 6 – Jan. 12",
+     "east": [
+      {
+       "player": "Jermaine O'Neal",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      },
+      {
+       "player": "Stephon Marbury",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-01-13",
+     "end": "2003-01-19",
+     "label": "Jan. 13 – Jan. 19",
+     "east": [
+      {
+       "player": "Antoine Walker",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Francis",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-01-20",
+     "end": "2003-01-26",
+     "label": "Jan. 20 – Jan. 26",
+     "east": [
+      {
+       "player": "Paul Pierce",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-01-27",
+     "end": "2003-02-02",
+     "label": "Jan. 27 – Feb. 2",
+     "east": [
+      {
+       "player": "Chauncey Billups",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-02-10",
+     "end": "2003-02-16",
+     "label": "Feb. 10 – Feb. 16",
+     "east": [
+      {
+       "player": "Allan Houston",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-02-17",
+     "end": "2003-02-23",
+     "label": "Feb. 17 – Feb. 23",
+     "east": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-02-24",
+     "end": "2003-03-02",
+     "label": "Feb. 24 – Mar. 2",
+     "east": [
+      {
+       "player": "Michael Jordan",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Ray Allen",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-03-03",
+     "end": "2003-03-09",
+     "label": "Mar. 3 – Mar. 9",
+     "east": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shaquille O'Neal",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-03-10",
+     "end": "2003-03-16",
+     "label": "Mar. 10 – Mar. 16",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Francis",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-03-17",
+     "end": "2003-03-23",
+     "label": "Mar. 17 – Mar. 23",
+     "east": [
+      {
+       "player": "Ben Wallace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Peja Stojaković",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-03-24",
+     "end": "2003-03-30",
+     "label": "Mar. 24 – Mar. 30",
+     "east": [
+      {
+       "player": "Richard Jefferson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-03-31",
+     "end": "2003-04-06",
+     "label": "Mar. 31 – Apr. 6",
+     "east": [
+      {
+       "player": "Jason Kidd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shaquille O'Neal",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-04-07",
+     "end": "2003-04-13",
+     "label": "Apr. 7 – Apr. 13",
+     "east": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shawn Marion",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    }
+   ]
+  },
+  "2003-04": {
+   "week": [
+    {
+     "start": "2003-10-28",
+     "end": "2003-11-02",
+     "label": "Oct. 28 – Nov. 2",
+     "east": [
+      {
+       "player": "Baron Davis",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Rashard Lewis",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-11-03",
+     "end": "2003-11-09",
+     "label": "Nov. 3 – Nov. 9",
+     "east": [
+      {
+       "player": "Metta World Peace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Andrei Kirilenko",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-11-10",
+     "end": "2003-11-16",
+     "label": "Nov. 10 – Nov. 16",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Quentin Richardson",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-11-17",
+     "end": "2003-11-23",
+     "label": "Nov. 17 – Nov. 23",
+     "east": [
+      {
+       "player": "Chauncey Billups",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-11-24",
+     "end": "2003-11-30",
+     "label": "Nov. 24 – Nov. 30",
+     "east": [
+      {
+       "player": "Dikembe Mutombo",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Voshon Lenard",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-12-01",
+     "end": "2003-12-07",
+     "label": "Dec. 1 – Dec. 7",
+     "east": [
+      {
+       "player": "Vince Carter",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shaquille O'Neal",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-12-08",
+     "end": "2003-12-14",
+     "label": "Dec. 8 – Dec. 14",
+     "east": [
+      {
+       "player": "Paul Pierce",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Peja Stojaković",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-12-15",
+     "end": "2003-12-21",
+     "label": "Dec. 15 – Dec. 21",
+     "east": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-12-22",
+     "end": "2003-12-28",
+     "label": "Dec. 22 – Dec. 28",
+     "east": [
+      {
+       "player": "Jason Kidd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Sam Cassell",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2003-12-29",
+     "end": "2004-01-04",
+     "label": "Dec. 29 – Jan. 4",
+     "east": [
+      {
+       "player": "Ben Wallace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Elton Brand",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-01-05",
+     "end": "2004-01-11",
+     "label": "Jan. 5 – Jan. 11",
+     "east": [
+      {
+       "player": "Paul Pierce",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Ray Allen",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-01-12",
+     "end": "2004-01-18",
+     "label": "Jan. 12 – Jan. 18",
+     "east": [
+      {
+       "player": "Stephon Marbury",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Michael Finley",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-01-19",
+     "end": "2004-01-25",
+     "label": "Jan. 19 – Jan. 25",
+     "east": [
+      {
+       "player": "Carlos Boozer",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-01-26",
+     "end": "2004-02-01",
+     "label": "Jan. 26 – Feb. 1",
+     "east": [
+      {
+       "player": "Jason Kidd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-02-02",
+     "end": "2004-02-08",
+     "label": "Feb. 2 – Feb. 8",
+     "east": [
+      {
+       "player": "Kenyon Martin",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-02-16",
+     "end": "2004-02-22",
+     "label": "Feb. 16 – Feb. 22",
+     "east": [
+      {
+       "player": "Dwyane Wade",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-02-23",
+     "end": "2004-02-29",
+     "label": "Feb. 23 – Feb. 29",
+     "east": [
+      {
+       "player": "Ben Wallace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Andrei Kirilenko",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-03-01",
+     "end": "2004-03-07",
+     "label": "Mar. 1 – Mar. 7",
+     "east": [
+      {
+       "player": "Lamar Odom",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Yao Ming",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-03-08",
+     "end": "2004-03-14",
+     "label": "Mar. 8 – Mar. 14",
+     "east": [
+      {
+       "player": "Zydrunas Ilgauskas",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Carmelo Anthony",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-03-15",
+     "end": "2004-03-21",
+     "label": "Mar. 15 – Mar. 21",
+     "east": [
+      {
+       "player": "Vince Carter",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shaquille O'Neal",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-03-22",
+     "end": "2004-03-28",
+     "label": "Mar. 22 – Mar. 28",
+     "east": [
+      {
+       "player": "Metta World Peace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-03-29",
+     "end": "2004-04-04",
+     "label": "Mar. 29 – Apr. 4",
+     "east": [
+      {
+       "player": "Richard Jefferson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Dirk Nowitzki",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-04-05",
+     "end": "2004-04-11",
+     "label": "Apr. 5 – Apr. 11",
+     "east": [
+      {
+       "player": "Jamaal Magloire",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Carmelo Anthony",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    }
+   ]
+  },
+  "2004-05": {
+   "week": [
+    {
+     "start": "2004-11-02",
+     "end": "2004-11-07",
+     "label": "Nov. 2 – Nov. 7",
+     "east": [
+      {
+       "player": "Dwyane Wade",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-11-08",
+     "end": "2004-11-14",
+     "label": "Nov. 8 – Nov. 14",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Ray Allen",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-11-15",
+     "end": "2004-11-21",
+     "label": "Nov. 15 – Nov. 21",
+     "east": [
+      {
+       "player": "Grant Hill",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Amar'e Stoudemire",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-11-22",
+     "end": "2004-11-28",
+     "label": "Nov. 22 – Nov. 28",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shawn Marion",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-11-29",
+     "end": "2004-12-05",
+     "label": "Nov. 29 – Dec. 5",
+     "east": [
+      {
+       "player": "Gilbert Arenas",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Dirk Nowitzki",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-12-06",
+     "end": "2004-12-12",
+     "label": "Dec. 6 – Dec. 12",
+     "east": [
+      {
+       "player": "Richard Jefferson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Amar'e Stoudemire",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-12-13",
+     "end": "2004-12-19",
+     "label": "Dec. 13 – Dec. 19",
+     "east": [
+      {
+       "player": "Shaquille O'Neal",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shawn Marion",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-12-20",
+     "end": "2004-12-26",
+     "label": "Dec. 20 – Dec. 26",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Nash",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2004-12-27",
+     "end": "2005-01-02",
+     "label": "Dec. 27 – Jan. 2",
+     "east": [
+      {
+       "player": "Stephon Marbury",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Pau Gasol",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-01-03",
+     "end": "2005-01-09",
+     "label": "Jan. 3 – Jan. 9",
+     "east": [
+      {
+       "player": "Chris Bosh",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Bruce Bowen",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-01-10",
+     "end": "2005-01-16",
+     "label": "Jan. 10 – Jan. 16",
+     "east": [
+      {
+       "player": "Larry Hughes",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-01-17",
+     "end": "2005-01-23",
+     "label": "Jan. 17 – Jan. 23",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Jason Terry",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-01-24",
+     "end": "2005-01-30",
+     "label": "Jan. 24 – Jan. 30",
+     "east": [
+      {
+       "player": "Vince Carter",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Brad Miller",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-01-31",
+     "end": "2005-02-06",
+     "label": "Jan. 31 – Feb. 6",
+     "east": [
+      {
+       "player": "Paul Pierce",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-02-07",
+     "end": "2005-02-13",
+     "label": "Feb. 7 – Feb. 13",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Nash",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-02-21",
+     "end": "2005-02-27",
+     "label": "Feb. 21 – Feb. 27",
+     "east": [
+      {
+       "player": "Jalen Rose",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Mike Bibby",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-02-28",
+     "end": "2005-03-06",
+     "label": "Feb. 28 – Mar. 6",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Marcus Camby",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-03-07",
+     "end": "2005-03-13",
+     "label": "Mar. 7 – Mar. 13",
+     "east": [
+      {
+       "player": "Paul Pierce",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-03-14",
+     "end": "2005-03-20",
+     "label": "Mar. 14 – Mar. 20",
+     "east": [
+      {
+       "player": "Chauncey Billups",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Jason Richardson",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-03-21",
+     "end": "2005-03-27",
+     "label": "Mar. 21 – Mar. 27",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Ray Allen",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-03-28",
+     "end": "2005-04-03",
+     "label": "Mar. 28 – Apr. 3",
+     "east": [
+      {
+       "player": "Reggie Miller",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Baron Davis",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-04-04",
+     "end": "2005-04-10",
+     "label": "Apr. 4 – Apr. 10",
+     "east": [
+      {
+       "player": "Vince Carter",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Baron Davis",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-04-11",
+     "end": "2005-04-17",
+     "label": "Apr. 11 – Apr. 17",
+     "east": [
+      {
+       "player": "Jason Kidd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    }
+   ]
+  },
+  "2005-06": {
+   "week": [
+    {
+     "start": "2005-11-01",
+     "end": "2005-11-06",
+     "label": "Nov. 1 – Nov. 6",
+     "east": [
+      {
+       "player": "T.J. Ford",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-11-07",
+     "end": "2005-11-13",
+     "label": "Nov. 7 – Nov. 13",
+     "east": [
+      {
+       "player": "Gilbert Arenas",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Marcus Camby",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-11-14",
+     "end": "2005-11-20",
+     "label": "Nov. 14 – Nov. 20",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Elton Brand",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-11-21",
+     "end": "2005-11-27",
+     "label": "Nov. 21 – Nov. 27",
+     "east": [
+      {
+       "player": "Gerald Wallace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Nash",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-11-28",
+     "end": "2005-12-04",
+     "label": "Nov. 28 – Dec. 4",
+     "east": [
+      {
+       "player": "Dwyane Wade",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Baron Davis",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-12-05",
+     "end": "2005-12-11",
+     "label": "Dec. 5 – Dec. 11",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Elton Brand",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-12-12",
+     "end": "2005-12-18",
+     "label": "Dec. 12 – Dec. 18",
+     "east": [
+      {
+       "player": "Joe Johnson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-12-19",
+     "end": "2005-12-25",
+     "label": "Dec. 19 – Dec. 25",
+     "east": [
+      {
+       "player": "Vince Carter",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2005-12-26",
+     "end": "2006-01-01",
+     "label": "Dec. 26 – Jan. 1",
+     "east": [
+      {
+       "player": "Dwyane Wade",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Shawn Marion",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-01-02",
+     "end": "2006-01-08",
+     "label": "Jan. 2 – Jan. 8",
+     "east": [
+      {
+       "player": "Mike James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Nash",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-01-09",
+     "end": "2006-01-15",
+     "label": "Jan. 9 – Jan. 15",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-01-16",
+     "end": "2006-01-22",
+     "label": "Jan. 16 – Jan. 22",
+     "east": [
+      {
+       "player": "Richard Hamilton",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-01-23",
+     "end": "2006-01-29",
+     "label": "Jan. 23 – Jan. 29",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Elton Brand",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-01-30",
+     "end": "2006-02-05",
+     "label": "Jan. 30 – Feb. 5",
+     "east": [
+      {
+       "player": "Chris Bosh",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Chris Paul",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-02-06",
+     "end": "2006-02-12",
+     "label": "Feb. 6 – Feb. 12",
+     "east": [
+      {
+       "player": "Gilbert Arenas",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tony Parker",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-02-20",
+     "end": "2006-02-26",
+     "label": "Feb. 20 – Feb. 26",
+     "east": [
+      {
+       "player": "Gilbert Arenas",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Yao Ming",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-02-27",
+     "end": "2006-03-05",
+     "label": "Feb. 27 – Mar. 5",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Pau Gasol",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-03-06",
+     "end": "2006-03-12",
+     "label": "Mar. 6 – Mar. 12",
+     "east": [
+      {
+       "player": "Paul Pierce",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Mike Bibby",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-03-13",
+     "end": "2006-03-19",
+     "label": "Mar. 13 – Mar. 19",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Carmelo Anthony",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-03-20",
+     "end": "2006-03-26",
+     "label": "Mar. 20 – Mar. 26",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Pau Gasol",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-03-27",
+     "end": "2006-04-02",
+     "label": "Mar. 27 – Apr. 2",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Yao Ming",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-04-03",
+     "end": "2006-04-09",
+     "label": "Apr. 3 – Apr. 9",
+     "east": [
+      {
+       "player": "Jamal Crawford",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Chris Wilcox",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-04-10",
+     "end": "2006-04-16",
+     "label": "Apr. 10 – Apr. 16",
+     "east": [
+      {
+       "player": "Ben Gordon",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    }
+   ]
+  },
+  "2006-07": {
+   "week": [
+    {
+     "start": "2006-10-31",
+     "end": "2006-11-05",
+     "label": "Oct. 31 – Nov. 5",
+     "east": [
+      {
+       "player": "Allen Iverson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Carlos Boozer",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-11-06",
+     "end": "2006-11-12",
+     "label": "Nov. 6 – Nov. 12",
+     "east": [
+      {
+       "player": "Joe Johnson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Yao Ming",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-11-13",
+     "end": "2006-11-19",
+     "label": "Nov. 13 – Nov. 19",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Dirk Nowitzki",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-11-20",
+     "end": "2006-11-26",
+     "label": "Nov. 20 – Nov. 26",
+     "east": [
+      {
+       "player": "Dwight Howard",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Carmelo Anthony",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-11-27",
+     "end": "2006-12-03",
+     "label": "Nov. 27 – Dec. 3",
+     "east": [
+      {
+       "player": "Michael Redd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Carmelo Anthony",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-12-04",
+     "end": "2006-12-10",
+     "label": "Dec. 4 – Dec. 10",
+     "east": [
+      {
+       "player": "Gilbert Arenas",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Nash",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-12-11",
+     "end": "2006-12-17",
+     "label": "Dec. 11 – Dec. 17",
+     "east": [
+      {
+       "player": "Gilbert Arenas",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Carlos Boozer",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-12-18",
+     "end": "2006-12-24",
+     "label": "Dec. 18 – Dec. 24",
+     "east": [
+      {
+       "player": "Mo Williams",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Josh Howard",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2006-12-25",
+     "end": "2006-12-31",
+     "label": "Dec. 25 – Dec. 31",
+     "east": [
+      {
+       "player": "Michael Redd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Josh Howard",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-01-01",
+     "end": "2007-01-07",
+     "label": "Jan. 1 – Jan. 7",
+     "east": [
+      {
+       "player": "Gilbert Arenas",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Garnett",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-01-08",
+     "end": "2007-01-14",
+     "label": "Jan. 8 – Jan. 14",
+     "east": [
+      {
+       "player": "Dwyane Wade",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Dirk Nowitzki",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-01-15",
+     "end": "2007-01-21",
+     "label": "Jan. 15 – Jan. 21",
+     "east": [
+      {
+       "player": "Caron Butler",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Nash",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-01-22",
+     "end": "2007-01-28",
+     "label": "Jan. 22 – Jan. 28",
+     "east": [
+      {
+       "player": "Ben Gordon",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Steve Nash",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-01-29",
+     "end": "2007-02-04",
+     "label": "Jan. 29 – Feb. 4",
+     "east": [
+      {
+       "player": "Dwyane Wade",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Mehmet Okur",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-02-05",
+     "end": "2007-02-11",
+     "label": "Feb. 5 – Feb. 11",
+     "east": [
+      {
+       "player": "Dwyane Wade",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Carmelo Anthony",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-02-19",
+     "end": "2007-02-25",
+     "label": "Feb. 19 – Feb. 25",
+     "east": [
+      {
+       "player": "Vince Carter",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Amar'e Stoudemire",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-02-26",
+     "end": "2007-03-04",
+     "label": "Feb. 26 – Mar. 4",
+     "east": [
+      {
+       "player": "Al Jefferson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kevin Martin",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-03-05",
+     "end": "2007-03-11",
+     "label": "Mar. 5 – Mar. 11",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Manu Ginóbili",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-03-12",
+     "end": "2007-03-18",
+     "label": "Mar. 12 – Mar. 18",
+     "east": [
+      {
+       "player": "Jason Kidd",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-03-19",
+     "end": "2007-03-25",
+     "label": "Mar. 19 – Mar. 25",
+     "east": [
+      {
+       "player": "Gerald Wallace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kobe Bryant",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-03-26",
+     "end": "2007-04-01",
+     "label": "Mar. 26 – Apr. 1",
+     "east": [
+      {
+       "player": "Chris Bosh",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Yao Ming",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-04-02",
+     "end": "2007-04-08",
+     "label": "Apr. 2 – Apr. 8",
+     "east": [
+      {
+       "player": "Gerald Wallace",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tim Duncan",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    },
+    {
+     "start": "2007-04-09",
+     "end": "2007-04-15",
+     "label": "Apr. 9 – Apr. 15",
+     "east": [
+      {
+       "player": "Ben Gordon",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Tracy McGrady",
+       "team": ""
+      }
+     ],
+     "other": [],
+     "src": "Basketball-Reference"
+    }
+   ]
+  },
+  "2014-15": {
+   "month": [
+    {
+     "label": "October – November",
+     "months": [
+      "2014-10",
+      "2014-11"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Jimmy Butler",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Stephen Curry",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "December",
+     "months": [
+      "2014-12"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Kyle Lowry",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "James Harden",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "January",
+     "months": [
+      "2015-01"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "DeMarre Carroll",
+       "team": ""
+      },
+      {
+       "player": "Al Horford",
+       "team": ""
+      },
+      {
+       "player": "Kyle Korver",
+       "team": ""
+      },
+      {
+       "player": "Paul Millsap",
+       "team": ""
+      },
+      {
+       "player": "Jeff Teague",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "James Harden",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "February",
+     "months": [
+      "2015-02"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Russell Westbrook",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "March",
+     "months": [
+      "2015-03"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "LeBron James",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Russell Westbrook",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "April",
+     "months": [
+      "2015-04"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "DeMar DeRozan",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Russell Westbrook",
+       "team": ""
+      }
+     ],
+     "other": []
+    }
+   ]
+  },
+  "2022-23": {
+   "month": [
+    {
+     "label": "October – November",
+     "months": [
+      "2022-10",
+      "2022-11"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Jayson Tatum",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Devin Booker",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "December",
+     "months": [
+      "2022-12"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Joel Embiid",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Luka Dončić",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "January",
+     "months": [
+      "2023-01"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Joel Embiid",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Nikola Jokić",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "February",
+     "months": [
+      "2023-02"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Jalen Brunson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Nikola Jokić",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "March",
+     "months": [
+      "2023-03"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Joel Embiid",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Anthony Davis",
+       "team": ""
+      }
+     ],
+     "other": []
+    }
+   ]
+  },
+  "2011-12": {
+   "rookie": [
+    {
+     "label": "December – January",
+     "months": [
+      "2011-12",
+      "2012-01"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Kyrie Irving",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Ricky Rubio",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "February",
+     "months": [
+      "2012-02"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Kyrie Irving",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Isaiah Thomas",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "March",
+     "months": [
+      "2012-03"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Kyrie Irving",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Isaiah Thomas",
+       "team": ""
+      }
+     ],
+     "other": []
+    },
+    {
+     "label": "April",
+     "months": [
+      "2012-04"
+     ],
+     "src": "Basketball-Reference",
+     "east": [
+      {
+       "player": "Ivan Johnson",
+       "team": ""
+      }
+     ],
+     "west": [
+      {
+       "player": "Kenneth Faried",
+       "team": ""
+      }
+     ],
+     "other": []
+    }
+   ]
+  }
+ },
+ "split_report": {
+  "2001-02": {
+   "week": 44
+  },
+  "2002-03": {
+   "week": 47
+  },
+  "2003-04": {
+   "week": 46
+  },
+  "2004-05": {
+   "week": 46
+  },
+  "2005-06": {
+   "week": 46
+  },
+  "2006-07": {
+   "week": 46
+  },
+  "2014-15": {
+   "month": 16
+  },
+  "2022-23": {
+   "month": 10
+  },
+  "2011-12": {
+   "rookie": 8
   }
  }
 }

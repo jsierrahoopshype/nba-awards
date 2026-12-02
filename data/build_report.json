@@ -215,11 +215,7 @@
    "month": 1
   }
  },
- "notes": [
-  "Player of the Month 2014-15: Wikipedia lists 12, awards.json 16; kept awards.json (undated)",
-  "Player of the Month 2022-23: Wikipedia lists 9, awards.json 10; kept awards.json (undated)",
-  "Rookie of the Month 2011-12: Wikipedia lists 7, awards.json 8; kept awards.json (undated)"
- ],
- "team_corrections_count": 2312,
+ "notes": [],
+ "team_corrections_count": 2133,
  "team_unverified_hidden": 3
 }

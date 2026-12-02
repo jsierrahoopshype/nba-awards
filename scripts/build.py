@@ -146,16 +146,17 @@ class Site:
             for se, ent in by.items():
                 retro = ent["src"] == "retro"
                 if aw["kind"] == "periodic":
+                    src = "bbref" if ent.get("bbref") else "wiki"
                     for d in ent.get("dated", []):
                         P[d["real"]["key"]]["periodic"][slug][se][0] += 1
-                        P[d["real"]["key"]]["wiki"] = True
+                        P[d["real"]["key"]][src] = True
                         if d["retro"]:
                             P[d["retro"]["key"]]["periodic"][slug][se][1] += 1
                     for d in ent.get("dated2", []):
                         for side in ("east", "west", "other"):
                             for r in d.get(side, []):
                                 P[r["key"]]["periodic"][slug][se][0] += 1
-                                P[r["key"]]["wiki"] = True
+                                P[r["key"]][src] = True
                     for u in ent.get("undated", []):
                         P[u["key"]]["periodic"][slug][se][0] += u["count"]
                     for r in ent.get("retro_only", []):
@@ -869,7 +870,8 @@ class Site:
             wins_txt = self.win_summary(key)
             desc = f"{name}'s NBA awards by season" + (f": {wins_txt}." if wins_txt else ".") + \
                 " Official honors, voting finishes and HoopsMatic retro picks."
-            self.page(path, f"{name} awards", desc, "\n".join(body), indexed=p["indexed"], credit=p["wiki"])
+            self.page(path, f"{name} awards", desc, "\n".join(body), indexed=p["indexed"], credit=p["wiki"],
+                      bbref=p.get("bbref", False))
 
     def win_summary(self, key):
         parts = []
