@@ -235,6 +235,25 @@ class TestRedesign(unittest.TestCase):
         self.assertIn("tag retro", sec)
         self.assertIn("Basketball-Reference", page("seasons/1993-94/"))
 
+    def test_bbref_split_dated(self):
+        """2001-02 on, where Wikipedia had no complete table: Basketball-Reference dates, East / West, stat lines."""
+        sec = award_section("seasons/2003-04/", "Player of the Week")
+        self.assertIn("Oct. 28 – Nov. 2", sec)
+        self.assertIn("NBA</span> East", sec)
+        self.assertIn("NBA</span> West", sec)
+        self.assertNotIn("Dates for this season are not in our sources", sec)
+        davis = [t for n, t in rows_of(sec) if n == "Baron Davis"]
+        self.assertTrue(any("GP 3" in t and "PPG 24.7" in t for t in davis), davis[:2])
+        self.assertIn("Basketball-Reference", page("seasons/2003-04/"))
+        for path, award, label in (("seasons/2014-15/", "Player of the Month", "October – November"),
+                                   ("seasons/2022-23/", "Player of the Month", None),
+                                   ("seasons/2011-12/", "Rookie of the Month", "December – January")):
+            sec = award_section(path, award)
+            self.assertIn('class="wkl"', sec, path)
+            self.assertNotIn("Dates for this season are not in our sources", sec, path)
+            if label:
+                self.assertIn(label, sec, path)
+
     def test_names_link(self):
         for f in all_pages():
             s = f.read_text(encoding="utf-8")

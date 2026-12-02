@@ -5,7 +5,7 @@ Rules (real always wins, retro only fills gaps) are documented in README.md.
 """
 import csv
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -123,8 +123,10 @@ def load_sources():
     # Basketball-Reference fills the seasons Wikipedia has no weekly / monthly table for
     # (only those seasons, only the kinds Wikipedia lacks there).
     bpath = DATA / "bbref_weekly_monthly.json"
+    bb_split = {}
     if bpath.exists():
         bb = json.loads(bpath.read_text(encoding="utf-8"))
+        bb_split = bb.get("split", {})
         for lab, kinds in bb.get("seasons", {}).items():
             ws = wiki.setdefault("seasons", {}).setdefault(lab, {})
             for kind, rows in kinds.items():
@@ -146,7 +148,7 @@ def load_sources():
     op = DATA / "season_openers.json"
     openers = json.loads(op.read_text(encoding="utf-8")) if op.exists() else {}
     return dict(awards=awards, votes=votes, bio=bio, heads=heads, gr=gr, third=third, wiki=wiki, pst=pst,
-                modern=modern, openers=openers)
+                modern=modern, openers=openers, bb_split=bb_split)
 
 
 def week_label(start, end):
@@ -438,15 +440,25 @@ class Model:
                 wrows = wiki.get(lab, {}).get(aw.get("wiki") or "", [])
                 mrows = modern.get(lab, {}).get(mkind or "", [])
                 n_real = len(self.by.get((aw["real"], se), []))
-                n_wiki = sum(len(w.get(s, [])) for w in mrows for s in ("east", "west", "other"))
-                if mrows and n_wiki < n_real:
-                    # Wikipedia's table is missing winners awards.json has: keep the awards.json list
-                    self.notes.append(f"{aw['name']} {lab}: Wikipedia lists {n_wiki}, awards.json {n_real}; "
-                                      f"kept awards.json (undated)")
-                    mrows = []
+
+                def count(rows):
+                    return sum(len(w.get(c, [])) for w in rows for c in ("east", "west", "other"))
+                use_bb = False
+                if mrows and count(mrows) < n_real:
+                    mrows = []           # Wikipedia's table is missing winners awards.json has
+                if not mrows and mkind:
+                    # Basketball-Reference's dated East / West list, used only when at least as complete
+                    brows = self.s.get("bb_split", {}).get(lab, {}).get(mkind, [])
+                    if brows and count(brows) >= n_real:
+                        mrows, use_bb = brows, True
+                if not mrows and n_real and mkind and se > WIKI_RANGE[1] and \
+                        (modern.get(lab, {}).get(mkind) or self.s.get("bb_split", {}).get(lab, {}).get(mkind)):
+                    self.notes.append(f"{aw['name']} {lab}: no dated list as complete as awards.json "
+                                      f"({n_real}); kept awards.json (undated)")
                 if mkind and se > WIKI_RANGE[1] and mrows:
-                    # 2001-02 on: East and West winners with their published dates (Wikipedia)
-                    e["wiki"] = True
+                    # 2001-02 on: East and West winners with their published dates
+                    # (Wikipedia, or Basketball-Reference where Wikipedia is missing or incomplete)
+                    e["bbref" if use_bb else "wiki"] = True
                     for w in mrows:
                         item = dict(label=w["label"], start=w.get("start"), end=w.get("end"),
                                     months=w.get("months"), east=[], west=[], other=[])
@@ -455,6 +467,13 @@ class Model:
                                 key = self.k(p["player"], "Wikipedia", se)
                                 team = clean_team(p.get("team", ""))
                                 known = self.csv_teams(key, se)
+                                if not team and len(known) > 1:
+                                    # no team in the source (Basketball-Reference) and traded that
+                                    # season: awards.json's team when the season data confirms it
+                                    aj = [clean_team(r["TEAM"]) for r in self.by.get((aw["real"], se), [])
+                                          if self.km.key(r["PLAYER / COACH"]) == key and clean_team(r["TEAM"]) in known]
+                                    if aj:
+                                        team = Counter(aj).most_common(1)[0][0]
                                 if known and team not in known:
                                     team = " / ".join(known) if not team else team
                                 item[side].append(dict(key=key, team=team or " / ".join(known), win=True,
