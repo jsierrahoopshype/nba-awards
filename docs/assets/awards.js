@@ -208,6 +208,34 @@
     }
   }
 
+  /* ---- Sortable leaderboards: a button in each header, aria-sort kept in step, desc/asc toggle.
+     Without JS the table is already in Total order. Ties keep the original (Total) order. ---- */
+  [].forEach.call(document.querySelectorAll("table.sortable"), function (tbl) {
+    var ths = [].slice.call(tbl.tHead.rows[0].cells), body = tbl.tBodies[0];
+    [].forEach.call(body.rows, function (tr, i) { tr.setAttribute("data-i", i); });
+    ths.forEach(function (th, col) {
+      var b = th.querySelector("button");
+      if (!b) return;
+      b.addEventListener("click", function () {
+        var cur = th.getAttribute("aria-sort");
+        var dir = cur === "descending" ? "ascending" : cur === "ascending" ? "descending" : (th.getAttribute("data-first") || "descending");
+        ths.forEach(function (h) { if (h !== th && h.querySelector("button")) h.setAttribute("aria-sort", "none"); });
+        th.setAttribute("aria-sort", dir);
+        var text = th.getAttribute("data-type") === "text";
+        var rows = [].slice.call(body.rows);
+        rows.sort(function (a, z) {
+          var x = a.cells[col].getAttribute("data-v"), y = z.cells[col].getAttribute("data-v");
+          var c = text ? x.localeCompare(y) : (+x) - (+y);
+          if (dir === "descending") c = -c;
+          return c || (+a.getAttribute("data-i")) - (+z.getAttribute("data-i"));
+        });
+        var f = document.createDocumentFragment();
+        rows.forEach(function (r) { f.appendChild(r); });
+        body.appendChild(f);
+      });
+    });
+  });
+
   /* ---- Career accolade leaders: view + filters in the URL (?view=, ?filter=) ---- */
   var lead = document.getElementById("lead-body");
   if (!lead) return;

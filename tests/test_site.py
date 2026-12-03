@@ -6,6 +6,7 @@ import html
 import json
 import re
 import unittest
+from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -33,6 +34,10 @@ def award_section(path, title):
 
 def all_pages():
     return sorted(DOCS.rglob("index.html"))
+
+
+def is_stub(s):
+    return 'http-equiv="refresh"' in s
 
 
 class TestDoneChecks(unittest.TestCase):
@@ -75,7 +80,9 @@ class TestDoneChecks(unittest.TestCase):
         self.assertRegex(sec, r"[> ]West<")
 
     def test_third_team_1985_86(self):
-        names = re.findall(r'class="pn"[^>]*>([^<]+)<', award_section("seasons/1985-86/", "All-NBA 3rd Team"))
+        sec = award_section("seasons/1985-86/", "All-NBA Team")      # team selections grouped by family
+        sec = sec[sec.find('id="a-all-nba-3rd-team"'):]
+        names = re.findall(r'class="pn"[^>]*>([^<]+)<', sec)
         self.assertEqual(names, ["Paul Pressey", "Maurice Cheeks", "Kevin McHale", "Adrian Dantley", "Moses Malone"])
 
 
@@ -83,6 +90,8 @@ class TestSeo(unittest.TestCase):
     def test_canonical_and_og(self):
         for f in all_pages():
             s = f.read_text(encoding="utf-8")
+            if is_stub(s):          # moved pages: canonical points at the new page (TestMoved)
+                continue
             rel = f.relative_to(DOCS).parent.as_posix()
             want = SITE + ("" if rel == "." else rel + "/")
             self.assertIn(f'<link rel="canonical" href="{want}">', s, f)
@@ -203,8 +212,8 @@ class TestRedesign(unittest.TestCase):
         sga = dict(rows_of(season_block("conference-finals-mvp", "2024-25")))["Shai Gilgeous-Alexander"]
         self.assertIn("GP 5", sga)          # the West finals vs Minnesota, five games
         wilt = dict(rows_of(season_block("mvp", "1965-66")))["Wilt Chamberlain"]
-        self.assertIn("SPG n/a", wilt)
-        self.assertIn("BPG n/a", wilt)
+        self.assertNotIn("SPG", wilt)      # missing stats are left out, label and all
+        self.assertNotIn("BPG", wilt)
 
     def test_playoff_clutch_2025_26(self):
         sec = season_block("playoff-clutch-player", "2025-26")
@@ -258,9 +267,10 @@ class TestRedesign(unittest.TestCase):
         self.assertEqual(rows_of(season_block("playoff-defensive-player", "2023-24"))[0][0], "Luka Doncic")
         sec = season_block("playoff-defensive-player", "2023-24")
         self.assertIn("pulled toward his regular-season defensive score", text(sec))
-        r = rows_of(season_block("all-playoff-1st-team", "1989-90"))
+        sec = season_block("all-playoff-team", "1989-90")
+        sec = sec[:sec.find("2nd Team")]
+        r = rows_of(sec)
         self.assertEqual([n for n, _ in r], ["Michael Jordan", "Isiah Thomas", "Scottie Pippen", "Charles Barkley", "Patrick Ewing"])
-        sec = season_block("all-playoff-1st-team", "1989-90")
         self.assertEqual(re.findall(r'<span class="mk">([GFC])</span>', sec), ["G", "G", "F", "F", "C"])
 
     def test_latest_from_play_by_play(self):
@@ -270,7 +280,7 @@ class TestRedesign(unittest.TestCase):
         self.assertIn("Player of the Week", first)
         self.assertIn("NBA</span> East", first)
         self.assertIn("NBA</span> West", first)
-        self.assertEqual(first.count("PPG <b>"), first.count('<li class="r'))
+        self.assertEqual(len(re.findall(r'PPG <(?:span|b) class="n">', first)), first.count('<li class="r'))
         if json.loads((ROOT / "data" / "stat_line_sources.json").read_text(encoding="utf-8")).get("2026-27") == "pbp":
             self.assertEqual(first.count("from play-by-play"), first.count('<li class="r'))
 
@@ -289,6 +299,143 @@ class TestRedesign(unittest.TestCase):
 
     def test_fingerprint(self):
         self.assertIn("hm-awards-f5773dea-s", (DOCS / "assets" / "awards.js").read_text(encoding="utf-8"))
+
+
+AWARD_PAGES = ["finals-mvp", "conference-finals-mvp", "playoff-mvp", "all-playoff-team", "playoff-rookie-of-the-year",
+               "playoff-sixth-man", "playoff-clutch-player", "playoff-defensive-player", "all-playoff-defensive-team",
+               "playoff-hustle-award", "mvp", "rookie-of-the-year", "defensive-player-of-the-year", "sixth-man-of-the-year",
+               "most-improved-player", "clutch-player-of-the-year", "hustle-award", "all-nba-team", "all-defensive-team",
+               "all-rookie-team", "all-star", "all-star-mvp", "player-of-the-week", "player-of-the-month",
+               "defensive-player-of-the-month", "rookie-of-the-month"]
+FAMILY_STUBS = {
+    "all-nba-1st-team": ("all-nba-team", "first-team"), "all-nba-2nd-team": ("all-nba-team", "second-team"),
+    "all-nba-3rd-team": ("all-nba-team", "third-team"),
+    "all-defensive-1st-team": ("all-defensive-team", "first-team"),
+    "all-defensive-2nd-team": ("all-defensive-team", "second-team"),
+    "all-defensive-3rd-team": ("all-defensive-team", "third-team"),
+    "all-rookie-1st-team": ("all-rookie-team", "first-team"), "all-rookie-2nd-team": ("all-rookie-team", "second-team"),
+    "all-playoff-1st-team": ("all-playoff-team", "first-team"), "all-playoff-2nd-team": ("all-playoff-team", "second-team"),
+    "all-playoff-3rd-team": ("all-playoff-team", "third-team"),
+    "all-playoff-defensive-1st-team": ("all-playoff-defensive-team", "first-team"),
+    "all-playoff-defensive-2nd-team": ("all-playoff-defensive-team", "second-team"),
+    "all-playoff-defensive-3rd-team": ("all-playoff-defensive-team", "third-team"),
+}
+NO_MPG_PAGES = ["mvp", "finals-mvp", "conference-finals-mvp", "playoff-mvp", "defensive-player-of-the-year",
+                "playoff-defensive-player", "all-nba-team", "all-defensive-team", "all-playoff-team",
+                "all-playoff-defensive-team"]
+
+
+def leaderboard(path):
+    s = page(path)
+    i = s.find('id="al-h"')
+    return s[i:s.find("</table>", i)]
+
+
+def season_blocks(path):
+    s = page(path)
+    return re.findall(r'<section class="award season-card" id="s-[^"]+">(.*?)</section>', s, flags=re.S)
+
+
+class TestAwardPages(unittest.TestCase):
+    def test_leaderboard_ranked_by_total(self):
+        for a in AWARD_PAGES:
+            lb = leaderboard(a + "/")
+            self.assertIn("Ranked by total (official + retro). Tap a column to sort.", page(a + "/"), a)
+            heads = re.findall(r'<th scope="col"[^>]*aria-sort="(\w+)"[^>]*><button type="button" class="sb"[^>]*>'
+                               r'(?:<span class="fu">)?([^<]+)<', lb)
+            self.assertEqual([h for _, h in heads][:5], ["#", "Player", "Official", "Retro", "Total"], a)
+            self.assertEqual([d for d, h in heads if h == "Total"], ["descending"], a)
+            rows = re.findall(r'<td class="l" data-v="([^"]+)">.*?<td data-v="(\d+)">\d+</td><td data-v="(\d+)">\d+</td>'
+                              r'<td class="tot" data-v="(\d+)">', lb)
+            self.assertGreater(len(rows), 0, a)
+            keys = []
+            for name, off, ret, tot in rows:
+                self.assertEqual(int(off) + int(ret), int(tot), (a, name))
+                keys.append((-int(tot), -int(off), html.unescape(name)))
+            self.assertEqual(keys, sorted(keys), a)
+        fam = leaderboard("all-nba-team/")
+        self.assertIn('class="sb">1st</button>', fam)
+        self.assertIn('class="sb">3rd</button>', fam)
+
+    def test_conference_finals_totals(self):
+        lb = leaderboard("conference-finals-mvp/")
+        curry = re.search(r'data-v="Stephen Curry">.*?<td data-v="(\d+)">.*?<td data-v="(\d+)">.*?class="tot" data-v="(\d+)"', lb)
+        self.assertEqual(curry.groups(), ("1", "4", "5"))
+        blk = season_block("conference-finals-mvp", "2023-24")
+        self.assertEqual(re.findall(r'PPG <b class="n">([^<]+)</b>', blk), ["32.4"])
+
+    def test_no_na_anywhere(self):
+        bad = [str(f.relative_to(DOCS)) for f in DOCS.rglob("*.html") if "n/a" in f.read_text(encoding="utf-8")]
+        self.assertEqual(bad, [])
+
+    def test_no_mpg_on_major_awards(self):
+        for a in NO_MPG_PAGES:
+            self.assertNotIn("MPG", text(page(a + "/")), a)
+        for a in ("rookie-of-the-year", "sixth-man-of-the-year", "player-of-the-week"):
+            self.assertIn("MPG", text(page(a + "/")), a)
+
+    def test_clutch_labels(self):
+        s = text(page("playoff-clutch-player/"))
+        self.assertIn("Clutch GP", s)
+        self.assertIn("Clutch PTS", s)
+        for f in DOCS.rglob("*.html"):
+            self.assertNotIn("Clutch (HoopsMatic)", f.read_text(encoding="utf-8"), f)
+
+    def test_one_bold_per_stat_per_season(self):
+        cell = re.compile(r'<span class="c[^"]*?( ld)?">([^<]+?) <(span|b) class="n">([^<]+)</\3></span>')
+        for a in AWARD_PAGES:
+            for blk in season_blocks(a + "/"):
+                vals = defaultdict(list)
+                for m in cell.finditer(blk):
+                    vals[m.group(2)].append((bool(m.group(1)), float(m.group(4)), m.group(3) == "b"))
+                single = blk.count('<li class="r') < 2
+                for lab, vs in vals.items():
+                    bold = [v for ld, v, b in vs if ld]
+                    self.assertTrue(all(ld == b for ld, _, b in vs), (a, lab))
+                    if single or len(vs) < 2:
+                        self.assertEqual(bold, [], (a, lab))
+                    else:
+                        best = max(v for _, v, _ in vs)
+                        self.assertEqual(bold, [best] * len(bold), (a, lab))
+                        self.assertEqual(len(bold), sum(1 for _, v, _ in vs if v == best), (a, lab))
+
+    def test_award_nav_and_pager(self):
+        for a in AWARD_PAGES:
+            s = page(a + "/")
+            nav = s[s.find('<nav class="awnav"'):s.find("</nav>", s.find('<nav class="awnav"'))]
+            for g in ("Playoffs", "Regular season", "Weekly &amp; monthly"):
+                self.assertIn(f">{g}</p>", nav, a)
+            self.assertEqual(len(re.findall(r'<a href="[^"]+/"( aria-current="page")?>', nav)), len(AWARD_PAGES), a)
+            self.assertEqual(re.findall(r'<a href="([^"]+)" aria-current="page">', nav), [f"../{a}/"], a)
+            self.assertIn('class="pager awpager"', s, a)
+
+
+class TestMoved(unittest.TestCase):
+    def stub(self, path):
+        s = page(path)
+        self.assertTrue(is_stub(s), path)
+        self.assertIn('<meta name="robots" content="noindex', s, path)
+        return s
+
+    def test_all_finals_team_gone(self):
+        s = self.stub("all-finals-team/")
+        self.assertIn('content="0; url=../finals-mvp/"', s)
+        self.assertIn(f'<link rel="canonical" href="{SITE}finals-mvp/">', s)
+        bad = [str(f.relative_to(DOCS)) for f in DOCS.rglob("*") if f.is_file() and f.suffix in (".html", ".json", ".xml")
+               and f.relative_to(DOCS).as_posix() != "all-finals-team/index.html"
+               and ("All-Finals" in f.read_text(encoding="utf-8") or "all-finals-team" in f.read_text(encoding="utf-8"))]
+        self.assertEqual(bad, [])
+
+    def test_team_stubs(self):
+        sm = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        for old, (fam, anchor) in FAMILY_STUBS.items():
+            s = self.stub(old + "/")
+            self.assertIn(f'content="0; url=../{fam}/#{anchor}"', s, old)
+            self.assertIn(f'<link rel="canonical" href="{SITE}{fam}/">', s, old)
+            self.assertIn(f'id="{anchor}"', page(fam + "/"), old)
+            self.assertNotIn(f"<loc>{SITE}{old}/</loc>", sm)
+            self.assertIn(f"<loc>{SITE}{fam}/</loc>", sm)
+        self.assertNotIn(f"<loc>{SITE}all-finals-team/</loc>", sm)
 
 
 if __name__ == "__main__":
