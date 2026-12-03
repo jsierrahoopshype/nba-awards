@@ -18,7 +18,8 @@ python scripts/fetch_sources.py   # refresh data/source/ from nba-player-data (n
 python scripts/fetch_wikipedia_modern.py cache/wiki [current]   # 2001-02 on (or only this season)
 python scripts/parse_wikipedia_modern.py cache/wiki             # -> data/wiki_modern.json
 python scripts/fetch_boxscores.py cache/boxscores               # aderoa/nba-boxscores, ~400 MB, not committed
-python scripts/stats.py cache/boxscores                         # -> data/stat_lines.json, data/season_openers.json
+python scripts/pbp_stats.py fetch cache/pbp <season end year>   # play-by-play for a season nba-boxscores lacks (needs pyarrow)
+python scripts/stats.py cache/boxscores cache/pbp               # -> data/stat_lines.json, data/season_openers.json
 python scripts/build.py           # writes docs/, data/sitemap_lastmod.json, data/build_report.json
 python -m unittest discover -s tests -v
 ```
@@ -36,12 +37,13 @@ Only the Python standard library is used.
 | `data/source/bio.json` | Player roster, used to check every name matches a real player. |
 | `data/source/player-headshots.json` | Name -> headshot id. Shown from the transparent `face-fill` set on light grey (the `face2` files have a dark background baked in). |
 | `data/source/player_season_teams.json` | Player, season, franchise code, cut down from nba-player-data `rsStats.json`. Source of each player's team(s) that season. |
-| `data/raw/gr_historical_awards_3.csv` | Global Rating retro lists (unchanged upload). |
+| `data/raw/gr_historical_awards_3.csv` | Global Rating retro lists (unchanged upload). Holds Alberto's 4th version (`gr_historical_awards_4.csv`, December 3, 2026) under the old name: Playoff Defensive Player, All-Playoff (Defensive) teams and All-Defensive teams re-picked; All-Playoff and All-Defensive teams are now by position (NOTE "G; by position"), shown next to each name. |
 | `data/raw/All-NBA_Global_Rating_-_All-NBA_3rd_Teams_1.csv` | Verified retro All-NBA 3rd Teams 1951-52 to 1987-88 (unchanged upload). |
 | `data/real_weekly_monthly.json` | Dated Player of the Week / Month 1983-84 to 2000-01 from Wikipedia (CC BY-SA). One-off pull: `scripts/fetch_wikipedia_raw.py` then `scripts/parse_wikipedia_weekly.py`. |
 | `data/bbref_weekly_monthly.json` | From Basketball-Reference's award pages (pow, pom, rom: one request each), `scripts/parse_bbref_weekly.py`. `seasons`: dated Player of the Week / Month for the six seasons Wikipedia lacks (weekly 1991-92, 1993-94, 1994-95, 1998-99, 1999-00, 2000-01; monthly 1991-92, 1993-94, 1994-95). `split`: East / West as published, for the 2001-02-on seasons Wikipedia has no complete table for (weekly 2001-02 to 2006-07, monthly 2014-15 and 2022-23, Rookie of the Month 2011-12); used only when as complete as awards.json. |
 | `data/wiki_modern.json` | Dated East/West Players of the Week, Players / Rookies / Defensive Players of the Month, 2001-02 on, from Wikipedia season pages. The nightly job refreshes the current season; `updated` is the day a season's rows last changed (shown as "Updated" under Latest awards). A season where Wikipedia lists fewer winners than awards.json uses Basketball-Reference's list if that is complete, else the awards.json list (undated). |
 | `data/manual_awards.json` | Real awards missing from awards.json (Hustle 2021-22 Marcus Smart, 2024-25 Draymond Green; NBA.com). Merged only when awards.json lacks the row. |
+| `data/stat_line_sources.json` | Where each season's lines came from: `boxscores` (aderoa/nba-boxscores) or `pbp` (Ramiro Bentes' public play-by-play, `scripts/pbp_stats.py`, for seasons nba-boxscores doesn't have yet; labeled "from play-by-play" on the site). nba-boxscores replaces play-by-play automatically once it has the season. |
 | `data/stat_lines.json` | Totals per (sample, player) from aderoa/nba-boxscores, see `scripts/scopes.py` for the samples (regular season, playoffs, Finals, one series, one week or month). Steals, blocks and turnovers are null before 1983-84; any missing number makes that stat n/a. |
 | `data/voting_results.json` | Official NBA voting results pages, 2013-14 on, each checked by hand. |
 | `data/search_aliases.json` | Nicknames for the search box (SGA, Shaq, MJ, Sonics...). |

@@ -3,7 +3,8 @@ name: nightly-rebuild
 # Re-downloads awards.json and awardVotes.json (plus the roster, headshot and
 # player-season team files the build matches names and teams with) from
 # jsierrahoopshype/nba-player-data, refreshes the current season's dated weekly /
-# monthly winners (Wikipedia) and stat lines (aderoa/nba-boxscores), rebuilds docs/,
+# monthly winners (Wikipedia) and stat lines (aderoa/nba-boxscores, or the public play-by-play
+# while nba-boxscores lacks the season), rebuilds docs/,
 # runs the tests and commits only when the built site changed. No secrets or tokens beyond the default
 # GITHUB_TOKEN.
 on:
@@ -45,7 +46,13 @@ jobs:
         run: |
           Y=$(python -c "from datetime import date; t=date.today(); print(t.year + 1 if t.month >= 8 else t.year)")
           python scripts/fetch_boxscores.py cache/boxscores $((Y - 1)) $Y
-          python scripts/stats.py cache/boxscores
+          # a season nba-boxscores doesn't have yet: the public play-by-play instead
+          # (labeled "from play-by-play"); once nba-boxscores has it, stats.py uses that
+          if [ ! -s cache/boxscores/$Y-boxscores.ndjson ]; then
+            pip install --quiet pyarrow
+            python scripts/pbp_stats.py fetch cache/pbp $Y
+          fi
+          python scripts/stats.py cache/boxscores cache/pbp
 
       - name: Build site
         run: python scripts/build.py
