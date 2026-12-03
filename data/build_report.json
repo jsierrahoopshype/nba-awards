@@ -1,12 +1,12 @@
 {
  "pages": {
-  "award": 36,
+  "award": 26,
   "season": 81,
-  "player_indexed": 980,
-  "player_noindex": 328,
+  "player_indexed": 972,
+  "player_noindex": 333,
   "team": 44,
   "hubs": 6,
-  "sitemap_urls": 1147
+  "sitemap_urls": 1129
  },
  "names": {
   "distinct_players": 1308,

@@ -210,3 +210,45 @@ body:has(.hm-site-footer) .aw-contact{display:none}
   h1{font-size:1.55rem}
   .container{padding:1.5rem 1.25rem 3rem}
 }
+
+/* stat values are plain; the best value per stat in a season block is bold (class ld + <b>) */
+.sl .c .n{color:var(--text);font-weight:400}
+
+/* sortable leaderboards: a real button in every header, arrow from aria-sort */
+table.sortable thead th{padding:0}
+table.sortable thead th .sb{display:block;width:100%;min-height:44px;padding:.5rem .6rem;font:inherit;text-transform:inherit;letter-spacing:inherit;
+  color:inherit;text-align:inherit;background:none;border:0;cursor:pointer;white-space:nowrap}
+table.sortable thead th .sb:hover{color:var(--text)}
+table.sortable thead th[aria-sort=descending],table.sortable thead th[aria-sort=ascending]{color:var(--text)}
+table.sortable thead th[aria-sort=descending] .sb::after{content:" \2193"}
+table.sortable thead th[aria-sort=ascending] .sb::after{content:" \2191"}
+@media (max-width:640px){
+  table.sortable td,table.sortable thead th .sb{padding-left:.35rem;padding-right:.35rem}
+  table.sortable td.l .ph{display:none}
+}
+
+/* award list under the title: wrapping links, current award marked */
+.awnav{margin:.1rem 0 1.2rem}
+.awg{font-size:.66rem;font-weight:700;color:var(--text-secondary);margin:.4rem 0 0}
+.awl{list-style:none;display:flex;flex-wrap:wrap;gap:0 .15rem}
+.awl a{display:inline-flex;align-items:center;min-height:44px;padding:0 .45rem;font-size:.78rem;text-decoration:underline;
+  text-decoration-color:var(--border);text-underline-offset:3px}
+.awl a:hover{text-decoration-color:var(--text)}
+.awl a[aria-current=page]{background:var(--text);color:#fff;border-radius:6px;text-decoration:none;font-weight:700}
+.awpager{flex-wrap:wrap;margin-top:1.2rem}
+.awpager .btn{max-width:100%}
+.awpager .nx{margin-left:auto;text-align:right}
+
+/* team families: one label per team inside a season */
+.tier{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:0;scroll-margin-top:1rem}
+table.sortable thead th:first-child{text-align:left}
+table.sortable .ab{display:none}
+@media (max-width:640px){
+  table.sortable.fam .fu{display:none}
+  table.sortable.fam .ab{display:inline}
+  table.sortable.fam .rk{width:auto}
+  table.sortable.fam{font-size:.72rem}
+  table.sortable.fam td,table.sortable.fam thead th .sb{padding-left:.22rem;padding-right:.22rem}
+  table.sortable.fam td.l{min-width:5.4rem}
+  table.sortable.fam .pn{font-size:.8rem}
+}
