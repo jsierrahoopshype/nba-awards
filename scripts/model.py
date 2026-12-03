@@ -340,9 +340,12 @@ class Model:
         out = []
         for r in rows[:5] if not team_kind == "allstar" else rows:
             place = int(r["PLACE"])
-            out.append(self.row(r["PLAYER_NAME"], "Global Rating CSV", se, codes=r["TEAMS"],
-                                win=(team_kind != "indiv") or place == 1, place=place,
-                                note=r["NOTE"] if team_kind == "allstar" else None, csv=r))
+            row = self.row(r["PLAYER_NAME"], "Global Rating CSV", se, codes=r["TEAMS"],
+                           win=(team_kind != "indiv") or place == 1, place=place,
+                           note=r["NOTE"] if team_kind == "allstar" else None, csv=r)
+            if team_kind == "team" and "by position" in (r.get("NOTE") or ""):
+                row["pos"] = r["NOTE"].split(";")[0].strip()      # "G; by position" -> G
+            out.append(row)
         return out
 
     def _retro(self):

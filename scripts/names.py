@@ -41,6 +41,8 @@ ALIASES = {
     "peja stojakovic": "predrag stojakovic",
     "r j hampton": "rj hampton",
     "v j edgecombe": "vj edgecombe",
+    # awards.json typo (2026-27)
+    "deriq queen": "derik queen",
 }
 
 _JR = re.compile(r"\b(jr|jnr)\b\.?", re.I)

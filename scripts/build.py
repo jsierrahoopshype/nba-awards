@@ -66,6 +66,9 @@ RANKED_ON = {
     "defensive score, that month only": "defensive score for that month only",
     "rate x availability": "Global Rating per game, multiplied by the share of games he was available for",
     "defensive score": "season defensive score",
+    "defensive score, drawn to his season, x sqrt(games/most games)":
+        "defensive score in these games, pulled toward his regular-season defensive score, then multiplied by "
+        "the square root of his games divided by the most games anyone on the list played",
     "gain in per-game rating": "gain in per-game Global Rating over his best earlier season",
     "clutch rating": "clutch rating (HoopsMatic)",
     "rating, All-NBA Global Rating sheet": "rating from the All-NBA Global Rating sheet",
@@ -75,6 +78,7 @@ RANKED_ON = {
 SCOPE_WORDS = {"rs": "regular season (all teams combined)", "po": "full postseason", "fin": "Finals games only",
                "cf": "that conference or division final only", "ser": "that series only",
                "first": "his team's first 25 games", "na": "not in the box score data (All-Star game)"}
+STAT_SRC = {}     # season label -> "boxscores" | "pbp" (data/stat_line_sources.json)
 VOTE_PAGES = {}   # season end -> official NBA voting results URL (data/voting_results.json, verified links only)
 
 
@@ -124,6 +128,9 @@ class Site:
         self.seasons = sorted({se for s in m.entries.values() for se in s} | set(range(M.FIRST_SEASON, 2027)))
         self.lines = json.loads((DATA / "stat_lines.json").read_text(encoding="utf-8")) \
             if (DATA / "stat_lines.json").exists() else {}
+        sp = DATA / "stat_line_sources.json"
+        if sp.exists():
+            STAT_SRC.update(json.loads(sp.read_text(encoding="utf-8")))
         vp = DATA / "voting_results.json"
         if vp.exists():
             VOTE_PAGES.update({int(k): v for k, v in json.loads(vp.read_text(encoding="utf-8")).get("links", {}).items()})
@@ -289,7 +296,7 @@ class Site:
         t = self.line(scope, key)
         return self.rates(t, 0) if t else None
 
-    def stat_html(self, vals, extra=None, lead=frozenset(), scope=None):
+    def stat_html(self, vals, extra=None, lead=frozenset(), scope=None, pbp=False):
         """The stat line under a name: GP, MPG, PPG, RPG, APG, SPG, BPG, TS%. On a phone only GP,
         PPG, RPG and APG show until "More stats" is tapped (cells marked m). vals None -> not available."""
         ex = "".join(f'<span class="c x">{e(k)} <b>{e(v)}</b></span>' for k, v in (extra or []))
@@ -304,7 +311,8 @@ class Site:
             txt = "n/a" if v is None else (str(v) if k == "gp" else f"{v:.1f}")
             cls = "c" + (" m" if m else "") + (" ld" if k in lead and v is not None else "")
             out.append(f'<span class="{cls}">{lab} <b>{txt}</b></span>')
-        return (f'<div class="sl">{ex}{"".join(out)}<button class="mst" aria-expanded="false">More stats</button></div>')
+        src = '<span class="src">from play-by-play</span>' if pbp else ""
+        return (f'<div class="sl">{ex}{"".join(out)}{src}<button class="mst" aria-expanded="false">More stats</button></div>')
 
     def extras(self, slug, se, row):
         key = row["key"]
@@ -340,7 +348,7 @@ class Site:
         mk = f'<span class="mk">{mark}</span>' if mark else ""
         return (f'<li class="r{" win" if win else ""}"><div class="rh">{self.head_img(r["key"])}'
                 f'<div class="who">{self.plink(r["key"], frm)}{self.teams_html(r.get("team"), se, frm)}</div>{mk}</div>'
-                f'{self.stat_html(vals, extra, lead, scope)}{why}</li>')
+                f'{self.stat_html(vals, extra, lead, scope, STAT_SRC.get(M.season_label(se)) == "pbp")}{why}</li>')
 
     def leaders_of(self, rows, se, scope_of):
         """Stat keys where each row leads the listed names (bold)."""

@@ -2,18 +2,16 @@
  "pages": {
   "award": 36,
   "season": 81,
-  "player_indexed": 972,
-  "player_noindex": 333,
+  "player_indexed": 980,
+  "player_noindex": 328,
   "team": 44,
   "hubs": 6,
-  "sitemap_urls": 1139
+  "sitemap_urls": 1147
  },
  "names": {
-  "distinct_players": 1305,
-  "unmatched_count": 1,
-  "unmatched": [
-   "Deriq Queen"
-  ]
+  "distinct_players": 1308,
+  "unmatched_count": 0,
+  "unmatched": []
  },
  "weekly_monthly_no_retro_match": [],
  "wikipedia_seasons": {
@@ -221,5 +219,5 @@
  },
  "notes": [],
  "team_corrections_count": 2133,
- "team_unverified_hidden": 4
+ "team_unverified_hidden": 3
 }

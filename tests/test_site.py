@@ -254,6 +254,26 @@ class TestRedesign(unittest.TestCase):
             if label:
                 self.assertIn(label, sec, path)
 
+    def test_retro_file_v4(self):
+        self.assertEqual(rows_of(season_block("playoff-defensive-player", "2023-24"))[0][0], "Luka Doncic")
+        sec = season_block("playoff-defensive-player", "2023-24")
+        self.assertIn("pulled toward his regular-season defensive score", text(sec))
+        r = rows_of(season_block("all-playoff-1st-team", "1989-90"))
+        self.assertEqual([n for n, _ in r], ["Michael Jordan", "Isiah Thomas", "Scottie Pippen", "Charles Barkley", "Patrick Ewing"])
+        sec = season_block("all-playoff-1st-team", "1989-90")
+        self.assertEqual(re.findall(r'<span class="mk">([GFC])</span>', sec), ["G", "G", "F", "F", "C"])
+
+    def test_latest_from_play_by_play(self):
+        s = page("")
+        latest = s[s.find('id="latest-h"'):s.find('id="browse-h"')]
+        first = latest[:latest.find('</ol>')]
+        self.assertIn("Player of the Week", first)
+        self.assertIn("NBA</span> East", first)
+        self.assertIn("NBA</span> West", first)
+        self.assertEqual(first.count("PPG <b>"), first.count('<li class="r'))
+        if json.loads((ROOT / "data" / "stat_line_sources.json").read_text(encoding="utf-8")).get("2026-27") == "pbp":
+            self.assertEqual(first.count("from play-by-play"), first.count('<li class="r'))
+
     def test_names_link(self):
         for f in all_pages():
             s = f.read_text(encoding="utf-8")

@@ -34,8 +34,9 @@ NUM = ("min", "pts", "reb", "ast", "stl", "blk", "fgm", "fga", "ftm", "fta", "to
 
 
 class Season:
-    def __init__(self, se, cache):
+    def __init__(self, se, cache, pbp_cache=None):
         self.se = se
+        self.src = None                       # "boxscores" | "pbp" (play-by-play) | None
         self.games = defaultdict(list)        # pid -> [row]
         self.names = defaultdict(dict)        # name key -> {pid: set(team names)}
         self.series = defaultdict(set)        # frozenset(team codes) -> {(date, gid)}
@@ -43,11 +44,21 @@ class Season:
         self.opener = None
         self.ok = False
         gf, bf = cache / f"{se}-games.ndjson", cache / f"{se}-boxscores.ndjson"
-        if not (gf.exists() and bf.exists()) or gf.stat().st_size < 100:
-            return
+        if gf.exists() and bf.exists() and gf.stat().st_size >= 100:
+            # nba-boxscores has the season: always preferred
+            self.src = "boxscores"
+            game_rows = (json.loads(line) for line in gf.open(encoding="utf-8"))
+            box_rows = (json.loads(line) for line in bf.open(encoding="utf-8"))
+        else:
+            # not in nba-boxscores yet: the same rows built from the public play-by-play
+            import pbp_stats
+            pb = pbp_stats.games(pbp_cache, se) if pbp_cache else None
+            if not pb or not pb["rows"]:
+                return
+            self.src = "pbp"
+            game_rows, box_rows = pb["games"], pb["rows"]
         self.ok = True
-        for line in gf.open(encoding="utf-8"):
-            g = json.loads(line)
+        for g in game_rows:
             t = g["gameId"][:3]
             if t == "004":
                 self.series[frozenset((g["home"], g["away"]))].add((g["date"], g["gameId"]))
@@ -62,8 +73,7 @@ class Season:
         if self.series:
             last = max((d, gid, pair) for pair, gs in self.series.items() for d, gid in gs)
             self.finals = last[2]
-        for line in bf.open(encoding="utf-8"):
-            r = json.loads(line)
+        for r in box_rows:
             t = r["gameId"][:3]
             if t not in ("002", "004"):
                 continue
@@ -209,9 +219,27 @@ def requests(m):
     return out
 
 
+def row_teams(m):
+    """(player key, season end) -> team names on the rows shown (for the play-by-play team check)."""
+    out = defaultdict(set)
+    for slug, by in m.entries.items():
+        for se, ent in by.items():
+            rows = [r for g in ent.get("groups", []) for r in g["rows"]]
+            rows += [r for d in ent.get("dated2", []) for c in ("east", "west", "other") for r in d.get(c, [])]
+            rows += [d["real"] for d in ent.get("dated", [])]
+            for r in rows:
+                for t in (r.get("team") or "").split(" / "):
+                    if t:
+                        out[(r["key"], se)].add(t)
+    return out
+
+
 def main():
     cache = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_CACHE
+    pbp_cache = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "cache" / "pbp"
     m = M.Model(M.load_sources())
+    rteams = row_teams(m)
+    sources, pbp_unmatched, pbp_team_mismatch = {}, defaultdict(list), defaultdict(list)
     reqs = requests(m)
     by_season = defaultdict(list)
     for sc, k, se in reqs:
@@ -220,8 +248,10 @@ def main():
     lines, openers, unmatched = {}, {}, defaultdict(int)
     Season_ok = {}
     for se in sorted(by_season):
-        S_ = Season(se, cache)
+        S_ = Season(se, cache, pbp_cache)
         Season_ok[se] = S_.ok
+        if S_.src:
+            sources[M.season_label(se)] = S_.src
         if S_.opener:
             openers[M.season_label(se)] = S_.opener
         if not S_.ok:
@@ -231,8 +261,19 @@ def main():
             if sc.startswith("na:"):
                 continue
             if k not in pids:
-                teams = m.csv_teams(k, se)
+                teams = m.csv_teams(k, se) or sorted(rteams.get((k, se), ()))
                 pids[k] = S_.pid_for(k, m.names[k], teams, m.heads.get(k))
+                if S_.src == "pbp":
+                    # play-by-play names a player by id + name only: check the team too
+                    if pids[k] is None:
+                        pbp_unmatched[M.season_label(se)].append(m.names[k])
+                    else:
+                        played_for = {abbr_name(r["team"], se) for r in S_.games[pids[k]]}
+                        want = set(teams)
+                        if want and not (want & played_for):
+                            pbp_team_mismatch[M.season_label(se)].append(
+                                f"{m.names[k]}: shown {sorted(want)}, play-by-play {sorted(played_for)}")
+                            pids[k] = None
             pid = pids[k]
             if pid is None:
                 unmatched[M.season_label(se)] += 1
@@ -261,9 +302,15 @@ def main():
         + "\n}\n", encoding="utf-8")
     (ROOT / "data" / "season_openers.json").write_text(json.dumps(openers, indent=0, sort_keys=True) + "\n",
                                                         encoding="utf-8")
+    # which source each season's lines came from; the build labels "pbp" lines "from play-by-play"
+    sf = ROOT / "data" / "stat_line_sources.json"
+    prev = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
+    prev.update(sources)
+    sf.write_text(json.dumps(dict(sorted(prev.items())), indent=0) + "\n", encoding="utf-8")
     print("lines", len(lines), "requests", len(reqs), "unmatched player-seasons", sum(unmatched.values()))
     (ROOT / "data" / "stat_lines_report.json").write_text(json.dumps(
         dict(lines=len(lines), requests=len(reqs), unmatched_by_season=dict(sorted(unmatched.items())),
+             play_by_play_unmatched_names=dict(pbp_unmatched), play_by_play_team_mismatches=dict(pbp_team_mismatch),
              built=date.today().isoformat()), indent=1) + "\n", encoding="utf-8")
 
 
