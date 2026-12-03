@@ -13289,13 +13289,57 @@
 "east": [
 {
 "player": "Giannis Antetokounmpo",
-"team": ""
+"team": "Miami Heat"
 }
 ],
 "west": [
 {
 "player": "Victor Wembanyama",
-"team": ""
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2026-10",
+"2026-11"
+],
+"label": "October/November"
+}
+],
+"defense": [
+{
+"east": [
+{
+"player": "Dyson Daniels",
+"team": "Atlanta Hawks"
+}
+],
+"west": [
+{
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs"
+}
+],
+"other": [],
+"months": [
+"2026-10",
+"2026-11"
+],
+"label": "October/November"
+}
+],
+"rookie": [
+{
+"east": [
+{
+"player": "AJ Dybantsa",
+"team": "Washington Wizards"
+}
+],
+"west": [
+{
+"player": "Yaxel Lendeborg",
+"team": "Golden State Warriors"
 }
 ],
 "other": [],
@@ -13334,7 +13378,7 @@
 "2023-24": "2026-12-01",
 "2024-25": "2026-12-01",
 "2025-26": "2026-12-01",
-"2026-27": "2026-12-01"
+"2026-27": "2026-12-03"
 },
 "hash": {
 "2001-02": "3f577c4b053d7837",
@@ -13362,6 +13406,6 @@
 "2023-24": "4e187bce9e5c199c",
 "2024-25": "924535db7bb2eae9",
 "2025-26": "83fa17ed6562341f",
-"2026-27": "4c684927396395d5"
+"2026-27": "f48fb6615a7028ab"
 }
 }

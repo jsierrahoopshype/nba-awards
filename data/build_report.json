@@ -3,15 +3,17 @@
   "award": 36,
   "season": 81,
   "player_indexed": 972,
-  "player_noindex": 331,
+  "player_noindex": 333,
   "team": 44,
   "hubs": 6,
   "sitemap_urls": 1139
  },
  "names": {
-  "distinct_players": 1303,
-  "unmatched_count": 0,
-  "unmatched": []
+  "distinct_players": 1305,
+  "unmatched_count": 1,
+  "unmatched": [
+   "Deriq Queen"
+  ]
  },
  "weekly_monthly_no_retro_match": [],
  "wikipedia_seasons": {
@@ -212,10 +214,12 @@
   },
   "2026-27": {
    "week": 6,
-   "month": 1
+   "month": 1,
+   "defense": 1,
+   "rookie": 1
   }
  },
  "notes": [],
  "team_corrections_count": 2133,
- "team_unverified_hidden": 3
+ "team_unverified_hidden": 4
 }

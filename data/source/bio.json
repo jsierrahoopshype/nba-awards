@@ -46447,5 +46447,23 @@
 "WEIGHT": "200",
 "NATIONALITY": "United States",
 "DRAFT": "2026"
+},
+{
+"PLAYER": "Tyler Nickel",
+"BIRTHDAY": "9/5/2003",
+"POS": "SF",
+"HEIGHT": "6-7",
+"WEIGHT": "220",
+"NATIONALITY": "United States",
+"DRAFT": "2026"
+},
+{
+"PLAYER": "Jonas Aidoo",
+"BIRTHDAY": "12/20/2002",
+"POS": "C",
+"HEIGHT": "6-11",
+"WEIGHT": "240",
+"NATIONALITY": "United States",
+"DRAFT": "2025"
 }
 ]

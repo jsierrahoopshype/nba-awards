@@ -62604,7 +62604,7 @@
 "TEAM": "Memphis Grizzlies"
 },
 {
-"PLAYER / COACH": "Derik Queen",
+"PLAYER / COACH": "Deriq Queen",
 "AWARD": "All-Rookie Second Team",
 "YEAR": "2026",
 "TEAM": "New Orleans Pelicans"
@@ -63885,7 +63885,7 @@
 "PLAYER / COACH": "Victor Wembanyama",
 "AWARD": "Player of the Week",
 "YEAR": "2027",
-"TEAM": "Philadelphia 76ers"
+"TEAM": "San Antonio Spurs"
 },
 {
 "PLAYER / COACH": "Luka Doncic",
@@ -63909,7 +63909,7 @@
 "PLAYER / COACH": "Victor Wembanyama",
 "AWARD": "Player of the Week",
 "YEAR": "2027",
-"TEAM": "Philadelphia 76ers"
+"TEAM": "San Antonio Spurs"
 },
 {
 "PLAYER / COACH": "Nikola Jokic",
@@ -63922,5 +63922,53 @@
 "AWARD": "Player of the Week",
 "YEAR": "2027",
 "TEAM": "Washington Wizards"
+},
+{
+"PLAYER / COACH": "Giannis Antetokounmpo",
+"AWARD": "Player of the Week",
+"YEAR": "2027",
+"TEAM": "Miami Heat"
+},
+{
+"PLAYER / COACH": "Victor Wembanyama",
+"AWARD": "Player of the Week",
+"YEAR": "2027",
+"TEAM": "San Antonio Spurs"
+},
+{
+"PLAYER / COACH": "Giannis Antetokounmpo",
+"AWARD": "Player of the Month",
+"YEAR": "2027",
+"TEAM": "Miami Heat"
+},
+{
+"PLAYER / COACH": "Victor Wembanyama",
+"AWARD": "Player of the Month",
+"YEAR": "2027",
+"TEAM": "San Antonio Spurs"
+},
+{
+"PLAYER / COACH": "AJ Dybantsa",
+"AWARD": "Rookie of the Month",
+"YEAR": "2027",
+"TEAM": "Washington Wizards"
+},
+{
+"PLAYER / COACH": "Yaxel Lendeborg",
+"AWARD": "Rookie of the Month",
+"YEAR": "2027",
+"TEAM": "Golden State Warriors"
+},
+{
+"PLAYER / COACH": "Dyson Daniels",
+"AWARD": "Defensive Player of the Month",
+"YEAR": "2027",
+"TEAM": "Atlanta Hawks"
+},
+{
+"PLAYER / COACH": "Victor Wembanyama",
+"AWARD": "Defensive Player of the Month",
+"YEAR": "2027",
+"TEAM": "San Antonio Spurs"
 }
 ]
