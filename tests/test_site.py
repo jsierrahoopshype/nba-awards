@@ -83,7 +83,8 @@ class TestDoneChecks(unittest.TestCase):
         sec = award_section("seasons/1985-86/", "All-NBA Team")      # team selections grouped by family
         sec = sec[sec.find('id="a-all-nba-3rd-team"'):]
         names = re.findall(r'class="pn"[^>]*>([^<]+)<', sec)
-        self.assertEqual(names, ["Paul Pressey", "Maurice Cheeks", "Kevin McHale", "Adrian Dantley", "Moses Malone"])
+        # same five; team lists run G, F, C, shortest first (Cheeks 6-1, Pressey 6-5, Dantley 6-5, McHale 6-10, Malone)
+        self.assertEqual(names, ["Maurice Cheeks", "Paul Pressey", "Adrian Dantley", "Kevin McHale", "Moses Malone"])
 
 
 class TestSeo(unittest.TestCase):
@@ -270,7 +271,7 @@ class TestRedesign(unittest.TestCase):
         sec = season_block("all-playoff-team", "1989-90")
         sec = sec[:sec.find("2nd Team")]
         r = rows_of(sec)
-        self.assertEqual([n for n, _ in r], ["Michael Jordan", "Isiah Thomas", "Scottie Pippen", "Charles Barkley", "Patrick Ewing"])
+        self.assertEqual([n for n, _ in r], ["Isiah Thomas", "Michael Jordan", "Charles Barkley", "Scottie Pippen", "Patrick Ewing"])
         self.assertEqual(re.findall(r'<span class="mk">([GFC])</span>', sec), ["G", "G", "F", "F", "C"])
 
     def test_latest_from_play_by_play(self):
@@ -340,6 +341,8 @@ class TestAwardPages(unittest.TestCase):
     def test_leaderboard_ranked_by_total(self):
         for a in AWARD_PAGES:
             lb = leaderboard(a + "/")
+            if not lb or ">Official<" not in lb:      # no table (max 1) or retro-only (TestLeaderboardRules)
+                continue
             self.assertIn("Ranked by total (official + retro). Tap a column to sort.", page(a + "/"), a)
             heads = re.findall(r'<th scope="col"[^>]*aria-sort="(\w+)"[^>]*><button type="button" class="sb"[^>]*>'
                                r'(?:<span class="fu">)?([^<]+)<', lb)
@@ -436,6 +439,96 @@ class TestMoved(unittest.TestCase):
             self.assertNotIn(f"<loc>{SITE}{old}/</loc>", sm)
             self.assertIn(f"<loc>{SITE}{fam}/</loc>", sm)
         self.assertNotIn(f"<loc>{SITE}all-finals-team/</loc>", sm)
+
+
+RETRO_ONLY = ["playoff-mvp", "playoff-defensive-player", "playoff-rookie-of-the-year", "all-playoff-team",
+              "all-playoff-defensive-team", "playoff-clutch-player", "playoff-hustle-award", "playoff-sixth-man"]
+
+
+def lb_rows(path):
+    return re.findall(r'<tr><td class="rk" data-v="\d+">([^<]+)</td>.*?class="tot" data-v="(\d+)"', leaderboard(path), flags=re.S)
+
+
+class TestLeaderboardRules(unittest.TestCase):
+    def test_length_15_plus_ties(self):
+        """Row count recomputed from leaders.json: 15, more when tied at 15th, all when fewer than 15,
+        none when nobody has more than one."""
+        lj = json.loads((DOCS / "assets" / "leaders.json").read_text(encoding="utf-8"))
+        idx = {a[0]: i for i, a in enumerate(lj["awards"])}
+        fam = {f: [x for x in idx if re.fullmatch(re.escape(f[:-5]) + r"-(1st|2nd|3rd)-team", x)] for f in AWARD_PAGES
+               if f.endswith("-team")}
+        counts = {}
+        for a in AWARD_PAGES:
+            slugs = fam.get(a) or [a]
+            tots = sorted((sum(sum(p[3].get(str(idx[x]), [0, 0])) for x in slugs) for p in lj["players"]), reverse=True)
+            tots = [t for t in tots if t]
+            want = 0 if not tots or tots[0] <= 1 else (len(tots) if len(tots) <= 15 else sum(1 for t in tots if t >= tots[14]))
+            got = len(lb_rows(a + "/"))
+            self.assertEqual(got, want, a)
+            counts[a] = got
+        self.assertGreater(counts["playoff-mvp"], 15)                       # ties at 15th run past 15
+        self.assertEqual(counts["all-playoff-team"], 15)
+        self.assertTrue(any(0 < n < 15 for n in counts.values()), counts)   # an award with fewer than 15 players
+
+    def test_no_official_column_on_retro_only(self):
+        for a in RETRO_ONLY:
+            lb = leaderboard(a + "/")
+            if not lb:
+                continue
+            self.assertNotIn(">Official<", lb, a)
+            self.assertNotIn(">Retro<", lb, a)
+            self.assertIn('class="sb">Wins</button>', lb, a)
+        self.assertIn('class="sb">Wins</button>', leaderboard("playoff-mvp/"))
+        self.assertEqual(lb_rows("playoff-mvp/")[0][1], "10")
+        self.assertIn("LeBron James", leaderboard("playoff-mvp/")[:3000])
+        self.assertIn('class="sb">1st</button>', leaderboard("all-playoff-team/"))
+        for a in ("conference-finals-mvp", "mvp", "all-nba-team", "finals-mvp"):
+            self.assertIn(">Official<", leaderboard(a + "/"), a)
+
+    def test_no_table_when_max_is_one(self):
+        for a in ("rookie-of-the-year", "playoff-rookie-of-the-year"):
+            s = page(a + "/")
+            self.assertNotIn('id="al-h"', s, a)
+            self.assertNotIn('class="bh">Most ', s, a)       # no empty "Most ..." heading left behind
+
+    def test_team_order_2025_26(self):
+        blk = season_block("all-nba-team", "2025-26")
+        first = blk[blk.find("1st Team"):blk.find("2nd Team")]
+        names = [html.unescape(n) for n in re.findall(r'class="pn"[^>]*>([^<]+)<', first)]
+        self.assertEqual(names, ["Cade Cunningham", "Shai Gilgeous-Alexander", "Luka Doncic", "Victor Wembanyama",
+                                 "Nikola Jokic"])
+        bio = {b["PLAYER"]: b for b in json.loads((ROOT / "data/source/bio.json").read_text(encoding="utf-8"))}
+
+        def k(n):
+            p, h = bio[n]["POS"].split("-")[0], bio[n]["HEIGHT"].split("-")
+            return ("GFC".index(p), int(h[0]) * 12 + int(h[1]))
+        self.assertEqual([k(n) for n in names], sorted(k(n) for n in names))
+
+
+class TestPlayerPages(unittest.TestCase):
+    def test_season_rows(self):
+        s = page("players/blake-griffin/")
+        rows = re.findall(r'<li class="ps" id="s-(\d{4}-\d{2})">(.*?)</ul>', s, flags=re.S)
+        labs = [r[0] for r in rows]
+        self.assertEqual(labs, sorted(labs, reverse=True))
+        self.assertIn("2013-14", labs)
+        row = dict(rows)["2013-14"]
+        self.assertIn('href="../../seasons/2013-14/"', row)
+        self.assertIn('href="../../teams/los-angeles-clippers/"', row)
+        self.assertIn(">All-NBA 2nd<", row)
+        self.assertIn("MVP 3rd", row)
+        self.assertIn("Player of the Week ×3", row)
+        self.assertIn("<details>", row)
+        self.assertRegex(s, r'class="pst"><span>GP 80</span><span>PPG 24\.1</span>')
+        self.assertNotIn("Career breakdown", s)
+        self.assertIn('class="cnt"', s)
+        self.assertIn(">All-NBA 5</a>", s)
+
+    def test_no_na_on_player_pages(self):
+        for f in (DOCS / "players").rglob("index.html"):
+            s = f.read_text(encoding="utf-8")
+            self.assertNotIn("n/a", s, f)
+            self.assertNotIn("<table", s.split('id="main"')[1], f)
 
 
 if __name__ == "__main__":

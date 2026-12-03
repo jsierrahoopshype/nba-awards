@@ -252,3 +252,31 @@ table.sortable .ab{display:none}
   table.sortable.fam td.l{min-width:5.4rem}
   table.sortable.fam .pn{font-size:.8rem}
 }
+
+/* compact player page: counts row, then one row per season */
+.cnt{list-style:none;display:flex;flex-wrap:wrap;gap:0 .1rem;margin:.1rem 0 .4rem}
+.cnt li{display:inline-flex}
+.cnt a{display:inline-flex;align-items:center;min-height:44px;padding:0 .45rem;font-family:var(--mono);font-size:.7rem;font-weight:600;
+  text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.cnt li:not(:last-child)::after{content:"·";color:var(--text-secondary);display:inline-flex;align-items:center}
+.anc{scroll-margin-top:1rem}
+ol.psl{list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+li.ps{padding:.15rem .8rem .5rem;border-bottom:1px solid var(--border);scroll-margin-top:1rem;min-width:0}
+li.ps:last-child{border-bottom:none}
+.psh{display:flex;flex-wrap:wrap;align-items:center;gap:0 .6rem}
+.psh .se{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-weight:700;font-size:.8rem;
+  text-decoration:underline;text-decoration-color:var(--border)}
+.psh .tm{font-size:.68rem}
+.psh .tm a{display:inline-flex;align-items:center;min-height:44px}
+ul.hon{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;margin:0 0 .2rem}
+.hn{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.25rem;font-size:.7rem;font-weight:600;line-height:1.3;padding:.15rem .45rem;
+  border:1px solid var(--border);border-radius:6px;background:var(--surface);max-width:100%}
+.hn.fin{font-weight:500;color:var(--text-secondary);border-style:dashed}
+.hn .rt{font-family:var(--mono);font-size:.56rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--retro);
+  background:var(--retro-dim);border-radius:4px;padding:0 .3rem}
+.hn.wkd{padding:0 .45rem}
+.hn.wkd summary{min-height:44px;font-size:.7rem;font-weight:600;gap:.25rem;flex-wrap:wrap}
+.hn.wkd summary::before{width:.8rem}
+.hn.wkd[open],.hn.wkd:has(details[open]){flex-basis:100%}
+.hn .dts{display:block;font-family:var(--mono);font-size:.62rem;font-weight:500;color:var(--text-secondary);padding:0 0 .4rem;line-height:1.5}
+.pst{display:flex;flex-wrap:wrap;gap:0 .7rem;font-family:var(--mono);font-size:.64rem;color:var(--text-secondary);font-variant-numeric:tabular-nums}
