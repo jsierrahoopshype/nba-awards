@@ -677,15 +677,7 @@ class Site:
         css = rel(path, "assets/awards.css")
         js = "".join(f'<script src="{rel(path, "assets/" + s)}" defer></script>\n' for s in scripts)
         root = rel(path, "")
-        cr = ""
-        if credit or bbref:
-            src = []
-            if credit:
-                src.append('<a href="https://en.wikipedia.org/">Wikipedia</a> '
-                           '(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>)')
-            if bbref:
-                src.append('<a href="https://www.basketball-reference.com/awards/pow.html">Basketball-Reference</a>')
-            cr = f'<p class="credit">Dated weekly and monthly winners: {" and ".join(src)}.</p>'
+        cr = ""          # no source credit line on the pages (removed Dec 2026); data and dates unchanged
         search = f"""<form class="srch" role="search" action="{root}" onsubmit="return false">
 <label for="q" class="vh">Search players, awards, seasons or teams</label>
 <input id="q" type="search" name="q" placeholder="Search players, awards, seasons or teams" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-controls="q-res" aria-describedby="q-hint">
@@ -1474,7 +1466,7 @@ class Site:
         if not items:
             return ('<p class="small">No dated awards for the current season in our sources yet. '
                     f'See <a href="{rel(path, "player-of-the-week/")}">Player of the Week</a> for every season.</p>', updated)
-        up = f'<p class="small upd">Updated {e(updated)}. Dates from the {LAST_LABEL} NBA season page on Wikipedia; stat lines are for the dates shown.</p>' \
+        up = f'<p class="small upd">Updated {e(updated)}. Stat lines are for the dates shown.</p>' \
             if updated else ""
         return f'{up}<ol class="weeks latest">{"".join(items)}</ol>', updated
 
