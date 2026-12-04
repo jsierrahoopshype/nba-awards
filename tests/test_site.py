@@ -243,7 +243,7 @@ class TestRedesign(unittest.TestCase):
         sec = award_section("seasons/1993-94/", "Player of the Week")
         self.assertRegex(sec, r'class="wkl">[A-Z][a-z]{2}\. \d+ – ')
         self.assertIn("tag retro", sec)
-        self.assertIn("Basketball-Reference", page("seasons/1993-94/"))
+        self.assertNotIn("Basketball-Reference", page("seasons/1993-94/"))   # source credit line removed
 
     def test_bbref_split_dated(self):
         """2001-02 on, where Wikipedia had no complete table: Basketball-Reference dates, East / West, stat lines."""
@@ -254,7 +254,7 @@ class TestRedesign(unittest.TestCase):
         self.assertNotIn("Dates for this season are not in our sources", sec)
         davis = [t for n, t in rows_of(sec) if n == "Baron Davis"]
         self.assertTrue(any("GP 3" in t and "PPG 24.7" in t for t in davis), davis[:2])
-        self.assertIn("Basketball-Reference", page("seasons/2003-04/"))
+        self.assertNotIn("Basketball-Reference", page("seasons/2003-04/"))   # source credit line removed
         for path, award, label in (("seasons/2014-15/", "Player of the Month", "October – November"),
                                    ("seasons/2022-23/", "Player of the Month", None),
                                    ("seasons/2011-12/", "Rookie of the Month", "December – January")):
@@ -529,6 +529,21 @@ class TestPlayerPages(unittest.TestCase):
             s = f.read_text(encoding="utf-8")
             self.assertNotIn("n/a", s, f)
             self.assertNotIn("<table", s.split('id="main"')[1], f)
+
+
+
+class TestNoCredit(unittest.TestCase):
+    def test_no_source_credit(self):
+        bad = [str(f.relative_to(DOCS)) for f in DOCS.rglob("*.html")
+               if re.search(r"Wikipedia|CC BY-SA|basketball-reference\.com", f.read_text(encoding="utf-8"))]
+        self.assertEqual(bad, [])
+        for f in all_pages():
+            s = f.read_text(encoding="utf-8")
+            self.assertIn("Anything wrong? Email us at", s, f)
+            self.assertIn("For any other inquiry, contact us at", s, f)
+        mj = page("players/michael-jordan/")
+        self.assertIn('<details><summary>Player of the Week', mj)
+        self.assertIn('class="dts"', mj)
 
 
 if __name__ == "__main__":
