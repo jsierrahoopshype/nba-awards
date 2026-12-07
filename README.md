@@ -19,7 +19,7 @@ python scripts/fetch_wikipedia_modern.py cache/wiki [current]   # 2001-02 on (or
 python scripts/parse_wikipedia_modern.py cache/wiki             # -> data/wiki_modern.json
 python scripts/fetch_boxscores.py cache/boxscores               # aderoa/nba-boxscores, ~400 MB, not committed
 python scripts/pbp_stats.py fetch cache/pbp <season end year>   # play-by-play for a season nba-boxscores lacks (needs pyarrow)
-python scripts/stats.py cache/boxscores cache/pbp               # -> data/stat_lines.json, data/season_openers.json
+python scripts/stats.py cache/boxscores cache/pbp               # -> data/stat_lines.json, data/series_context.json, data/season_openers.json
 python scripts/build.py           # writes docs/, data/sitemap_lastmod.json, data/build_report.json
 python -m unittest discover -s tests -v
 ```
@@ -44,6 +44,7 @@ Only the Python standard library is used.
 | `data/wiki_modern.json` | Dated East/West Players of the Week, Players / Rookies / Defensive Players of the Month, 2001-02 on, from Wikipedia season pages. The nightly job refreshes the current season; `updated` is the day a season's rows last changed (shown as "Updated" under Latest awards). A season where Wikipedia lists fewer winners than awards.json uses Basketball-Reference's list if that is complete, else the awards.json list (undated). |
 | `data/manual_awards.json` | Real awards missing from awards.json (Hustle 2021-22 Marcus Smart, 2024-25 Draymond Green; NBA.com). Merged only when awards.json lacks the row. |
 | `data/stat_line_sources.json` | Where each season's lines came from: `boxscores` (aderoa/nba-boxscores) or `pbp` (Ramiro Bentes' public play-by-play, `scripts/pbp_stats.py`, for seasons nba-boxscores doesn't have yet; labeled "from play-by-play" on the site). nba-boxscores replaces play-by-play automatically once it has the season. |
+| `data/series_context.json` | Per (sample, player): team, series opponent and result for Finals / conference finals / one series, or how far the team went for the full postseason. Rounds come from the bracket (the Finals hold the last game; a series sits one round before its winner's next series), not the gameId round digit, which is 0 or mixed in many seasons. Rows the box scores can't place are listed in `data/stat_lines_report.json` (`series_not_found`). |
 | `data/stat_lines.json` | Totals per (sample, player) from aderoa/nba-boxscores, see `scripts/scopes.py` for the samples (regular season, playoffs, Finals, one series, one week or month). Steals, blocks and turnovers are null before 1983-84; any missing number makes that stat n/a. |
 | `data/voting_results.json` | Official NBA voting results pages, 2013-14 on, each checked by hand. |
 | `data/search_aliases.json` | Nicknames for the search box (SGA, Shaq, MJ, Sonics...). |
@@ -85,13 +86,18 @@ Real always wins; retro only fills gaps, and is tagged "Retro".
 - Stat lines leave out a missing stat (label and value). No minutes per game anywhere. In each season block the best
   value per stat gets a light background tint, not bold (ties: all; one player listed: none).
 - Player pages open grouped by award (playoffs, regular season, weekly and monthly); a By award / By season switch
-  swaps views in place and keeps `?view=season` in the URL. Without JS the By award view shows.
+  swaps views in place and keeps `?view=season` in the URL. Without JS the By award view shows. Every honor is a
+  compact row: season, team that season, the context (series opponent and result for Finals and conference finals
+  honors, how far the team went for playoff honors) and the stat line for that sample.
+- Look: DM Sans (served from hoopsmatic.com/fonts) over the system sans-serif stack, no monospace; body 16px,
+  secondary 14px, nothing under 13px; every text color at least 4.5:1; Retro is the word in small muted text.
 
 ## Counting honors
 
 Career accolade leaders count one honor per player per award, season and week/month. Co-winners each get one,
 East and West weekly winners each count, vote finishes and retro places 2-5 never count. The default view is
-official NBA honors without weekly/monthly awards; "Official + Retro" adds the retro picks.
+Official + Retro without weekly/monthly awards (rendered in the HTML); "Official" and "Biggest Retro gains" are the
+other views. Each row shows at most 3 headline honors; the full breakdown sits behind "All honors".
 
 ## Nightly
 
