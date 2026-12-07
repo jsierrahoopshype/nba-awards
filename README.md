@@ -68,6 +68,11 @@ Real always wins; retro only fills gaps, and is tagged "Retro".
   Playoff Sixth Man, Playoff Clutch Player, Playoff Defensive Player, All-Playoff Defensive 1st/2nd/3rd, Playoff Hustle Award,
   All-Defensive 3rd Team ("real teams kept", 2016-17 to 2025-26).
 - 1946-47 to 1950-51: real awards only.
+- Retro cutoff (`RETRO_FROM` in build.py, applied once to the model before any page is built): no retro pick before
+  1973-74 on Conference Finals MVP (Division Finals included), All-NBA 3rd Team, Most Improved Player, Player of the
+  Week, Player of the Month, Playoff MVP, All-Playoff 1st/2nd/3rd Teams and Playoff Rookie of the Year. Official NBA
+  winners are never removed; every other award keeps its full retro range. Player pages left with no listing become
+  noindex stubs to `players/` (listed in `data/build_report.json`, `retro_cutoff_player_stubs`).
 
 ## Pages
 
@@ -75,9 +80,12 @@ Real always wins; retro only fills gaps, and is tagged "Retro".
   `all-playoff-defensive-team/`), 1st/2nd/3rd sections per season. Each old per-team URL is a noindex stub with a meta refresh
   to the family page (`#first-team`, `#second-team`, `#third-team`: the newest season's team) and a canonical to it.
 - Award leaderboards: Official / Retro / Total, ranked by Total, then Official, then name; every header sorts (awards.js).
-- Stat lines leave out a missing stat (label and value). No MPG on MVP, Finals / Conference Finals / Playoff MVP, DPOY,
-  Playoff DPOY and the All-NBA, All-Defensive, All-Playoff and All-Playoff Defensive teams (`NO_MPG`). In each season block
-  the best value per stat is bold (ties: all; one player listed: none).
+  An award with no retro pick in any season, or no official winner in any season, shows # / Player / Wins only.
+  The leading value in each number column gets a light tint.
+- Stat lines leave out a missing stat (label and value). No minutes per game anywhere. In each season block the best
+  value per stat gets a light background tint, not bold (ties: all; one player listed: none).
+- Player pages open grouped by award (playoffs, regular season, weekly and monthly); a By award / By season switch
+  swaps views in place and keeps `?view=season` in the URL. Without JS the By award view shows.
 
 ## Counting honors
 

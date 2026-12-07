@@ -7,16 +7,16 @@
    numbers. Mobile first: nothing is wider than the screen at 360px. */
 :root{
   --bg:#f5f5f7;--surface:#fff;--surface-hover:#f0f0f2;--border:#d1d1d6;
-  --text:#1d1d1f;--text-secondary:#6e6e73;--accent:#2563eb;
-  --win:#eef4ff;--lead:#e2ebfc;
-  --retro:#8a5300;--retro-dim:rgba(245,158,11,.18);--nba:#1d4ed8;--nba-dim:rgba(59,130,246,.13);
+  --text:#1d1d1f;--text-secondary:#6e6e73;--accent:#1d1d1f;--line:#e5e5ea;
+  --win:#fafafb;--lead:#e2ebfc;
+  --retro:#7a3f1d;--retro-dim:#f7e6dd;--nba:#3a3a3c;--nba-dim:#f0f0f2;
   --mono:'JetBrains Mono',monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{font-size:115%;-webkit-text-size-adjust:100%}
 html{-webkit-tap-highlight-color:rgba(0,0,0,.06)}
 body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);
-  min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;touch-action:manipulation}
+  min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;touch-action:manipulation}
 .container{max-width:1400px;margin:0 auto;padding:1rem 1rem 3rem}
 .container.narrow{max-width:900px}
 a{color:var(--text);text-decoration:none}
@@ -98,11 +98,11 @@ table.lb td.l small{display:block;font-family:var(--mono);font-size:.62rem;font-
 table.lb td.l small a{color:var(--text-secondary);text-decoration:underline;text-decoration-color:var(--border);display:inline}
 table.lb td.l small a:hover{color:var(--text)}
 table.lb .rk{color:var(--text-secondary);width:2.8rem;text-align:left;white-space:nowrap}
-table.lb .tot{font-weight:700;font-size:.9rem}
+table.lb .tot{font-weight:600}
 table.lb.brk td a{display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:32px;font-weight:700;text-decoration:underline;text-decoration-color:var(--border)}
 table.lb.sm{font-size:.74rem}
 table.lb tr.win td{background:var(--win)}
-table.lb td.ld{background:var(--lead);font-weight:700}
+table.lb td.ld{background:var(--lead)}
 
 /* award panels */
 .award{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin:0 0 .8rem;overflow:hidden;scroll-margin-top:1rem}
@@ -132,12 +132,11 @@ li.r.win{background:var(--win)}
 .ph{--s:32px;position:relative;display:inline-flex;width:var(--s);height:var(--s);border-radius:50%;overflow:hidden;background:#f0f0f2;flex-shrink:0;vertical-align:middle}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 
-/* stat line: GP, MPG, PPG, RPG, APG, SPG, BPG, TS% */
+/* stat line: GP, PPG, RPG, APG, SPG, BPG, TS% */
 .sl{display:flex;flex-wrap:wrap;gap:.15rem .7rem;margin:.3rem 0 0 2.5rem;font-family:var(--mono);font-size:.66rem;color:var(--text-secondary);
   font-variant-numeric:tabular-nums;align-items:center}
 .sl .c b{color:var(--text);font-weight:600}
-.sl .c.ld{background:var(--lead);border-radius:4px;padding:0 .2rem;margin:0 -.2rem}
-.sl .c.ld b{font-weight:800}
+.sl .c.ld{background:var(--lead);border-radius:4px;padding:0 .25rem;margin:0 -.25rem}
 .sl .x{flex-basis:100%}
 .sl .na{font-style:italic}
 .sl .src{font-style:italic}
@@ -211,7 +210,7 @@ body:has(.hm-site-footer) .aw-contact{display:none}
   .container{padding:1.5rem 1.25rem 3rem}
 }
 
-/* stat values are plain; the best value per stat in a season block is bold (class ld + <b>) */
+/* stat values are plain; the best value per stat in a season block gets a light tint (class ld) */
 .sl .c .n{color:var(--text);font-weight:400}
 
 /* sortable leaderboards: a real button in every header, arrow from aria-sort */
@@ -280,3 +279,42 @@ ul.hon{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;margin:0 0 .2rem}
 .hn.wkd[open],.hn.wkd:has(details[open]){flex-basis:100%}
 .hn .dts{display:block;font-family:var(--mono);font-size:.62rem;font-weight:500;color:var(--text-secondary);padding:0 0 .4rem;line-height:1.5}
 .pst{display:flex;flex-wrap:wrap;gap:0 .7rem;font-family:var(--mono);font-size:.64rem;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+
+/* calmer Head-to-Head look: quiet row rules inside boxes (outer box keeps the stronger border),
+   black links and focus rings, leaders by a light cell tint only, neutral labels */
+table.lb th,table.lb td,li.r,.scope,.glabel,.ahead,li.wk,.wkl,.hl li,.tlist li,.qres li,li.ps,details.vs,table.grid th,table.grid td{border-color:var(--line)}
+table.lb tr.win td{background:none}
+li.r.win{background:none}
+li.r{padding:.65rem .9rem}
+.glabel{background:#fafafb;color:var(--text-secondary)}
+.tag{font-weight:600;letter-spacing:.03em}
+.award{margin-bottom:1rem}
+.bh{margin:2rem 0 .8rem}
+.block{margin-bottom:2rem}
+
+/* player pages: By award / By season switch (shown by awards.js), then the award groups */
+.toggle.pvt{gap:.35rem;margin:.6rem 0 .2rem}
+.toggle.pvt button{font-family:var(--mono);font-size:.72rem;font-weight:500;min-height:44px;padding:0 .9rem;border:1px solid var(--border);
+  border-radius:6px;background:var(--surface);color:var(--text-secondary);cursor:pointer}
+.toggle.pvt button:hover{border-color:var(--text);color:var(--text)}
+.toggle.pvt button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:#fff;font-weight:600}
+.ag{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.25rem .9rem .6rem;margin:0 0 .6rem;scroll-margin-top:1rem;min-width:0}
+.agh{font-size:.9rem;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:0 .6rem}
+.agh>a{display:inline-flex;align-items:center;min-height:44px}
+.agn{font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--text-secondary)}
+.agt{border-top:1px solid var(--line);padding-top:.1rem;scroll-margin-top:1rem}
+.agt:first-of-type{border-top:0}
+.agtl{font-size:.76rem;font-weight:600;display:flex;align-items:center;gap:.6rem;min-height:2rem}
+.agf{font-size:.66rem;color:var(--text-secondary);margin:.3rem 0 0}
+ul.sea{list-style:none;display:flex;flex-wrap:wrap;gap:0 .1rem;margin:0 -.4rem}
+ul.sea a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:0 .4rem;font-family:var(--mono);font-size:.72rem;
+  text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+ul.sea a:hover{text-decoration-color:var(--text)}
+ul.sea.fin a{color:var(--text-secondary)}
+.rt{font-family:var(--mono);font-size:.56rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--retro);
+  background:var(--retro-dim);border-radius:4px;padding:0 .3rem;text-decoration:none;display:inline-block}
+details.agd summary{font-size:.72rem}
+ul.dts{list-style:none;font-family:var(--mono);font-size:.64rem;color:var(--text-secondary);line-height:1.6;padding:0 0 .3rem}
+ul.dts li{padding:.15rem 0}
+ul.dts .se{color:var(--text);font-weight:600}
+.pview{min-width:0}
