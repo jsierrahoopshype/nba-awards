@@ -38,6 +38,44 @@
     b.textContent = open ? "Fewer stats" : "More stats";
   });
 
+  /* ---- Player pages: By award (default) / By season, swapped in place; ?view=season in the URL ---- */
+  var pvt = document.querySelector(".pvt");
+  if (pvt) {
+    var views = document.querySelectorAll(".pview");
+    var setView = function (v, push) {
+      for (var i = 0; i < views.length; i++) views[i].hidden = views[i].getAttribute("data-view") !== v;
+      var bs = pvt.querySelectorAll("button");
+      for (var j = 0; j < bs.length; j++) bs[j].setAttribute("aria-pressed", bs[j].getAttribute("data-view") === v ? "true" : "false");
+      if (push) {
+        var u = new URL(location.href);
+        if (v === "season") u.searchParams.set("view", "season"); else u.searchParams.delete("view");
+        u.hash = "";
+        history.replaceState(null, "", u.pathname + u.search);
+      }
+    };
+    var want = new URLSearchParams(location.search).get("view") === "season" ? "season" : "award";
+    var h = location.hash.slice(1);
+    if (/^s-/.test(h) || h === "seasons") want = "season";      // old season links
+    else if (/^a(w)?-/.test(h)) want = "award";                 // old #a-<award> links
+    pvt.hidden = false;
+    setView(want, false);
+    if (h) {
+      var tgt = document.getElementById(h);
+      if (tgt) tgt.scrollIntoView();
+    }
+    pvt.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("button[data-view]") : null;
+      if (b) setView(b.getAttribute("data-view"), true);
+    });
+    window.addEventListener("hashchange", function () {
+      var x = location.hash.slice(1);
+      if (/^s-/.test(x)) setView("season", false);
+      else if (/^a(w)?-/.test(x)) setView("award", false);
+      var t = document.getElementById(x);
+      if (t) t.scrollIntoView();
+    });
+  }
+
   /* ---- Winner vs runner-up: open the panel a link points at; share that exact view ---- */
   function openHash() {
     if (!location.hash) return;

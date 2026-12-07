@@ -44,6 +44,15 @@ HIDDEN = {"all-finals-team"}
 AW = [a for a in M.AWARDS if a["slug"] not in HIDDEN]
 HIDDEN_TO = {"all-finals-team": ("Finals MVP", "finals-mvp/", "")}
 
+# Retro picks start later on some awards: no retro pick before this season (end year; 1974 = 1973-74).
+# Official NBA winners are never touched, and every award not listed keeps its full retro range
+# (retro Finals MVP 1951-52 to 1967-68 stays). Applied once, to the model's entries, in Site.__init__,
+# so every page, count, leaderboard and JSON file follows it.
+RETRO_FROM = {s: 1974 for s in (
+    "conference-finals-mvp", "all-nba-3rd-team", "most-improved-player", "player-of-the-week",
+    "player-of-the-month", "playoff-mvp", "all-playoff-1st-team", "all-playoff-2nd-team",
+    "all-playoff-3rd-team", "playoff-rookie-of-the-year")}
+
 # Team selections shown as one page per family, 1st / 2nd / 3rd sections per season.
 FAMILIES = [
     ("all-nba-team", "All-NBA Team", ["all-nba-1st-team", "all-nba-2nd-team", "all-nba-3rd-team"]),
@@ -65,11 +74,11 @@ def tier_of(slug):
     return t, {"1st": "first", "2nd": "second", "3rd": "third"}[t] + "-team", f"{t} Team"
 
 
-# No minutes per game on the bigger prizes (MPG stays on rookie, Sixth Man, MIP, clutch, weekly, monthly).
+# NO_MPG: kept for reference only. Minutes per game are no longer shown anywhere in the section.
 NO_MPG = {"mvp", "finals-mvp", "conference-finals-mvp", "playoff-mvp", "defensive-player-of-the-year",
           "playoff-defensive-player"} | {s for f in ("all-nba-team", "all-defensive-team", "all-playoff-team",
                                                      "all-playoff-defensive-team") for s in FAMILY_MEMBERS[f]}
-STATS = (("gp", "GP", 0), ("mpg", "MPG", 1), ("ppg", "PPG", 0), ("rpg", "RPG", 0), ("apg", "APG", 0),
+STATS = (("gp", "GP", 0), ("ppg", "PPG", 0), ("rpg", "RPG", 0), ("apg", "APG", 0),
          ("spg", "SPG", 1), ("bpg", "BPG", 1), ("ts", "TS%", 1))
 
 
@@ -203,6 +212,7 @@ class Site:
         self.m = m
         # hidden awards leave the site entirely (counts, player and season pages, search, leaders.json)
         self.hidden = {s: m.entries.pop(s, {}) for s in HIDDEN}
+        self.cut = self._retro_cutoff(m)
         # position and height for team-list order: nba-player-data bio first, Alberto's NOTE (row "pos") second
         self.bio = {}
         for b in m.s["bio"]:
@@ -225,6 +235,45 @@ class Site:
                     self.clutch[(lst, se, m.km.key(r["PLAYER_NAME"]))] = r
         self._players()
         self._honors()
+
+    @staticmethod
+    def _retro_cutoff(m):
+        """Drop retro picks before RETRO_FROM. Returns {slug: dict(seasons, picks, keys)}, where keys
+        are every player listed in a dropped pick (their pages may have to become stubs)."""
+        cut = {}
+        for slug, frm in RETRO_FROM.items():
+            by = m.entries.get(slug, {})
+            out = dict(seasons=0, picks=0, keys=set())
+            for se in [se for se in by if se < frm]:
+                ent = by[se]
+                if M.BY_SLUG[slug]["kind"] == "periodic":
+                    for d in ent.get("dated", []):
+                        if d.get("retro"):
+                            out["picks"] += 1
+                            out["keys"].add(d["retro"]["key"])
+                            d["retro"] = None
+                    for d in ent.pop("retro_only", []):
+                        for c in ("east", "west"):
+                            if d.get(c):
+                                out["picks"] += 1
+                                out["keys"].add(d[c]["key"])
+                    ent["retro_only"] = []
+                    if ent["src"] == "retro" or not (ent.get("dated") or ent.get("dated2") or ent.get("undated")):
+                        del by[se]
+                        out["seasons"] += 1
+                    elif ent["src"] == "mixed":
+                        ent["src"] = "real"
+                    continue
+                if ent["src"] != "retro":
+                    continue      # official winners, and seasons that mix them in, stay as they are
+                for g in ent["groups"]:
+                    for r in g["rows"]:
+                        out["keys"].add(r["key"])
+                        out["picks"] += 1 if r["win"] else 0
+                del by[se]
+                out["seasons"] += 1
+            cut[slug] = out
+        return cut
 
     # -- players -------------------------------------------------------------
     def _players(self):
@@ -267,8 +316,9 @@ class Site:
         self.P = P
         used = {}
         self.slug = {}
-        for key in sorted(P, key=lambda k: (m.names[k], k)):
-            s = slugify(m.names[key])
+        gone = {k for c in self.cut.values() for k in c["keys"]}
+        for key in sorted(set(P) | gone, key=lambda k: (m.names[k], k)):   # dropped players keep their slot,
+            s = slugify(m.names[key])                                         # so nobody else's URL moves
             if s in used:
                 n = 2
                 while f"{s}-{n}" in used:
@@ -386,9 +436,9 @@ class Site:
         return self.rates(t, 0) if t else None
 
     def stat_html(self, vals, extra=None, lead=frozenset(), scope=None, pbp=False, no_mpg=False):
-        """The stat line under a name: GP, MPG, PPG, RPG, APG, SPG, BPG, TS%. On a phone only GP,
+        """The stat line under a name: GP, PPG, RPG, APG, SPG, BPG, TS% (no minutes per game anywhere). On a phone only GP,
         PPG, RPG and APG show until "More stats" is tapped (cells marked m). vals None -> not available.
-        A missing stat (None, or MPG recorded as 0 in old box scores) is left out, label and all.
+        A missing stat (None) is left out, label and all.
         Values are plain; mark_leaders() bolds the best value per stat in a season block."""
         ex = "".join(f'<span class="c x">{e(k)} <span class="n">{e(v)}</span></span>' for k, v in (extra or []))
         if scope and scope.startswith("na:"):
@@ -398,7 +448,7 @@ class Site:
         out, more = [], False
         for k, lab, m in STATS:
             v = vals.get(k)
-            if v is None or (k == "mpg" and (no_mpg or round(v, 1) == 0)):
+            if v is None:
                 continue
             txt = str(v) if k == "gp" else f"{v:.1f}"
             more |= bool(m)
@@ -445,7 +495,7 @@ class Site:
         lead = defaultdict(set)
         if sum(1 for v in vals.values() if v) < 2:
             return lead
-        for k in ("gp", "mpg", "ppg", "rpg", "apg", "spg", "bpg", "ts"):
+        for k in ("gp", "ppg", "rpg", "apg", "spg", "bpg", "ts"):
             best = max((v[k] for v in vals.values() if v and v.get(k) is not None), default=None)
             if best is None:
                 continue
@@ -469,9 +519,6 @@ class Site:
         bits = []
         if csv.get("GP"):
             bits.append(f"{csv['GP']} games")
-        no_mpg = getattr(self, "_slug", None) in NO_MPG
-        if csv.get("MPG") and not no_mpg:
-            bits.append(f"{csv['MPG']} minutes per game")
         g, p = clutch_numbers(csv)
         if g is not None:
             bits.append(f"{g} clutch games and {p} clutch points")
@@ -483,16 +530,15 @@ class Site:
             txt.append(f"Note: {note}.")
         clutch = any(clutch_numbers(x)[0] is not None for x in rows)
         head = "<th scope=\"col\">Place</th><th scope=\"col\" class=\"l\">Player</th><th scope=\"col\">Value</th>" \
-               "<th scope=\"col\">GP</th>" + ("" if no_mpg else "<th scope=\"col\">MPG</th>") + \
+               "<th scope=\"col\">GP</th>" + \
                ("<th scope=\"col\">Clutch GP</th><th scope=\"col\">Clutch PTS</th>" if clutch else "")
         trs = []
         for x in rows:
             k = self.m.rkey(x["PLAYER_NAME"], se)
-            nm = self.plink(k, self._frm) if k in self.slug else e(M.strip_year(x["PLAYER_NAME"]))
+            nm = self.plink(k, self._frm) if k in self.P else e(M.strip_year(x["PLAYER_NAME"]))
             cg, cp = clutch_numbers(x)
             trs.append(f'<tr{" class=\"win\"" if x["PLACE"] == "1" else ""}><td>{e(x["PLACE"])}</td><td class="l">{nm}</td>'
                        f'<td>{e(x["VALUE"])}</td><td>{e(x["GP"] or "–")}</td>'
-                       + ("" if no_mpg else f'<td>{e(x["MPG"] or "–")}</td>')
                        + (f'<td>{"–" if cg is None else cg}</td><td>{"–" if cp is None else cp}</td>' if clutch else "")
                        + "</tr>")
         tbl = (f'<div class="tw" role="region" aria-label="How the top five compared" tabindex="0"><table class="lb sm">'
@@ -583,8 +629,6 @@ class Site:
         trs = []
         for k, name, _ in STATS:
             va, vb = a.get(k), b.get(k)
-            if k == "mpg" and (aw["slug"] in NO_MPG or not va or not vb or round(va, 1) == 0 or round(vb, 1) == 0):
-                continue
             if va is None or vb is None:          # missing stat: leave the row out
                 continue
             fa = str(va) if k == "gp" else f"{va:.1f}"
@@ -880,6 +924,9 @@ class Site:
         h = f"Most {name} {word}"
         # retro-only award (no official winner in any season, worked out from the data): # / Player / Wins
         retro_only = not any(x["src"] in ("real", "mixed") for sl in slugs for x in self.m.entries[sl].values())
+        # no retro pick anywhere (worked out from the counts): official wins only, so # / Player / Wins too
+        no_retro = not retro_only and not any(c[1] for c in cnt.values())
+        wins_only = retro_only or no_retro
 
         def th(label, first="descending", typ="num", sort="none", cls="", short=""):
             # family tables have 8 columns: on phones the long headers shorten (full word stays the button's name)
@@ -888,21 +935,30 @@ class Site:
             aria = f' aria-label="{label}"' if short and tiers else ""
             return (f'<th scope="col"{cls} aria-sort="{sort}" data-first="{first}" data-type="{typ}">'
                     f'<button type="button" class="sb"{aria}>{inner}</button></th>')
-        if retro_only:
+        if wins_only:
             head = (th("#", "ascending") + th("Player", "ascending", "text", cls=' class="l"') + th("Wins", sort="descending")
                     + "".join(th(tier_of(s)[0]) for s in tiers))
         else:
             head = (th("#", "ascending") + th("Player", "ascending", "text", cls=' class="l"') + th("Official", short="Off.")
                     + th("Retro", short="Ret.") + th("Total", sort="descending", short="Tot.")
                     + "".join(th(tier_of(s)[0]) for s in tiers))
+        # the leading value in each number column gets a light tint (class ld), the Head-to-Head way
+        cols = [[r[0] for r in top]] if wins_only else [[r[1] for r in top], [r[2] for r in top], [r[0] for r in top]]
+        cols += [[r[4][s] for r in top] for s in tiers]
+        best = [max(c) if c and max(c) > 0 else None for c in cols]
+
+        def td(j, v, cls=""):
+            c = " ".join(x for x in (cls, "ld" if v == best[j] else "") if x)
+            return f'<td{f" class=\"{c}\"" if c else ""} data-v="{v}">{v}</td>'
         trs = []
         for i, (rk, (t, a, b, k, c)) in enumerate(zip(ranks, top)):
-            nums = (f'<td class="tot" data-v="{t}">{t}</td>' if retro_only else
-                    f'<td data-v="{a}">{a}</td><td data-v="{b}">{b}</td><td class="tot" data-v="{t}">{t}</td>')
+            vals = [t] if wins_only else [a, b, t]
+            nums = "".join(td(j, v, "tot" if j == len(vals) - 1 else "") for j, v in enumerate(vals))
+            nums += "".join(td(len(vals) + j, c[s]) for j, s in enumerate(tiers))
             trs.append(f'<tr><td class="rk" data-v="{i}">{rk}</td><td class="l" data-v="{e(self.m.names[k])}">'
-                       f'{self.head_img(k, 24)}{self.plink(k, path, anchor="#a-" + anchor)}</td>{nums}'
-                       + "".join(f'<td data-v="{c[s]}">{c[s]}</td>' for s in tiers) + "</tr>")
+                       f'{self.head_img(k, 24)}{self.plink(k, path, anchor="#a-" + anchor)}</td>{nums}</tr>')
         note = ("Ranked by wins (Retro picks: the NBA never gave this award). Tap a column to sort." if retro_only
+                else "Ranked by wins. Tap a column to sort." if no_retro
                 else "Ranked by total (official + retro). Tap a column to sort.")
         return (f'<section class="block" aria-labelledby="al-h"><h2 id="al-h" class="bh">{e(h)}</h2>'
                 f'<p class="small">{note}</p>'
@@ -1089,20 +1145,16 @@ class Site:
                 if cat != "weekly":
                     tot[0] += a
                     tot[1] += b
-                anc = "".join(f'<span class="anc" id="a-{x}"></span>'
-                              for x in ([pg["slug"]] if pg["members"] else []) + slugs if x in C or x == pg["slug"])
                 if a:
                     lab = FAMILY_SHORT.get(pg["slug"]) or SHORT[pg["slug"]]
-                    chips.append(f'<li>{anc}<a href="{rel(path, pg["slug"] + "/")}" data-n="{a}" data-cat="{cat}" '
+                    chips.append(f'<li><a href="{rel(path, pg["slug"] + "/")}" data-n="{a}" data-cat="{cat}" '
                                  f'data-src="nba">{e(lab)} {a}</a></li>')
-                elif b or any(p[k].get(s) for s in slugs for k in ("wins", "finishes", "periodic")):
-                    loose.append(anc)
             if tot[1]:
-                chips.append(f'<li>{"".join(loose)}<a href="{rel(path, "retro/")}" data-n="{tot[1]}" data-cat="retro" '
+                chips.append(f'<li><a href="{rel(path, "retro/")}" data-n="{tot[1]}" data-cat="retro" '
                              f'data-src="retro">Retro {tot[1]}</a></li>')
-                loose = []
             cnt = (f'<ul class="cnt" aria-label="Career honors: official counts, then Retro picks">{"".join(chips)}</ul>'
-                   if chips else "") + "".join(loose)
+                   if chips else "")
+            by_award = self.player_by_award(key, p, path)
             # -- season rows
             rows = defaultdict(list)          # se -> [(order, html)]
             team_of = {}
@@ -1138,12 +1190,103 @@ class Site:
                     f'<p class="subtitle">{summ}</p></div></div>')
             body = [self.back(path), head, cnt]
             if items:
-                body.append(f'<h2 class="bh" id="seasons">Season by season</h2><ol class="psl">{"".join(items)}</ol>')
+                # two views of the same honors. By award is the default and the only one without JS;
+                # awards.js shows the switch, swaps views in place and keeps ?view=season in the URL.
+                body.append('<div class="toggle pvt" role="group" aria-label="View" hidden>'
+                            '<button type="button" data-view="award" aria-pressed="true">By award</button>'
+                            '<button type="button" data-view="season" aria-pressed="false">By season</button></div>')
+                body.append(f'<div class="pview" id="v-award" data-view="award">{by_award}</div>')
+                body.append(f'<div class="pview" id="v-season" data-view="season" hidden>'
+                            f'<h2 class="bh" id="seasons">Season by season</h2><ol class="psl">{"".join(items)}</ol></div>')
             wins_txt = self.win_summary(key)
             desc = f"{name}'s NBA awards by season" + (f": {wins_txt}." if wins_txt else ".") + \
                 " Official honors, voting finishes and HoopsMatic retro picks."
             self.page(path, f"{name} awards", desc, "\n".join(body), indexed=p["indexed"], credit=p["wiki"],
                       bbref=p.get("bbref", False))
+
+    def player_by_award(self, key, p, path):
+        """By award view: playoff awards, then regular season (awards, then team selections), then weekly
+        and monthly. Each award: name (link), count (official and Retro split when both exist), seasons as
+        small links (Retro in text), then voting / retro finishes. Weekly and monthly dates sit in a
+        <details>. Ids a-<page> and a-<member> keep the old #a-<award> links landing on the right award."""
+        C = self.C.get(key, {})
+
+        def sea(slug, se, retro, pg, extra=""):
+            lab = M.season_label(se)
+            rt = ' <span class="rt">Retro</span>' if retro else ""
+            return f'<li><a href="{rel(path, pg + "/")}#s-{lab}">{lab}{extra}{rt}</a></li>'
+
+        def count(a, b):
+            if a and b:
+                return f'{a} official · {b} <span class="rt">Retro</span>'
+            if b:
+                return f'{b} <span class="rt">Retro</span>'
+            return str(a) if a else ""
+
+        def finishes(slug, pg):
+            fin = sorted(p["finishes"].get(slug, []), key=lambda i: -i["se"])
+            if not fin:
+                return ""
+            lis = "".join(sea(slug, i["se"], i["retro"], pg, f' <span class="pl">{ordinal(i["place"])}</span>'
+                              if i.get("place") else "") for i in fin)
+            word = "Retro top five" if all(i["retro"] for i in fin) else \
+                "Voting finishes" if not any(i["retro"] for i in fin) else "Voting and Retro finishes"
+            return f'<p class="agf">{word}</p><ul class="sea fin">{lis}</ul>'
+
+        def wins(slug, pg):
+            w = sorted(p["wins"].get(slug, []), key=lambda i: -i["se"])
+            return f'<ul class="sea">{"".join(sea(slug, i["se"], i["retro"], pg) for i in w)}</ul>' if w else ""
+
+        def periodic(slug, pg):
+            by = p["periodic"].get(slug, {})
+            ses = sorted((se for se, (a, b) in by.items() if a or b), reverse=True)
+            if not ses:
+                return ""
+            out = "".join(sea(slug, se, by[se][0] == 0, pg, f" ×{sum(by[se])}" if sum(by[se]) > 1 else "")
+                          for se in ses)
+            dated = []
+            for se in ses:
+                ds = p["pdates"].get(slug, {}).get(se, [])
+                if ds:
+                    dated.append(f'<li><span class="se">{M.season_label(se)}</span> '
+                                 + " · ".join(e(d) + (" (Retro)" if r else "") for d, r in ds) + "</li>")
+            det = (f'<details class="agd"><summary>Dates</summary><ul class="dts">{"".join(dated)}</ul></details>'
+                   if dated else "")
+            return f'<ul class="sea">{out}</ul>{det}'
+
+        groups = {"playoff": [], "regular": [], "weekly": []}
+        for pg in self.apages:
+            slugs = pg["members"] or [pg["slug"]]
+            has = [s for s in slugs if s in C or any(p[k].get(s) for k in ("wins", "finishes", "periodic"))]
+            if not has:
+                continue
+            a = sum(C[s][0] for s in slugs if s in C)
+            b = sum(C[s][1] for s in slugs if s in C)
+            cat = cat_of(M.BY_SLUG[slugs[0]])
+            name = pg["name"]
+            n = count(a, b)
+            head = (f'<h3 class="agh"><a href="{rel(path, pg["slug"] + "/")}">{e(name)}</a>'
+                    + (f' <span class="agn">{n}</span>' if n else "") + "</h3>")
+            if pg["members"]:
+                inner = ""
+                for s in has:
+                    t = tier_of(s)[2]
+                    ta, tb = C[s] if s in C else (0, 0)
+                    tn = count(ta, tb)
+                    inner += (f'<div class="agt" id="a-{s}"><p class="agtl">{t}'
+                              + (f' <span class="agn">{tn}</span>' if tn else "") + "</p>"
+                              + wins(s, pg["slug"]) + finishes(s, pg["slug"]) + "</div>")
+            elif cat == "weekly":
+                inner = periodic(pg["slug"], pg["slug"])
+            else:
+                inner = wins(pg["slug"], pg["slug"]) + finishes(pg["slug"], pg["slug"])
+            sec = "playoff" if cat == "playoff" else "weekly" if cat == "weekly" else "regular"
+            groups[sec].append(f'<section class="ag" id="a-{pg["slug"]}">{head}{inner}</section>')
+        out = []
+        for sec, title in (("playoff", "Playoffs"), ("regular", "Regular season"), ("weekly", "Weekly and monthly")):
+            if groups[sec]:
+                out.append(f'<h2 class="bh" id="aw-{sec}">{title}</h2>{"".join(groups[sec])}')
+        return "".join(out)
 
     def hon(self, label, retro, cls=""):
         rt = ' <span class="rt">Retro</span>' if retro else ""
@@ -1168,9 +1311,14 @@ class Site:
         return f'<p class="pst">{"".join(out)}</p>' if out else ""
 
     def build_gone_players(self):
-        """Players whose only listing was a hidden award (All-Finals Team) no longer get a page;
-        their old URL becomes a noindex stub pointing at the A to Z list."""
-        taken = set(self.slug.values())
+        """Players whose only listing was a hidden award (All-Finals Team) or a retro pick dropped by
+        RETRO_FROM no longer get a page; their old URL becomes a noindex stub pointing at the A to Z list."""
+        self.gone_players = []
+        for key in sorted({k for c in self.cut.values() for k in c["keys"]} - set(self.P),
+                          key=lambda k: self.slug[k]):
+            self.stub(self.ppath(key), f"{self.m.names[key]} awards", "NBA award winners A to Z", "players/", "")
+            self.gone_players.append(self.slug[key])
+        taken = {self.slug[k] for k in self.P}
         for by in self.hidden.values():
             for ent in by.values():
                 for g in ent.get("groups", []):
@@ -1525,8 +1673,9 @@ def _num(t):
 
 
 def mark_leaders(h):
-    """Bold the best value per stat among the players listed in one season block (ties: all).
-    Nothing is bolded when only one player is listed or only one has that stat."""
+    """Tint the best value per stat among the players listed in one season block (ties: all): class ld,
+    a light background, no bold (the Head-to-Head way). Nothing is marked when only one player is listed
+    or only one has that stat."""
     if h.count('<li class="r') < 2:
         return h
     vals = defaultdict(list)
@@ -1540,7 +1689,7 @@ def mark_leaders(h):
         v = _num(m.group(3))
         if v is None or best.get(m.group(2)) != v:
             return m.group(0)
-        return f'<span class="{m.group(1)} ld">{m.group(2)} <b class="n">{m.group(3)}</b></span>'
+        return f'<span class="{m.group(1)} ld">{m.group(2)} <span class="n">{m.group(3)}</span></span>'
     return CELL.sub(sub, h)
 
 
@@ -1613,6 +1762,9 @@ def write_report(site):
         "team_order_no_position": sorted(m.names[k] for k in site.pos_missing),
         "team_order_no_height": sorted(m.names[k] for k in site.height_missing),
         "team_unverified_hidden": m.unverified_teams,
+        "retro_cutoff": {slug: dict(retro_from=M.season_label(RETRO_FROM[slug]), seasons_removed=c["seasons"],
+                                    winning_picks_removed=c["picks"]) for slug, c in site.cut.items()},
+        "retro_cutoff_player_stubs": getattr(site, "gone_players", []),
     }
     (ROOT / "data" / "build_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
                                                      encoding="utf-8")

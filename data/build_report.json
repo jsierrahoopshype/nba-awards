@@ -2,11 +2,11 @@
  "pages": {
   "award": 26,
   "season": 81,
-  "player_indexed": 972,
-  "player_noindex": 333,
+  "player_indexed": 944,
+  "player_noindex": 282,
   "team": 44,
   "hubs": 6,
-  "sitemap_urls": 1129
+  "sitemap_urls": 1101
  },
  "names": {
   "distinct_players": 1308,
@@ -221,5 +221,138 @@
  "team_corrections_count": 2133,
  "team_order_no_position": [],
  "team_order_no_height": [],
- "team_unverified_hidden": 3
+ "team_unverified_hidden": 3,
+ "retro_cutoff": {
+  "conference-finals-mvp": {
+   "retro_from": "1973-74",
+   "seasons_removed": 22,
+   "winning_picks_removed": 44
+  },
+  "all-nba-3rd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 22,
+   "winning_picks_removed": 110
+  },
+  "most-improved-player": {
+   "retro_from": "1973-74",
+   "seasons_removed": 21,
+   "winning_picks_removed": 21
+  },
+  "player-of-the-week": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "player-of-the-month": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "playoff-mvp": {
+   "retro_from": "1973-74",
+   "seasons_removed": 22,
+   "winning_picks_removed": 22
+  },
+  "all-playoff-1st-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 22,
+   "winning_picks_removed": 110
+  },
+  "all-playoff-2nd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 22,
+   "winning_picks_removed": 110
+  },
+  "all-playoff-3rd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 22,
+   "winning_picks_removed": 110
+  },
+  "playoff-rookie-of-the-year": {
+   "retro_from": "1973-74",
+   "seasons_removed": 22,
+   "winning_picks_removed": 22
+  }
+ },
+ "retro_cutoff_player_stubs": [
+  "al-ferrari",
+  "al-mcguire",
+  "bevo-nordmann",
+  "bill-mcgill",
+  "bill-turner",
+  "billy-kenville",
+  "bob-ferry",
+  "bob-houbregs",
+  "boo-ellis",
+  "cal-christensen",
+  "charles-johnson",
+  "charlie-share",
+  "chico-vaughn",
+  "chuck-mencel",
+  "clem-haskins",
+  "corky-devlin",
+  "dave-gambee",
+  "dean-meminger",
+  "dennis-awtrey",
+  "dick-farley",
+  "dick-rosenthal",
+  "dick-schnittker",
+  "don-henriksen",
+  "don-may",
+  "donnie-butcher",
+  "earl-lloyd",
+  "ed-conlin",
+  "eddie-miller",
+  "ernie-barrett",
+  "fred-carter",
+  "fred-foster",
+  "freddie-crawford",
+  "gary-hill",
+  "george-e-johnson",
+  "george-king",
+  "george-lee",
+  "george-trapp",
+  "greg-smith",
+  "happy-hairston",
+  "howard-porter",
+  "jack-mcmahon",
+  "jack-nichols",
+  "jay-arnette",
+  "jeff-webb",
+  "jim-baechtold",
+  "jim-barnett",
+  "jim-fox",
+  "jim-holstein",
+  "jim-mcmillian",
+  "jim-neal",
+  "jim-paxson-sr",
+  "joe-buckhalter",
+  "joe-graboski",
+  "john-richter",
+  "johnny-egan",
+  "ken-murray",
+  "kevin-loughery",
+  "larry-siegfried",
+  "lennie-rosenbluth",
+  "lew-hitch",
+  "matt-guokas",
+  "mickey-davis",
+  "norm-swanson",
+  "paul-neumann",
+  "phil-jordon",
+  "ray-scott",
+  "rick-adelman",
+  "russ-lee",
+  "si-green",
+  "slick-leonard",
+  "steve-bracey",
+  "steve-hamilton",
+  "stu-lantz",
+  "swede-halbrook",
+  "togo-palazzi",
+  "tom-hawkins",
+  "wayne-hightower",
+  "willie-jones",
+  "win-wilfong"
+ ]
 }

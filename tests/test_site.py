@@ -348,8 +348,8 @@ class TestAwardPages(unittest.TestCase):
                                r'(?:<span class="fu">)?([^<]+)<', lb)
             self.assertEqual([h for _, h in heads][:5], ["#", "Player", "Official", "Retro", "Total"], a)
             self.assertEqual([d for d, h in heads if h == "Total"], ["descending"], a)
-            rows = re.findall(r'<td class="l" data-v="([^"]+)">.*?<td data-v="(\d+)">\d+</td><td data-v="(\d+)">\d+</td>'
-                              r'<td class="tot" data-v="(\d+)">', lb)
+            rows = re.findall(r'<td class="l" data-v="([^"]+)">.*?<td(?: class="ld")? data-v="(\d+)">\d+</td>'
+                              r'<td(?: class="ld")? data-v="(\d+)">\d+</td><td class="tot(?: ld)?" data-v="(\d+)">', lb)
             self.assertGreater(len(rows), 0, a)
             keys = []
             for name, off, ret, tot in rows:
@@ -362,20 +362,22 @@ class TestAwardPages(unittest.TestCase):
 
     def test_conference_finals_totals(self):
         lb = leaderboard("conference-finals-mvp/")
-        curry = re.search(r'data-v="Stephen Curry">.*?<td data-v="(\d+)">.*?<td data-v="(\d+)">.*?class="tot" data-v="(\d+)"', lb)
+        curry = re.search(r'data-v="Stephen Curry">.*?<td(?: class="ld")? data-v="(\d+)">.*?<td(?: class="ld")? data-v="(\d+)">'
+                          r'.*?class="tot(?: ld)?" data-v="(\d+)"', lb)
         self.assertEqual(curry.groups(), ("1", "4", "5"))
         blk = season_block("conference-finals-mvp", "2023-24")
-        self.assertEqual(re.findall(r'PPG <b class="n">([^<]+)</b>', blk), ["32.4"])
+        self.assertEqual(re.findall(r'<span class="c ld">PPG <span class="n">([^<]+)</span>', blk), ["32.4"])
+        self.assertNotIn("<b class", blk)
 
     def test_no_na_anywhere(self):
         bad = [str(f.relative_to(DOCS)) for f in DOCS.rglob("*.html") if "n/a" in f.read_text(encoding="utf-8")]
         self.assertEqual(bad, [])
 
     def test_no_mpg_on_major_awards(self):
-        for a in NO_MPG_PAGES:
+        # since the Head-to-Head redesign: no minutes per game on any page (GP stays)
+        for a in NO_MPG_PAGES + ["rookie-of-the-year", "sixth-man-of-the-year", "player-of-the-week"]:
             self.assertNotIn("MPG", text(page(a + "/")), a)
-        for a in ("rookie-of-the-year", "sixth-man-of-the-year", "player-of-the-week"):
-            self.assertIn("MPG", text(page(a + "/")), a)
+            self.assertIn("GP", text(page(a + "/")), a)
 
     def test_clutch_labels(self):
         s = text(page("playoff-clutch-player/"))
@@ -385,7 +387,8 @@ class TestAwardPages(unittest.TestCase):
             self.assertNotIn("Clutch (HoopsMatic)", f.read_text(encoding="utf-8"), f)
 
     def test_one_bold_per_stat_per_season(self):
-        cell = re.compile(r'<span class="c[^"]*?( ld)?">([^<]+?) <(span|b) class="n">([^<]+)</\3></span>')
+        # leaders are a tint now (class ld on the cell), never bold: "b" must stay False everywhere
+        cell = re.compile(r'<span class="c(?: m)?(?: x)?( ld)?">([^<]+?) <(span|b) class="n">([^<]+)</\3></span>')
         for a in AWARD_PAGES:
             for blk in season_blocks(a + "/"):
                 vals = defaultdict(list)
@@ -394,7 +397,7 @@ class TestAwardPages(unittest.TestCase):
                 single = blk.count('<li class="r') < 2
                 for lab, vs in vals.items():
                     bold = [v for ld, v, b in vs if ld]
-                    self.assertTrue(all(ld == b for ld, _, b in vs), (a, lab))
+                    self.assertFalse(any(b for _, _, b in vs), (a, lab))
                     if single or len(vs) < 2:
                         self.assertEqual(bold, [], (a, lab))
                     else:
@@ -446,7 +449,8 @@ RETRO_ONLY = ["playoff-mvp", "playoff-defensive-player", "playoff-rookie-of-the-
 
 
 def lb_rows(path):
-    return re.findall(r'<tr><td class="rk" data-v="\d+">([^<]+)</td>.*?class="tot" data-v="(\d+)"', leaderboard(path), flags=re.S)
+    return re.findall(r'<tr><td class="rk" data-v="\d+">([^<]+)</td>.*?class="tot(?: ld)?" data-v="(\d+)"', leaderboard(path),
+                      flags=re.S)
 
 
 class TestLeaderboardRules(unittest.TestCase):
@@ -482,8 +486,10 @@ class TestLeaderboardRules(unittest.TestCase):
         self.assertEqual(lb_rows("playoff-mvp/")[0][1], "10")
         self.assertIn("LeBron James", leaderboard("playoff-mvp/")[:3000])
         self.assertIn('class="sb">1st</button>', leaderboard("all-playoff-team/"))
-        for a in ("conference-finals-mvp", "mvp", "all-nba-team", "finals-mvp"):
+        for a in ("conference-finals-mvp", "all-nba-team", "finals-mvp"):
             self.assertIn(">Official<", leaderboard(a + "/"), a)
+        # MVP has no retro pick in any season: Wins only (TestRetroCutoff covers the rule)
+        self.assertIn('class="sb">Wins</button>', leaderboard("mvp/"))
 
     def test_no_table_when_max_is_one(self):
         for a in ("rookie-of-the-year", "playoff-rookie-of-the-year"):
@@ -548,3 +554,121 @@ class TestNoCredit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+CUTOFF = ["conference-finals-mvp", "all-nba-3rd-team", "most-improved-player", "player-of-the-week",
+          "player-of-the-month", "playoff-mvp", "all-playoff-1st-team", "all-playoff-2nd-team", "all-playoff-3rd-team",
+          "playoff-rookie-of-the-year"]
+
+
+def early(lab):
+    return int(lab[:4]) + 1 < 1974
+
+
+class TestRetroCutoff(unittest.TestCase):
+    def test_no_retro_before_1973_74(self):
+        """The 8 awards (10 slugs with the All-Playoff tiers) have no retro pick before 1973-74,
+        on their award pages and on every season page."""
+        for a in ("conference-finals-mvp", "most-improved-player", "player-of-the-week", "player-of-the-month",
+                  "playoff-mvp", "playoff-rookie-of-the-year", "all-playoff-team"):
+            s = page(a + "/")
+            for lab, blk in re.findall(r'<section class="award season-card" id="s-(\d{4}-\d{2})">(.*?)</section>', s, re.S):
+                if early(lab):
+                    self.assertNotIn("tag retro", blk, (a, lab))
+        s = page("all-nba-team/")
+        for lab, blk in re.findall(r'<section class="award season-card" id="s-(\d{4}-\d{2})">(.*?)</section>', s, re.S):
+            if early(lab):
+                self.assertNotIn("3rd Team", blk, lab)
+        for d in (DOCS / "seasons").iterdir():
+            if re.fullmatch(r"\d{4}-\d{2}", d.name) and early(d.name):
+                s = page(f"seasons/{d.name}/")
+                for a in CUTOFF:
+                    i = s.find(f'id="a-{a}"')
+                    if a.startswith(("all-nba-3rd", "all-playoff")):      # retro-only tiers: gone entirely
+                        self.assertLess(i, 0, (d.name, a))
+                    if i < 0:
+                        continue
+                    self.assertNotIn("tag retro", s[i:s.find("</section>", i)], (d.name, a))
+
+    def test_1964_65_keeps_official(self):
+        s = page("seasons/1964-65/")
+        for t in ("MVP", "Rookie of the Year", "All-NBA Team", "All-Star"):
+            self.assertIn(f">{t}</a></h3>", s)
+        self.assertIn(">Finals MVP</a></h3>", s)                 # retro Finals MVP 1951-52 to 1967-68 stays
+        for t in ("Playoff MVP", "Conference Finals MVP", "Most Improved Player", "All-Playoff Team"):
+            self.assertNotIn(f">{t}</a></h3>", s)
+        self.assertNotRegex(s, r'<h2 class="bh"[^>]*>[^<]*</h2>\s*(?:<h2|</main>)')   # no empty section heading
+
+    def test_retro_finals_mvp_before_1968_69(self):
+        s = page("finals-mvp/")
+        for y in range(1952, 1969):
+            lab = f"{y - 1}-{str(y)[2:]}"
+            blk = s.split(f'id="s-{lab}">')[1].split("</section>")[0]
+            self.assertIn("tag retro", blk, lab)
+
+    def test_playoff_mvp_from_1973_74(self):
+        s = page("playoff-mvp/")
+        labs = re.findall(r'<section class="award season-card" id="s-(\d{4}-\d{2})">', s)
+        self.assertEqual(min(labs), "1973-74")
+        self.assertEqual(lb_rows("playoff-mvp/")[0][1], "10")
+        self.assertRegex(leaderboard("playoff-mvp/"), r'^[^\n]*?<td class="l" data-v="LeBron James">')
+
+    def test_cutoff_player_stubs(self):
+        rep = json.loads((ROOT / "data" / "build_report.json").read_text(encoding="utf-8"))
+        sm = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertGreater(len(rep["retro_cutoff_player_stubs"]), 0)
+        for sl in rep["retro_cutoff_player_stubs"]:
+            s = page(f"players/{sl}/")
+            self.assertTrue(is_stub(s), sl)
+            self.assertIn('content="0; url=../../players/"', s, sl)
+            self.assertNotIn(f"<loc>{SITE}players/{sl}/</loc>", sm)
+
+
+class TestHeadToHeadLook(unittest.TestCase):
+    def test_no_retro_column_without_retro_picks(self):
+        lb = leaderboard("defensive-player-of-the-year/")
+        heads = re.findall(r'class="sb"[^>]*>([^<]+)<', lb)
+        self.assertEqual(heads, ["#", "Player", "Wins"])
+        self.assertIn("Ranked by wins. Tap a column to sort.", page("defensive-player-of-the-year/"))
+        cf = re.findall(r'class="sb"[^>]*>([^<]+)<', leaderboard("conference-finals-mvp/"))
+        self.assertEqual(cf, ["#", "Player", "Official", "Retro", "Total"])
+
+    def test_no_mpg_anywhere(self):
+        bad = [str(f.relative_to(DOCS)) for f in DOCS.rglob("*.html") if "MPG" in f.read_text(encoding="utf-8")]
+        self.assertEqual(bad, [])
+
+    def test_leaders_by_tint(self):
+        for a in ("conference-finals-mvp/", "all-nba-team/"):
+            s = page(a)
+            self.assertNotIn('<b class="n">', s, a)
+            self.assertIn('ld">', s, a)
+            self.assertRegex(leaderboard(a), r'<td class="(?:tot )?ld" data-v=', a)
+
+    def test_player_views(self):
+        s = page("players/michael-jordan/")
+        aw = s.find('<div class="pview" id="v-award" data-view="award">')
+        se = s.find('<div class="pview" id="v-season" data-view="season" hidden>')
+        self.assertGreater(aw, 0)
+        self.assertGreater(se, aw)
+        self.assertIn('data-view="award" aria-pressed="true">By award</button>', s)
+        self.assertIn('data-view="season" aria-pressed="false">By season</button>', s)
+        self.assertIn('<li class="ps" id="s-1990-91">', s[se:])
+        for a in ("a-mvp", "a-finals-mvp", "a-all-nba-1st-team", "a-all-defensive-1st-team"):
+            self.assertEqual(s.count(f'id="{a}"'), 1, a)
+            self.assertLess(s.find(f'id="{a}"'), se, a)
+        ids = re.findall(r' id="([^"]+)"', s)
+        self.assertEqual(len(ids), len(set(ids)))
+        # playoff awards before the regular season, weekly and monthly last
+        self.assertLess(s.find('id="aw-playoff"'), s.find('id="aw-regular"'))
+        self.assertLess(s.find('id="aw-regular"'), s.find('id="aw-weekly"'))
+
+    def test_no_new_third_party_hosts(self):
+        """Fonts, scripts, styles and images come only from the hosts already in use."""
+        ok = {"hoopsmatic.com", "fonts.googleapis.com", "fonts.gstatic.com"}
+        pat = re.compile(r'<(?:script|img|link|source|iframe)\b[^>]*?\b(?:src|href|srcset)="(https?:)?//([^/"]+)')
+        for f in DOCS.rglob("*.html"):
+            for _, host in pat.findall(f.read_text(encoding="utf-8")):
+                self.assertIn(host, ok, f)
+        css = (DOCS / "assets" / "awards.css").read_text(encoding="utf-8")
+        self.assertNotRegex(css, r"url\(\s*['\"]?(https?:)?//")
+        self.assertNotIn("@import", css)
