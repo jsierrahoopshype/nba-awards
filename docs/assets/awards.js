@@ -277,7 +277,7 @@
   /* ---- Career accolade leaders: view + filters in the URL (?view=, ?filter=) ---- */
   var lead = document.getElementById("lead-body");
   if (!lead) return;
-  var DEF_VIEW = "official", DEF_CATS = ["major", "team", "playoff"];
+  var DEF_VIEW = "retro", DEF_CATS = ["major", "team", "playoff"];
   var data = null;
   var viewBtns = [].slice.call(document.querySelectorAll(".tg[data-view]"));
   var catBtns = [].slice.call(document.querySelectorAll(".tg[data-cat]"));
@@ -312,17 +312,17 @@
     if (!data) return;
     var rows = [];
     data.players.forEach(function (p) {
-      var nba = 0, retro = 0, parts = [];
+      var nba = 0, retro = 0, parts = [], by = {};
       Object.keys(p[3]).forEach(function (i) {
         var aw = data.awards[+i];
         if (st.cats.indexOf(aw[2]) < 0) return;
         var c = p[3][i];
         nba += c[0]; retro += c[1];
         var n = st.view === "official" ? c[0] : st.view === "gains" ? c[1] : c[0] + c[1];
-        if (n) parts.push([+i, n, aw]);
+        if (n) { parts.push([+i, n, aw]); by[+i] = n; }
       });
       var t = st.view === "official" ? nba : st.view === "gains" ? retro : nba + retro;
-      if (t > 0) rows.push({ t: t, nba: nba, p: p, parts: parts });
+      if (t > 0) rows.push({ t: t, nba: nba, p: p, parts: parts, by: by });
     });
     rows.sort(function (a, b) {
       return b.t - a.t || b.nba - a.nba || (a.p[1] < b.p[1] ? -1 : a.p[1] > b.p[1] ? 1 : 0);
@@ -335,22 +335,35 @@
       tr.appendChild(el("td", "rk", ranks[i]));
       var td = el("td", "l");
       if (r.p[2]) {
-        var ph = el("span", "ph"); ph.style.setProperty("--s", "24px");
+        var ph = el("span", "ph");
         var img = el("img"); img.src = IMG + encodeURIComponent(r.p[2]) + ".webp"; img.alt = "";
-        img.width = 24; img.height = 24; img.loading = "lazy";
+        img.width = 32; img.height = 32; img.loading = "lazy";
         img.onerror = function () { ph.remove(); };
         ph.appendChild(img); td.appendChild(ph);
       }
       var a = el("a", "pn", r.p[1]); a.href = ROOT + "players/" + r.p[0] + "/";
       td.appendChild(a);
-      var sm = el("small", "bd");
+      // at most 3 headline honors on one line; the full breakdown behind "All honors"
+      var head = [];
+      (data.head || []).forEach(function (h) {
+        if (head.length >= 3) return;
+        var n = 0;
+        h[1].forEach(function (i) { n += r.by[i] || 0; });
+        if (n) head.push(n + " " + h[0]);
+      });
+      var det = el("details", "ah"), sum = el("summary");
+      sum.appendChild(el("span", "hd", head.join(" · ")));
+      sum.appendChild(el("span", "ahl", "All honors"));
+      det.appendChild(sum);
+      var sm = el("p", "bd");
       r.parts.sort(function (x, y) { return x[0] - y[0]; }).forEach(function (pt, j) {
         if (j) sm.appendChild(document.createTextNode(" · "));
         var l = el("a", null, pt[1] + " " + pt[2][1]);
         l.href = ROOT + "players/" + r.p[0] + "/#a-" + pt[2][0];
         sm.appendChild(l);
       });
-      td.appendChild(sm);
+      det.appendChild(sm);
+      td.appendChild(det);
       tr.appendChild(td);
       tr.appendChild(el("td", "tot", String(r.t)));
       frag.appendChild(tr);
@@ -362,7 +375,7 @@
     if (data) return;
     getJSON("assets/leaders.json").then(function (d) { data = d; draw(state()); }).catch(function () {
       var note = document.getElementById("lead-scope");
-      if (note) note.textContent = "Couldn't load the other views. Reload the page to try again; the table shows official honors.";
+      if (note) note.textContent = "Couldn't load the other views. Reload the page to try again; the table shows official + Retro honors.";
     });
   }
   function go(st) {

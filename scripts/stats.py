@@ -42,6 +42,7 @@ class Season:
         self.series = defaultdict(set)        # frozenset(team codes) -> {(date, gid)}
         self.team_games = defaultdict(list)   # team code -> [(date, gid)] regular season
         self.opener = None
+        self.score = {}                       # playoff gameId -> (home, away, homeScore, awayScore)
         self.ok = False
         gf, bf = cache / f"{se}-games.ndjson", cache / f"{se}-boxscores.ndjson"
         if gf.exists() and bf.exists() and gf.stat().st_size >= 100:
@@ -62,6 +63,7 @@ class Season:
             t = g["gameId"][:3]
             if t == "004":
                 self.series[frozenset((g["home"], g["away"]))].add((g["date"], g["gameId"]))
+                self.score[g["gameId"]] = (g["home"], g["away"], g.get("homeScore"), g.get("awayScore"))
             elif t == "002":
                 for c in (g["home"], g["away"]):
                     self.team_games[c].append((g["date"], g["gameId"]))
@@ -73,6 +75,7 @@ class Season:
         if self.series:
             last = max((d, gid, pair) for pair, gs in self.series.items() for d, gid in gs)
             self.finals = last[2]
+        self._bracket()
         for r in box_rows:
             t = r["gameId"][:3]
             if t not in ("002", "004"):
@@ -83,6 +86,84 @@ class Season:
             self.games[pid].append(r)
             bk = base_key(r["name"])
             self.names[ALIASES.get(bk, bk)].setdefault(pid, set()).add(abbr_name(r["team"], se) or r["team"])
+
+    # -- the playoff bracket ---------------------------------------------------------
+    def _bracket(self):
+        """Wins per team in each series, and each series' depth: 0 = the Finals (the series with the last
+        game), 1 = conference / division finals, 2 = the round before, 3 = the round before that. A series'
+        depth is one more than the depth of its winner's next series. The gameId round digit is not used:
+        it is 0 or mixed within a series in many seasons (1951, 1954, 1963-1977, 1982, 1985, 1986, 1991...)."""
+        self.wins, self.depth = {}, {}
+        span = {}
+        for pair, gs in self.series.items():
+            w = defaultdict(int)
+            for _, gid in gs:
+                h, a, hs, as_ = self.score.get(gid, (None, None, None, None))
+                if hs is not None and as_ is not None and hs != as_:
+                    w[h if hs > as_ else a] += 1
+            self.wins[pair] = dict(w)
+            ds = sorted(d for d, _ in gs)
+            span[pair] = (ds[0], ds[-1])
+
+        def winner(pair):
+            w = self.wins.get(pair, {})
+            return max(pair, key=lambda t: w.get(t, 0)) if w else None
+
+        def depth(pair, seen=()):
+            if pair in self.depth:
+                return self.depth[pair]
+            if pair == self.finals:
+                return 0
+            t = winner(pair)
+            nxt = sorted((span[q][0], q) for q in self.series if t in q and q != pair and span[q][0] > span[pair][1]
+                         and q not in seen)
+            d = None if not nxt or t is None else depth(nxt[0][1], seen + (pair,))
+            return None if d is None else d + 1
+        for pair in self.series:
+            self.depth[pair] = depth(pair)
+
+    def round_words(self, d):
+        if d == 1:
+            return "conf. finals" if self.se >= 1971 else "division finals" if self.se >= 1950 else "semifinals"
+        if d == 2:
+            return "conf. semifinals" if self.se >= 1971 else "division semifinals" if self.se >= 1950 else "quarterfinals"
+        if d == 3:
+            return "1st round"
+        return None
+
+    def context(self, pid, scope):
+        """{"t": team, "o": opponent, "w": wins, "l": losses} for a series scope, {"t": team, "x": how far the
+        team went} for the full postseason. Team names as shown that season. None when the data doesn't say."""
+        kind = scope.split(":")[0]
+        if kind not in ("fin", "cf", "ser", "po"):
+            return None
+        name = lambda c: abbr_name(c, self.se) or c   # noqa: E731
+        rows = [r for r in self.sample(pid, scope) if played(r)]
+        if not rows:
+            return None
+        if kind == "po":
+            last = max(rows, key=lambda r: r["date"])
+            team, pair = last["team"], frozenset((last["team"], last["opp"]))
+            d = self.depth.get(pair)
+            w = self.wins.get(pair, {})
+            if d == 0:
+                if not w:
+                    return None
+                x = "won title" if w.get(team, 0) > w.get(last["opp"], 0) else "lost in Finals"
+            else:
+                words = self.round_words(d)
+                if not words:
+                    return None
+                x = f"lost in {words}"
+            return {"t": name(team), "x": x}
+        pairs = defaultdict(int)
+        for r in rows:
+            pairs[(r["team"], r["opp"])] += 1
+        (team, opp), _ = max(pairs.items(), key=lambda x: x[1])
+        w = self.wins.get(frozenset((team, opp)), {})
+        if not w:
+            return None
+        return {"t": name(team), "o": name(opp), "w": w.get(team, 0), "l": w.get(opp, 0)}
 
     # -- who is who -------------------------------------------------------------
     def pid_for(self, pkey, name, teams, head_stem):
@@ -127,6 +208,11 @@ class Season:
         if kind == "fin":
             return [r for r in po if self.finals and frozenset((r["team"], r["opp"])) == self.finals]
         if kind == "cf":
+            # his conference / division finals: the series one round before the Finals (see _bracket), so a
+            # player whose team lost that series gets a line too
+            cf = [r for r in po if self.depth.get(frozenset((r["team"], r["opp"]))) == 1]
+            if cf:
+                return cf
             if not self.finals or not any(frozenset((r["team"], r["opp"])) == self.finals for r in po):
                 return []
             order = []
@@ -241,11 +327,18 @@ def main():
     rteams = row_teams(m)
     sources, pbp_unmatched, pbp_team_mismatch = {}, defaultdict(list), defaultdict(list)
     reqs = requests(m)
+    series_rows = {}       # stat key -> award, for the Conference Finals MVP and Finals MVP rows (winners and top five)
+    for slug in ("conference-finals-mvp", "finals-mvp"):
+        for se, ent in m.entries[slug].items():
+            for g in ent["groups"]:
+                for r in g["rows"]:
+                    series_rows[S.key(S.award_scope(slug, se, g), r["key"])] = M.BY_SLUG[slug]["name"]
     by_season = defaultdict(list)
     for sc, k, se in reqs:
         by_season[se].append((sc, k))
     # player -> teams that season (names), from the model rows
     lines, openers, unmatched = {}, {}, defaultdict(int)
+    ctx, no_series = {}, defaultdict(list)    # series opponent / result, playoff exit; CF / Finals MVP rows without a series
     Season_ok = {}
     for se in sorted(by_season):
         S_ = Season(se, cache, pbp_cache)
@@ -281,6 +374,11 @@ def main():
             t = totals(S_.sample(pid, sc), se)
             if t:
                 lines[S.key(sc, k)] = t
+            c = S_.context(pid, sc)
+            if c:
+                ctx[S.key(sc, k)] = c
+            elif sc.split(":")[0] in ("fin", "cf", "ser") and S.key(sc, k) in series_rows:
+                no_series[M.season_label(se)].append(f"{m.names[k]} ({series_rows[S.key(sc, k)]})")
         print(M.season_label(se), len(by_season[se]), "requests")
     # seasons not in the cache keep the lines already committed (the nightly job only
     # downloads the current season)
@@ -293,6 +391,11 @@ def main():
         for k, v in old.items():
             if k not in mine and k in wanted and k not in lines:
                 lines[k] = v
+        oc = ROOT / "data" / "series_context.json"
+        if oc.exists():
+            for k, v in json.loads(oc.read_text(encoding="utf-8")).items():
+                if k not in mine and k in wanted and k not in ctx:
+                    ctx[k] = v
         oo = ROOT / "data" / "season_openers.json"
         if oo.exists():
             for k, v in json.loads(oo.read_text(encoding="utf-8")).items():
@@ -300,6 +403,9 @@ def main():
     (ROOT / "data" / "stat_lines.json").write_text(
         "{\n" + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}:{json.dumps(v)}" for k, v in sorted(lines.items()))
         + "\n}\n", encoding="utf-8")
+    (ROOT / "data" / "series_context.json").write_text(
+        "{\n" + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False)}"
+                            for k, v in sorted(ctx.items())) + "\n}\n", encoding="utf-8")
     (ROOT / "data" / "season_openers.json").write_text(json.dumps(openers, indent=0, sort_keys=True) + "\n",
                                                         encoding="utf-8")
     # which source each season's lines came from; the build labels "pbp" lines "from play-by-play"
@@ -311,6 +417,7 @@ def main():
     (ROOT / "data" / "stat_lines_report.json").write_text(json.dumps(
         dict(lines=len(lines), requests=len(reqs), unmatched_by_season=dict(sorted(unmatched.items())),
              play_by_play_unmatched_names=dict(pbp_unmatched), play_by_play_team_mismatches=dict(pbp_team_mismatch),
+             series_not_found=dict(sorted(no_series.items())),
              built=date.today().isoformat()), indent=1) + "\n", encoding="utf-8")
 
 
