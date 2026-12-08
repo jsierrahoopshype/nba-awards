@@ -784,7 +784,10 @@ class TestFrontPageFollowUp(unittest.TestCase):
         self.assertIn("when the NBA only named two teams", t)
         self.assertIn("one winner for the whole league each month", t)
         self.assertIn("deflections, charges drawn, loose balls recovered and contested shots", t)
-        self.assertEqual([str(f.relative_to(DOCS)) for f in DOCS.rglob("*.html") if "HoopsMatic rating" in f.read_text(encoding="utf-8")], [])
+        for phrase in ("HoopsMatic rating", "HoopsMatic clutch rating"):
+            self.assertEqual([str(f.relative_to(DOCS)) for f in DOCS.rglob("*.html") if phrase in f.read_text(encoding="utf-8")], [], phrase)
+        self.assertIn("Ranked on Alberto de Roa&#x27;s clutch rating.", page("playoff-clutch-player/"))
+        self.assertIn("Ranked on Alberto de Roa&#x27;s clutch rating.", page("clutch-player-of-the-year/"))
 
     def test_one_trophy_card_per_award(self):
         s = page("")
