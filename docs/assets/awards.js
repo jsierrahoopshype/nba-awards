@@ -246,6 +246,94 @@
     }
   }
 
+  /* ---- Season time machine (home): Previous / Next / Random swap the season in place from
+     assets/seasons.json. Without JS the buttons are plain links to season pages. ---- */
+  var tmBody = document.getElementById("tm-body");
+  if (tmBody) {
+    var tmData = null, tmIdx = -1, tmLoading = null;
+    var tmPrev = document.getElementById("tm-prev"), tmNext = document.getElementById("tm-next");
+    var tmRand = document.getElementById("tm-rand"), tmFull = document.getElementById("tm-full");
+    var tmH = document.getElementById("tm-h");
+    var tmLoad = function () {
+      if (tmData) return Promise.resolve(tmData);
+      if (!tmLoading) tmLoading = getJSON("assets/seasons.json").then(function (d) {
+        tmData = d;
+        var cur = tmBody.getAttribute("data-season");
+        d.seasons.forEach(function (x, i) { if (x[0] === cur) tmIdx = i; });
+        return d;
+      });
+      return tmLoading;
+    };
+    var tmPerson = function (pi, teams) {
+      var p = tmData.players[pi], li = el("li");
+      if (p[2]) {
+        var ph = el("span", "ph"), img = el("img");
+        img.src = IMG + encodeURIComponent(p[2]) + ".webp"; img.alt = ""; img.width = 32; img.height = 32; img.loading = "lazy";
+        img.onerror = function () { ph.remove(); };
+        ph.appendChild(img); li.appendChild(ph);
+      }
+      var w = el("span", "tmw"), a = el("a", "pn", p[1]);
+      a.href = ROOT + "players/" + p[0] + "/";
+      w.appendChild(a);
+      if (teams.length) {
+        var t = el("span", "wt");
+        teams.forEach(function (tm, j) {
+          if (j) t.appendChild(document.createTextNode(" / "));
+          if (tm[1]) { var ta = el("a", null, tm[0]); ta.href = ROOT + "teams/" + tm[1] + "/"; t.appendChild(ta); }
+          else t.appendChild(document.createTextNode(tm[0]));
+        });
+        w.appendChild(document.createTextNode(" "));
+        w.appendChild(t);
+      }
+      li.appendChild(w);
+      return li;
+    };
+    var tmCell = function (people) {
+      var td = el("td");
+      if (people.length) {
+        var ul = el("ul", "tmp");
+        people.forEach(function (x) { ul.appendChild(tmPerson(x[0], x[1])); });
+        td.appendChild(ul);
+      }
+      return td;
+    };
+    var tmShow = function (i) {
+      var se = tmData.seasons[i], lab = se[0], frag = document.createDocumentFragment();
+      tmIdx = i;
+      se[1].forEach(function (r) {
+        var tr = el("tr"), th = el("th", "l"), a = el("a", null, r[0]);
+        th.scope = "row";
+        a.href = ROOT + r[1] + "/#s-" + lab;
+        th.appendChild(a); tr.appendChild(th);
+        tr.appendChild(tmCell(r[2])); tr.appendChild(tmCell(r[3]));
+        frag.appendChild(tr);
+      });
+      tmBody.replaceChildren(frag);
+      tmBody.setAttribute("data-season", lab);
+      tmH.textContent = lab;
+      tmFull.href = ROOT + "seasons/" + lab + "/";
+      tmPrev.hidden = i === 0;
+      tmNext.hidden = i === tmData.seasons.length - 1;
+      if (i > 0) tmPrev.href = ROOT + "seasons/" + tmData.seasons[i - 1][0] + "/";
+      if (i < tmData.seasons.length - 1) tmNext.href = ROOT + "seasons/" + tmData.seasons[i + 1][0] + "/";
+    };
+    var bind = function (a, step) {
+      if (!a) return;
+      a.addEventListener("click", function (ev) {
+        var href = a.href;
+        ev.preventDefault();
+        tmLoad().then(function (d) {
+          var n = d.seasons.length, i;
+          if (step === "rand") {
+            do { i = Math.floor(Math.random() * n); } while (n > 1 && i === tmIdx);
+          } else i = Math.min(n - 1, Math.max(0, tmIdx + step));
+          tmShow(i);
+        }).catch(function () { location.href = href; });
+      });
+    };
+    bind(tmPrev, -1); bind(tmNext, 1); bind(tmRand, "rand");
+  }
+
   /* ---- Sortable leaderboards: a button in each header, aria-sort kept in step, desc/asc toggle.
      Without JS the table is already in Total order. Ties keep the original (Total) order. ---- */
   [].forEach.call(document.querySelectorAll("table.sortable"), function (tbl) {
@@ -304,11 +392,43 @@
     vals.forEach(function (v) { cnt[v] = (cnt[v] || 0) + 1; });
     return vals.map(function (v) { var r = vals.indexOf(v) + 1; return cnt[v] > 1 ? "T-" + r : String(r); });
   }
+  /* bars: top 15 (more on ties), one bar split Official (darker) / Retro (lighter), total at the end */
+  var barList = document.getElementById("lead-bars");
+  function drawBars(st, rows) {
+    if (!barList) return;
+    var top = rows.length ? rows[0].t : 1;
+    var ranks = rankLabels(rows.map(function (r) { return r.t; }));
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (r, i) {
+      var li = el("li", "bar");
+      li.appendChild(el("span", "brk", ranks[i]));
+      if (r.p[2]) {
+        var ph = el("span", "ph"), img = el("img");
+        ph.style.setProperty("--s", "40px");
+        img.src = IMG + encodeURIComponent(r.p[2]) + ".webp"; img.alt = ""; img.width = 40; img.height = 40; img.loading = "lazy";
+        img.onerror = function () { ph.remove(); };
+        ph.appendChild(img); li.appendChild(ph);
+      }
+      var main = el("div", "bmain"), a = el("a", "pn", r.p[1]);
+      a.href = ROOT + "players/" + r.p[0] + "/";
+      main.appendChild(a);
+      var off = st.view === "gains" ? 0 : r.nba, ret = st.view === "official" ? 0 : r.t - (st.view === "gains" ? 0 : r.nba);
+      var tr = el("span", "btrack"), words = [];
+      if (off) { var s1 = el("span", "bo"); s1.style.width = (off / top * 100).toFixed(2) + "%"; tr.appendChild(s1); words.push(off + " official"); }
+      if (ret) { var s2 = el("span", "br"); s2.style.width = (ret / top * 100).toFixed(2) + "%"; tr.appendChild(s2); words.push(ret + " Retro"); }
+      tr.setAttribute("role", "img"); tr.setAttribute("aria-label", words.join(", "));
+      main.appendChild(tr);
+      li.appendChild(main);
+      li.appendChild(el("span", "btot", String(r.t)));
+      frag.appendChild(li);
+    });
+    barList.replaceChildren(frag);
+  }
   function draw(st) {
     viewBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === st.view ? "true" : "false"); });
     catBtns.forEach(function (b) { b.setAttribute("aria-pressed", st.cats.indexOf(b.dataset.cat) >= 0 ? "true" : "false"); });
     var col = document.getElementById("lead-col");
-    if (col) col.textContent = { official: "NBA", retro: "NBA + Retro", gains: "Retro gains" }[st.view];
+    if (col) col.textContent = { official: "Official", retro: "Official + Retro", gains: "Retro gains" }[st.view];
     if (!data) return;
     var rows = [];
     data.players.forEach(function (p) {
@@ -327,6 +447,7 @@
     rows.sort(function (a, b) {
       return b.t - a.t || b.nba - a.nba || (a.p[1] < b.p[1] ? -1 : a.p[1] > b.p[1] ? 1 : 0);
     });
+    drawBars(st, rows.length > 15 ? rows.filter(function (r) { return r.t >= rows[14].t; }) : rows);
     rows = rows.slice(0, 50);
     var ranks = rankLabels(rows.map(function (r) { return r.t; }));
     var frag = document.createDocumentFragment();
