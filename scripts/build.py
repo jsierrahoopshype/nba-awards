@@ -224,17 +224,18 @@ HOW_DECIDES = {
                                   "many of his team's playoff games he was available for.",
     "playoff-sixth-man": "Among players who came off the bench in more playoff games than they started: Global Rating "
                          "per game, weighted by how many of his team's playoff games he was available for.",
-    "playoff-clutch-player": "The best clutch rating in the playoffs, a HoopsMatic rating built from play-by-play.",
+    "playoff-clutch-player": "The best clutch rating in the playoffs, Alberto de Roa's clutch rating, built from play-by-play of close games late in the fourth quarter and overtime.",
     "playoff-defensive-player": "The best defensive score in the playoffs, balanced against his regular-season "
                                 "defensive score, with more weight for more playoff games.",
     "all-playoff-defensive-team": "The same playoff defensive score as Playoff Defensive Player, in most seasons picked by position.",
-    "playoff-hustle-award": "The best hustle score in the playoffs, from nine hustle categories.",
+    "playoff-hustle-award": "The best hustle score in the playoffs, built from hustle stats such as deflections, charges drawn, loose balls recovered and contested shots.",
     "sixth-man-of-the-year": "The best season Global Rating among players who came off the bench in more games than "
                              "they started.",
     "most-improved-player": "The biggest jump in per-game Global Rating over his own best earlier season.",
-    "clutch-player-of-the-year": "The best clutch rating of the season, a HoopsMatic rating built from play-by-play.",
-    "hustle-award": "The best hustle score of the season, from nine hustle categories.",
-    "all-nba-team": "3rd Team before 1988-89: the verified All-NBA Global Rating sheet, by position.",
+    "clutch-player-of-the-year": "The best clutch rating of the season, Alberto de Roa's clutch rating, built from play-by-play of close games late in the fourth quarter and overtime.",
+    "hustle-award": "The best hustle score of the season, built from hustle stats such as deflections, charges drawn, loose balls recovered and contested shots.",
+    "all-nba-team": ("3rd Team before 1988-89, when the NBA only named two teams: the next best Global Rating seasons after "
+                     "the official 1st and 2nd Team players, picked by position (two guards, two forwards, one center)."),
     "all-defensive-team": "3rd Team from 2016-17: the next best season defensive scores after the official 1st and "
                           "2nd Team players, by position like that year's teams.",
     "all-star": "1998-99 only (the lockout season had no All-Star Game): Global Rating over each team's first "
@@ -260,8 +261,12 @@ HOW_LIMITS = {
     "all-nba-team": "Retro 3rd Teams start in 1973-74.",
     "all-defensive-team": "Regular-season retro defense starts in 2016-17.",
     "defensive-player-of-the-month": "Regular-season retro defense starts in 2016-17.",
-    "player-of-the-week": "A Retro pick needs a dated official winner beside it; we have the dates for 1983-84 to 2000-01.",
-    "player-of-the-month": "A Retro pick needs a dated official winner beside it; we have the dates for 1983-84 to 2000-01.",
+    "player-of-the-week": "Until 2000-01 the NBA named one winner for the whole league each week. The Retro pick is the best "
+                          "player that week from the other conference. Retro picks cover 1983-84 to 2000-01, the seasons "
+                          "with dated official winners.",
+    "player-of-the-month": "Until 2000-01 the NBA named one winner for the whole league each month. The Retro pick is the best "
+                          "player that month from the other conference. Retro picks cover 1983-84 to 2000-01, the seasons "
+                          "with dated official winners.",
     "hustle-award": "Hustle numbers start in 2015-16.",
 }
 STRIP_POINTS = (
@@ -1934,8 +1939,13 @@ class Site:
                     f'{e(name)}</a></h4><a class="wse" href="{rel(path, f"seasons/{lab}/")}">{lab}</a></div>'
                     f'<div class="wbody{" two" if len(body) > 1 else ""}">{"".join(body)}</div>'
                     f'<p class="wall-link"><a href="{rel(path, pg["slug"] + "/")}">Every {e(pg["name"])} season</a></p></li>')
-            if cards:
+            if not cards:
+                continue
+            if g == "playoff":            # Playoffs stay open; the other groups are closed inline <details>
                 out.append(f'<h3 class="h3s" id="wall-{g}">{e(h)}</h3><ul class="wall">{"".join(cards)}</ul>')
+            else:
+                out.append(f'<details class="wgrp" id="wall-{g}"><summary>{e(h)} · {len(cards)} awards</summary>'
+                           f'<ul class="wall">{"".join(cards)}</ul></details>')
         return (f'<section class="block" aria-labelledby="wall-h" id="trophies"><h2 id="wall-h" class="bh">Trophy wall</h2>'
                 f'<p class="small">Each award\'s most recent season, official and Retro. Tap an award for every season.</p>'
                 f'{"".join(out)}</section>')
