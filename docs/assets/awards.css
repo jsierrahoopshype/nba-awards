@@ -416,3 +416,84 @@ details.wgrp{margin:var(--s5) 0 0}
 details.wgrp>summary{font-size:var(--fs);font-weight:700;min-height:44px;padding:0 var(--s4);background:var(--surface);
   border:1px solid var(--border);border-radius:10px}
 details.wgrp[open]>summary{margin-bottom:var(--s3)}
+/* one heading system (player, team, award and season pages): H2 group 24px bold with a thin rule above,
+   H3 award 20px bold + one-line 14px subtitle, H4 team tier 16px semibold */
+.bh{font-size:1.5rem;border-bottom:0;border-top:1px solid var(--border);padding:var(--s3) 0 0}
+.asub{font-size:var(--fs-2);color:var(--muted);line-height:1.5;margin:0 0 var(--s2)}
+.agh{font-size:1.25rem}
+.agh+.asub{margin-top:-.25rem}
+h4.agtl{font-size:var(--fs);font-weight:600;min-height:2.5rem}
+.ahead h3{font-size:1.25rem}
+.ahead h2.sh{font-size:1.5rem;font-weight:700;margin-right:auto;line-height:1.3}
+.ahead h2.sh a{display:inline-flex;align-items:center;min-height:44px}
+.ahead .asub{flex-basis:100%;margin:-.375rem 0 var(--s1)}
+.anc{display:block;scroll-margin-top:var(--s4)}
+.agw details.pw>summary{font-size:var(--fs-2)}
+/* award pages: one big winner row per conference or series, the other finishers in a compact table */
+.wins{padding:var(--s2) var(--s4) var(--s3);display:grid;gap:var(--s3) var(--s5)}
+.gsub{font-size:var(--fs-2);color:var(--muted);margin:0 0 var(--s1)}
+.gsub a{color:var(--text);text-decoration:underline;text-decoration-color:var(--border);display:inline-block;padding:.72rem 0;margin:-.72rem 0}
+.wrow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--s1) var(--s3);align-items:center;padding:var(--s2) 0}
+.wrow>.ph{grid-row:1}
+.wrow>.sl,.wrow>details.why{grid-column:1/-1;margin-left:0}
+.wwho{display:flex;flex-direction:column;min-width:0}
+.wlb{font-size:var(--fs-2);font-weight:600;color:var(--muted);line-height:1.4}
+.wlb .rt{margin-left:var(--s1)}
+.wn .pn{font-size:1.25rem;font-weight:700;line-height:1.3;display:flex;align-items:center;min-height:44px;margin:-.25rem 0}
+.wwho .tm a{display:inline-block;padding:.72rem 0;margin:-.72rem 0}
+.otg{padding:0 var(--s4) var(--s3)}
+.nh{font-size:var(--fs-2);font-weight:600;color:var(--muted);margin:var(--s2) 0 var(--s2)}
+.otg details.vs{border-top:0}
+.otg details.vs>summary{padding:0}
+.otg details.vs .vb{padding:0 0 var(--s2)}
+.tw.ot{border-radius:10px}
+table.lb.ot th,table.lb.ot td{padding:var(--s1) var(--s2);height:auto}
+table.lb.ot tbody th{font-weight:400}
+table.lb.ot td.pl2{color:var(--muted);width:2.75rem;white-space:nowrap}
+.op{display:flex;align-items:flex-start;gap:var(--s2)}
+.op>.ph{margin-top:6px}
+.opw{display:flex;flex-direction:column;min-width:0}
+.opw .pn{display:flex;align-items:center;min-height:44px;margin:-.375rem 0 0;font-size:var(--fs);font-weight:600;line-height:1.3}
+.opw .tm{font-size:var(--fs-2);line-height:1.5}
+.opw .tm a{display:inline-block;padding:.72rem 0;margin:-.72rem 0}
+table.pt.tt td.l{white-space:normal}
+.tmnone{color:var(--muted)}
+@media (min-width:700px){
+  .wins.two{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wins,.otg{padding-left:var(--s3);padding-right:var(--s3)}
+  table.lb.ot .m,table.pt.tt .m{display:none}
+  table.lb.ot td.pl2{width:auto}
+}
+table.lb thead th a.pn{display:inline-block;padding:.72rem 0;margin:-.72rem 0}
+@media (max-width:640px){
+  /* team-page tables carry a Player column: fixed widths so they always fit the phone width */
+  table.pt.tt{table-layout:fixed}
+  table.pt.tt .tsc{display:none}
+  table.pt.tt thead th:not(.l){width:2.6rem}
+  table.pt.tt th.l,table.pt.tt td.l{overflow-wrap:anywhere;white-space:normal}
+  table.pt.tt td:not(.l),table.pt.tt thead th:not(.l){white-space:nowrap;overflow-wrap:normal}
+  table.pt.tt .tfu{display:none}
+  table.pt.tt .tab{display:inline}
+  table.pt.tt .op>.ph{--s:24px;width:24px;height:24px;margin-top:10px}
+}
+@media (max-width:640px){
+  table.lb.ot .l{overflow-wrap:normal}
+  table.lb.ot th,table.lb.ot td{padding-left:var(--s1);padding-right:var(--s1)}
+  table.lb.ot .tfu{display:none}
+  table.lb.ot .tab{display:inline}
+  .op{gap:var(--s1)}
+}
+.plm{display:none}
+.opm{font-size:var(--fs-2);color:var(--muted);line-height:1.5}
+@media (max-width:640px){
+  table.lb.ot .pl2{display:none}
+  .plm{display:inline}
+}
+.tsm{display:none}
+.opm .se{font-weight:600;text-decoration:underline;text-decoration-color:var(--border);display:inline-block;padding:.72rem 0;margin:-.72rem 0}
+@media (max-width:640px){
+  table.pt.tt .tsm{display:inline}
+}
+.tmw .wt a{padding:.8rem 0;margin:-.8rem 0}

@@ -300,6 +300,10 @@
     var tmShow = function (i) {
       var se = tmData.seasons[i], lab = se[0], frag = document.createDocumentFragment();
       tmIdx = i;
+      if (!se[1].length) {
+        var tr0 = el("tr"), td0 = el("td", "l tmnone", tmData.none || "");
+        td0.colSpan = 3; tr0.appendChild(td0); frag.appendChild(tr0);
+      }
       se[1].forEach(function (r) {
         var tr = el("tr"), th = el("th", "l"), a = el("a", null, r[0]);
         th.scope = "row";
@@ -332,6 +336,12 @@
       });
     };
     bind(tmPrev, -1); bind(tmNext, 1); bind(tmRand, "rand");
+    /* every page load opens on a random season; the HTML keeps the latest one for no-JS visitors and search */
+    tmH.removeAttribute("aria-live");
+    tmLoad().then(function (d) {
+      tmShow(Math.floor(Math.random() * d.seasons.length));
+      tmH.setAttribute("aria-live", "polite");
+    }).catch(function () { tmH.setAttribute("aria-live", "polite"); });
   }
 
   /* ---- Sortable leaderboards: a button in each header, aria-sort kept in step, desc/asc toggle.
