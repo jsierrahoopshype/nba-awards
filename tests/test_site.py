@@ -433,7 +433,9 @@ class TestMoved(unittest.TestCase):
         self.assertIn(f'<link rel="canonical" href="{SITE}finals-mvp/">', s)
         bad = [str(f.relative_to(DOCS)) for f in DOCS.rglob("*") if f.is_file() and f.suffix in (".html", ".json", ".xml")
                and f.relative_to(DOCS).as_posix() != "all-finals-team/index.html"
-               and ("All-Finals" in f.read_text(encoding="utf-8") or "all-finals-team" in f.read_text(encoding="utf-8"))]
+               # how-it-works/ explains retro Finals MVP 1951-52 to 1967-68 "from the All-Finals ranking" (asked for)
+               and ("All-Finals" in f.read_text(encoding="utf-8").replace("All-Finals ranking", "")
+                    or "all-finals-team" in f.read_text(encoding="utf-8"))]
         self.assertEqual(bad, [])
 
     def test_team_stubs(self):
@@ -517,19 +519,20 @@ class TestLeaderboardRules(unittest.TestCase):
 
 class TestPlayerPages(unittest.TestCase):
     def test_season_rows(self):
+        """By season view: one table per season (Award | Team | Result | stats), weekly in a closed <details>."""
         s = page("players/blake-griffin/")
-        rows = re.findall(r'<li class="ps" id="s-(\d{4}-\d{2})">(.*?)</ul></li>(?=<li class="ps"|</ol>)', s, flags=re.S)
+        rows = re.findall(r'<li class="ps" id="s-(\d{4}-\d{2})">(.*?)</li>(?=<li class="ps"|</ol>)', s, flags=re.S)
         labs = [r[0] for r in rows]
         self.assertEqual(labs, sorted(labs, reverse=True))
         self.assertIn("2013-14", labs)
         row = dict(rows)["2013-14"]
         self.assertIn('href="../../seasons/2013-14/"', row)
         self.assertIn('href="../../teams/los-angeles-clippers/"', row)
-        self.assertIn(">All-NBA 2nd<", row)
-        self.assertIn("MVP 3rd", row)
-        self.assertIn("Player of the Week ×3", row)
-        self.assertIn("<details>", row)
-        self.assertRegex(row, r'<span>GP <b>80</b></span><span>PPG <b>24\.1</b></span>')   # 2013-14 regular season
+        self.assertIn('<th scope="col" class="l">Award</th>', row)
+        self.assertIn(">All-NBA 2nd</a>", row)
+        self.assertRegex(row, r'>MVP</a><span class="rsm">3rd</span>.*?<td class="l rsc">3rd</td>')
+        self.assertIn('<details class="pw"><summary>Player of the Week · 3 · show all</summary>', row)
+        self.assertRegex(row, r'>All-NBA 2nd</a>.*?<td class="l rsc"></td><td>80</td><td>24\.1</td>')   # 2013-14 regular season
         self.assertNotIn("Career breakdown", s)
         self.assertIn('class="cnt"', s)
         self.assertIn(">All-NBA 5</a>", s)
@@ -538,7 +541,6 @@ class TestPlayerPages(unittest.TestCase):
         for f in (DOCS / "players").rglob("index.html"):
             s = f.read_text(encoding="utf-8")
             self.assertNotIn("n/a", s, f)
-            self.assertNotIn("<table", s.split('id="main"')[1], f)
 
 
 
@@ -552,8 +554,7 @@ class TestNoCredit(unittest.TestCase):
             self.assertIn("Anything wrong? Email us at", s, f)
             self.assertIn("For any other inquiry, contact us at", s, f)
         mj = page("players/michael-jordan/")
-        self.assertIn('<details><summary>Player of the Week', mj)
-        self.assertIn('class="dt"', mj)
+        self.assertIn('<details class="pw"><summary>Player of the Week · ', mj)
 
 
 if __name__ == "__main__":
@@ -685,7 +686,7 @@ class TestEasyOnTheEyes(unittest.TestCase):
         s = page("")
         self.assertIn('data-view="retro" aria-pressed="true">Official + Retro</button>', s)
         self.assertIn('data-view="official" aria-pressed="false">Official</button>', s)
-        self.assertIn('id="lead-col">NBA + Retro<', s)
+        self.assertIn('id="lead-col">Official + Retro<', s)       # renamed from "NBA + Retro" (follow-up to PR #10)
         self.assertLess(s.find('id="leaders"'), s.find('id="latest-h"'))          # still the first section
         js = (DOCS / "assets" / "awards.js").read_text(encoding="utf-8")
         self.assertIn('var DEF_VIEW = "retro"', js)
@@ -717,7 +718,7 @@ class TestEasyOnTheEyes(unittest.TestCase):
 
     def test_series_rows_on_player_pages(self):
         """Every Conference Finals MVP and Finals MVP row (winners and top-five finishes) on every player page shows
-        the opponent, the series result and a stat line. Exceptions: none at the time of writing."""
+        the opponent, the series result and a stat line (now table rows). Exceptions: none at the time of writing."""
         exceptions = set()
         bad, n = [], 0
         for f in (DOCS / "players").glob("*/index.html"):
@@ -726,10 +727,10 @@ class TestEasyOnTheEyes(unittest.TestCase):
                 i = s.find(f'<section class="ag" id="a-{slug}">')
                 if i < 0:
                     continue
-                for lab, li in re.findall(r'<li><a class="se"[^>]*>([^<]+)</a>(.*?)</li>', s[i:s.find("</section>", i)]):
+                for lab, tr in re.findall(r'<tr><th scope="row" class="l"><a class="se"[^>]*>([^<]+)</a>(.*?)</tr>',
+                                          s[i:s.find("</section>", i)]):
                     n += 1
-                    if not re.search(r'class="cx">vs <a class="tn"[^>]*>.*?</a>, (won|lost) \d-\d</span>', li) \
-                            or '<span class="hs"><span>GP <b>' not in li:
+                    if not re.search(r'<td class="l rsc">(?:\d+\w\w · )?vs <a class="tn"[^>]*>[A-Z]{3}</a>, (won|lost) \d-\d</td><td>\d+</td>', tr):
                         if (f.parent.name, slug, lab) not in exceptions:
                             bad.append((f.parent.name, slug, lab))
         self.assertGreater(n, 500)
@@ -737,10 +738,162 @@ class TestEasyOnTheEyes(unittest.TestCase):
         mj = page("players/michael-jordan/")
         i = mj.find('id="a-conference-finals-mvp"')
         sec = mj[i:mj.find("</section>", i)]
-        self.assertRegex(sec, r'>1990-91</a>.*?Detroit </span>Pistons</a>, won 4-0</span><span class="hs"><span>GP <b>4</b>')
+        self.assertRegex(sec, r'>1990-91</a>.*?<td class="l rsc">vs <a class="tn"[^>]*title="Detroit Pistons">DET</a>, won 4-0</td><td>4</td>')
 
     def test_no_na_no_mpg(self):
         for f in DOCS.rglob("*.html"):
             s = f.read_text(encoding="utf-8")
             self.assertNotIn("n/a", s, f)
             self.assertNotIn("MPG", s, f)
+
+
+def pn_names(h):
+    return [html.unescape(x) for x in re.findall(r'class="pn" href="[^"]+">([^<]+)<', h)]
+
+
+class TestFrontPageFollowUp(unittest.TestCase):
+    """Follow-up to PR #10: How we pick strip, trophy wall, bar leaderboard, season time machine."""
+
+    def test_order_and_strip(self):
+        s = page("")
+        order = [s.find("<h1>"), s.find('id="how-h"'), s.find('id="wall-h"'), s.find('id="lead-h"'),
+                 s.find('id="tm-h0"'), s.find('id="latest-h"'), s.find('id="browse-h"')]
+        self.assertTrue(all(x > 0 for x in order), order)
+        self.assertEqual(order, sorted(order))
+        strip = s[s.find('id="how-h"'):s.find("</section>", s.find('id="how-h"'))]
+        self.assertEqual(len(re.findall(r"<li>", strip)), 3)
+        self.assertIn("Every official NBA winner is kept as is.", text(strip))
+        self.assertIn("Alberto de Roa", text(strip))
+        self.assertIn('<a href="how-it-works/">How each award is picked</a>', strip)
+        # nothing between the title and the strip
+        self.assertRegex(s, r'<h1>NBA awards by season</h1>\s*<section class="how"')
+
+    def test_how_it_works_page(self):
+        s = page("how-it-works/")
+        self.assertIn(f'<link rel="canonical" href="{SITE}how-it-works/">', s)
+        self.assertIn(f'<meta property="og:url" content="{SITE}how-it-works/">', s)
+        sm = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(f"<loc>{SITE}how-it-works/</loc>", sm)
+        self.assertNotIn("github.io", s + sm)
+        for slug in AWARD_PAGES:
+            self.assertIn(f'id="h-{slug}"', s, slug)
+        t = text(s)
+        for phrase in ("1996-97", "2015-16", "2016-17", "1973-74", "1951-52 to 1967-68"):
+            self.assertIn(phrase, t)
+
+    def test_one_trophy_card_per_award(self):
+        s = page("")
+        browse = s[s.find('id="all-awards"'):]
+        browse = browse[:browse.find("</section>")]
+        listed = re.findall(r'<a class="chip" href="([a-z0-9-]+)/">', browse)
+        cards = re.findall(r'<li class="wcard" id="w-([a-z0-9-]+)">', s)
+        self.assertEqual(sorted(cards), sorted(listed))
+        self.assertEqual(len(cards), len(set(cards)))
+
+    def test_trophy_card_matches_award_page(self):
+        s = page("")
+        for slug, card in re.findall(r'<li class="wcard" id="w-([a-z0-9-]+)">(.*?)</li>(?=<li class="wcard"|</ul>)', s, re.S):
+            lab = re.search(r'class="wse" href="seasons/(\d{4}-\d{2})/"', card).group(1)
+            ap = page(slug + "/")
+            newest = re.search(r'<section class="award season-card" id="s-(\d{4}-\d{2})">', ap).group(1)
+            self.assertEqual(lab, newest, slug)
+            names = pn_names(card)
+            self.assertTrue(names, slug)
+            blk = pn_names(season_block(slug, lab))
+            self.assertTrue(set(names) <= set(blk), (slug, set(names) - set(blk)))
+        both = re.search(r'id="w-all-defensive-team">(.*?)</li>(?=<li class="wcard")', s, re.S).group(1)
+        self.assertIn('<p class="wsrc nba">Official</p>', both)
+        self.assertIn('<p class="wsrc retro">Retro</p>', both)
+        cf = re.search(r'id="w-conference-finals-mvp">(.*?)</li>(?=<li class="wcard")', s, re.S).group(1)
+        self.assertIn('<p class="wsub">East</p>', cf)
+        self.assertIn('<p class="wsub">West</p>', cf)
+
+    def test_bar_leaderboard_without_js(self):
+        s = page("")
+        bars = s[s.find('<ol class="bars" id="lead-bars">'):]
+        bars = bars[:bars.find("</ol>")]
+        lj = json.loads((DOCS / "assets" / "leaders.json").read_text(encoding="utf-8"))
+        n = len(re.findall(r'<li class="bar">', bars))
+        self.assertGreaterEqual(n, 15)
+        tots = [int(x) for x in re.findall(r'<span class="btot">(\d+)</span>', bars)]
+        self.assertEqual(tots, sorted(tots, reverse=True))
+        self.assertTrue(all(t >= tots[14] for t in tots))
+        self.assertIn('class="bo"', bars)
+        self.assertIn('class="br"', bars)
+        self.assertIn('<p class="blg"', s)
+        self.assertIn('<details class="astable" id="lead-table"><summary>Show as table</summary>', s)
+        self.assertNotIn("<script src=\"https://", s)
+        self.assertTrue(lj["players"])
+
+    def test_no_nba_plus_retro_text(self):
+        bad = [str(f.relative_to(DOCS)) for f in DOCS.rglob("*") if f.suffix in (".html", ".js", ".json")
+               and "NBA + Retro" in f.read_text(encoding="utf-8")]
+        self.assertEqual(bad, [])
+
+    def test_time_machine(self):
+        s = page("")
+        body = s[s.find('<tbody id="tm-body"'):]
+        body = body[:body.find("</tbody>")]
+        self.assertIn('data-season="2025-26"', body)
+        self.assertIn('id="tm-prev" href="seasons/2024-25/"', s)
+        self.assertIn('id="tm-rand" href="seasons/', s)
+        self.assertIn('id="tm-full" href="seasons/2025-26/"', s)
+        self.assertNotRegex(s, r"<select|<dialog|role=\"dialog\"")
+        sj = json.loads((DOCS / "assets" / "seasons.json").read_text(encoding="utf-8"))
+        by = {lab: rows for lab, rows in sj["seasons"]}
+        for lab in ("1985-86", "2025-26"):
+            sp = page(f"seasons/{lab}/")
+            for name, slug, off, ret in by[lab]:
+                sec = award_section(f"seasons/{lab}/", name)
+                # the first name in each winner row ("Why this pick?" tables inside it list the next four)
+                want = sorted(pn_names(x)[0] for x in re.findall(r'<li class="r win">(.*?)</li>', sec, re.S))
+                got = sorted(sj["players"][p][1] for p, _ in off + ret)
+                self.assertEqual(got, want, (lab, name))
+                self.assertEqual(bool(ret), "tag retro" in sec, (lab, name))
+            self.assertTrue(sp)
+        # the HTML copy of 2025-26 matches the JSON
+        got = sorted(pn_names(body))
+        want = sorted(sj["players"][p][1] for _, _, o, r in by["2025-26"] for p, _ in o + r)
+        self.assertEqual(got, want)
+
+
+PT_HEAD = ('<thead><tr><th scope="col" class="l">Season</th><th scope="col" class="l">Team</th>'
+           '<th scope="col" class="l rsc">Result</th><th scope="col">GP</th><th scope="col">PPG</th><th scope="col">RPG</th>'
+           '<th scope="col">APG</th><th scope="col" class="m">SPG</th><th scope="col" class="m">BPG</th>'
+           '<th scope="col">TS%</th></tr></thead>')
+
+
+class TestPlayerTables(unittest.TestCase):
+    def test_award_tables_have_header_row(self):
+        s = page("players/lebron-james/")
+        aw = s[s.find('id="v-award"'):s.find('id="v-season"')]
+        secs = re.findall(r'<section class="ag" id="a-([a-z0-9-]+)">(.*?)</section>', aw, re.S)
+        self.assertGreater(len(secs), 10)
+        for slug, sec in secs:
+            self.assertIn("<table", sec, slug)
+            self.assertEqual(sec.count("<thead>"), sec.count("<table"), slug)
+            self.assertIn(PT_HEAD, sec, slug)
+            self.assertNotIn(' ld"', sec, slug)            # no leader tint on player pages
+        fmvp = dict(secs)["finals-mvp"]
+        row = re.search(r'>2015-16</a>.*?</tr>', fmvp, re.S).group(0)
+        self.assertRegex(row, r'<td class="l rsc">vs <a class="tn"[^>]*title="Golden State Warriors">GSW</a>, won 4-3</td>'
+                              r'<td>7</td><td>29\.7</td><td>11\.3</td><td>8\.9</td>')
+        self.assertIn('title="Cleveland Cavaliers"><span class="tfu">Cleveland Cavaliers</span><span class="tab">CLE</span>', row)
+
+    def test_weekly_monthly_closed(self):
+        for p in ("players/lebron-james/", "players/michael-jordan/"):
+            s = page(p)
+            dets = re.findall(r"<details class=\"pw\"([^>]*)><summary>([^<]+)</summary>", s)
+            self.assertTrue(dets, p)
+            self.assertTrue(all(a == "" for a, _ in dets), p)          # closed by default
+            self.assertTrue(all(re.search(r" · .+ · show all$", t) for _, t in dets), p)
+        s = page("players/lebron-james/")
+        self.assertRegex(s, r'<section class="ag agw" id="a-player-of-the-week"><details class="pw"><summary>Player of the Week · \d+ · show all')
+
+    def test_retro_rows_marked(self):
+        s = page("players/lebron-james/")
+        i = s.find('id="a-playoff-mvp"')
+        sec = s[i:s.find("</section>", i)]
+        rows = re.findall(r"<tr><th scope=\"row\".*?</tr>", sec)
+        self.assertTrue(rows)
+        self.assertTrue(all('</a> <span class="rt">Retro</span>' in r for r in rows))
