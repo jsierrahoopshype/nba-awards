@@ -169,7 +169,7 @@ RANKED_ON = {
         "defensive score in these games, pulled toward his regular-season defensive score, then multiplied by "
         "the square root of his games divided by the most games anyone on the list played",
     "gain in per-game rating": "gain in per-game Global Rating over his best earlier season",
-    "clutch rating": "HoopsMatic clutch rating",
+    "clutch rating": "Alberto de Roa's clutch rating",
     "rating, All-NBA Global Rating sheet": "rating from the All-NBA Global Rating sheet",
     "hustle score": "hustle score",
     "rating with games": "Global Rating over the first 25 team games",
