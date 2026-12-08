@@ -30696,12 +30696,6 @@
 "TEAM": "Minneapolis Lakers"
 },
 {
-"PLAYER / COACH": "Bud Grant",
-"AWARD": "NBA Champion",
-"YEAR": "1952",
-"TEAM": "Minneapolis Lakers"
-},
-{
 "PLAYER / COACH": "Bob Harrison",
 "AWARD": "NBA Champion",
 "YEAR": "1952",
@@ -31114,12 +31108,6 @@
 "AWARD": "NBA Champion",
 "YEAR": "1958",
 "TEAM": "St. Louis Hawks"
-},
-{
-"PLAYER / COACH": "Arnie Risen",
-"AWARD": "NBA Champion",
-"YEAR": "1959",
-"TEAM": "Boston Celtics"
 },
 {
 "PLAYER / COACH": "Bill Sharman",
@@ -31728,12 +31716,6 @@
 "TEAM": "Philadelphia 76ers"
 },
 {
-"PLAYER / COACH": "Nate Bowman",
-"AWARD": "NBA Champion",
-"YEAR": "1967",
-"TEAM": "Philadelphia 76ers"
-},
-{
 "PLAYER / COACH": "Billy Cunningham",
 "AWARD": "NBA Champion",
 "YEAR": "1967",
@@ -32172,7 +32154,7 @@
 "TEAM": "New York Knicks"
 },
 {
-"PLAYER / COACH": "Hathorne Wingo",
+"PLAYER / COACH": "Hawthorne Wingo",
 "AWARD": "NBA Champion",
 "YEAR": "1973",
 "TEAM": "New York Knicks"
@@ -32701,12 +32683,6 @@
 },
 {
 "PLAYER / COACH": "Tiny Archibald",
-"AWARD": "NBA Champion",
-"YEAR": "1981",
-"TEAM": "Boston Celtics"
-},
-{
-"PLAYER / COACH": "Dave Cowens",
 "AWARD": "NBA Champion",
 "YEAR": "1981",
 "TEAM": "Boston Celtics"
@@ -33355,12 +33331,6 @@
 },
 {
 "PLAYER / COACH": "Dennis Rodman",
-"AWARD": "NBA Champion",
-"YEAR": "1989",
-"TEAM": "Detroit Pistons"
-},
-{
-"PLAYER / COACH": "William Bedford",
 "AWARD": "NBA Champion",
 "YEAR": "1989",
 "TEAM": "Detroit Pistons"
@@ -63970,5 +63940,35 @@
 "AWARD": "Defensive Player of the Month",
 "YEAR": "2027",
 "TEAM": "San Antonio Spurs"
+},
+{
+"PLAYER / COACH": "Tuomas Iisalo",
+"AWARD": "Coach of the Month",
+"YEAR": "2027",
+"TEAM": "Memphis Grizzlies"
+},
+{
+"PLAYER / COACH": "Nick Nurse",
+"AWARD": "Coach of the Month",
+"YEAR": "2027",
+"TEAM": "Philadelphia 76ers"
+},
+{
+"PLAYER / COACH": "Alperen Sengun",
+"AWARD": "Player of the Week",
+"YEAR": "2027",
+"TEAM": "Houston Rockets"
+},
+{
+"PLAYER / COACH": "Franz Wagner",
+"AWARD": "Player of the Week",
+"YEAR": "2027",
+"TEAM": "Orlando Magic"
+},
+{
+"PLAYER / COACH": "Sam Hauser",
+"AWARD": "NBA Champion",
+"YEAR": "2024",
+"TEAM": "Boston Celtics"
 }
 ]

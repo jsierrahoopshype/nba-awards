@@ -17811,7 +17811,7 @@
 "DRAFT": "1980"
 },
 {
-"PLAYER": "Hathorne Wingo",
+"PLAYER": "Hawthorne Wingo",
 "BIRTHDAY": "9/9/1947",
 "POS": "F",
 "HEIGHT": "6-6",
@@ -46465,5 +46465,41 @@
 "WEIGHT": "240",
 "NATIONALITY": "United States",
 "DRAFT": "2025"
+},
+{
+"PLAYER": "Nate Bittle",
+"BIRTHDAY": "6/3/2003",
+"POS": "C",
+"HEIGHT": "7-0",
+"WEIGHT": "215",
+"NATIONALITY": "United States",
+"DRAFT": "2026"
+},
+{
+"PLAYER": "Zack Austin",
+"BIRTHDAY": "8/11/2001",
+"POS": "SG",
+"HEIGHT": "6-5",
+"WEIGHT": "216",
+"NATIONALITY": "United States",
+"DRAFT": "2025"
+},
+{
+"PLAYER": "Khalifa Diop",
+"BIRTHDAY": "1/15/2002",
+"POS": "C",
+"HEIGHT": "6-10",
+"WEIGHT": "231",
+"NATIONALITY": "Senegal",
+"DRAFT": "2022"
+},
+{
+"PLAYER": "Ernest Udeh",
+"BIRTHDAY": "1/8/2004",
+"POS": "C",
+"HEIGHT": "6-9",
+"WEIGHT": "266",
+"NATIONALITY": "United States",
+"DRAFT": "2026"
 }
 ]
