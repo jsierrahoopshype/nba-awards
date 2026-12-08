@@ -780,6 +780,11 @@ class TestFrontPageFollowUp(unittest.TestCase):
         t = text(s)
         for phrase in ("1996-97", "2015-16", "2016-17", "1973-74", "1951-52 to 1967-68"):
             self.assertIn(phrase, t)
+        self.assertIn("Alberto de Roa's clutch rating, built from play-by-play of close games late in the fourth quarter and overtime", t)
+        self.assertIn("when the NBA only named two teams", t)
+        self.assertIn("one winner for the whole league each month", t)
+        self.assertIn("deflections, charges drawn, loose balls recovered and contested shots", t)
+        self.assertEqual([str(f.relative_to(DOCS)) for f in DOCS.rglob("*.html") if "HoopsMatic rating" in f.read_text(encoding="utf-8")], [])
 
     def test_one_trophy_card_per_award(self):
         s = page("")
@@ -789,6 +794,16 @@ class TestFrontPageFollowUp(unittest.TestCase):
         cards = re.findall(r'<li class="wcard" id="w-([a-z0-9-]+)">', s)
         self.assertEqual(sorted(cards), sorted(listed))
         self.assertEqual(len(cards), len(set(cards)))
+        # Playoffs open; Regular season and Weekly & monthly in closed <details> with the card count
+        wall = s[s.find('id="wall-h"'):s.find('id="lead-h"')]
+        self.assertIn('<h3 class="h3s" id="wall-playoff">Playoffs</h3>', wall)
+        for g, h in (("regular", "Regular season"), ("weekly", "Weekly &amp; monthly")):
+            m = re.search(rf'<details class="wgrp" id="wall-{g}"><summary>{h} · (\d+) awards</summary>', wall)
+            self.assertTrue(m, g)
+            grp = wall[m.end():]
+            grp = grp[:grp.find('<details class="wgrp"')] if '<details class="wgrp"' in grp else grp
+            self.assertEqual(int(m.group(1)), len(re.findall(r'<li class="wcard"', grp)), g)
+        self.assertNotRegex(wall, r'<details class="wgrp"[^>]* open')
 
     def test_trophy_card_matches_award_page(self):
         s = page("")

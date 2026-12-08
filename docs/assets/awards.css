@@ -411,3 +411,8 @@ li.ps table.pt{margin-top:var(--s1)}
   ul.tmp li>.ph{--s:24px;width:24px;height:24px;margin-top:10px}
   .tmw .wt{font-size:var(--fs-3)}
 }
+/* trophy wall: Regular season and Weekly & monthly closed by default (native <details>) */
+details.wgrp{margin:var(--s5) 0 0}
+details.wgrp>summary{font-size:var(--fs);font-weight:700;min-height:44px;padding:0 var(--s4);background:var(--surface);
+  border:1px solid var(--border);border-radius:10px}
+details.wgrp[open]>summary{margin-bottom:var(--s3)}
