@@ -503,5 +503,5 @@ table.lb thead th a.pn{display:inline-block;padding:.72rem 0;margin:-.72rem 0}
   table.tmt td,table.tmt th{overflow-wrap:break-word}
   ul.tmp li{flex-direction:column;gap:0}
   ul.tmp li>.ph{margin-top:var(--s1)}
-  .tmw .pn{margin:-.5rem 0 -.25rem}
+  .tmw .pn{margin:0;align-items:flex-start;padding-top:var(--s1)}
 }
