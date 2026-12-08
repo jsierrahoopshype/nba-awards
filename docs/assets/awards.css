@@ -497,3 +497,11 @@ table.lb thead th a.pn{display:inline-block;padding:.72rem 0;margin:-.72rem 0}
   table.pt.tt .tsm{display:inline}
 }
 .tmw .wt a{padding:.8rem 0;margin:-.8rem 0}
+@media (max-width:640px){
+  /* time machine on phones: headshot above the name, so names get the whole cell and never break mid-word */
+  table.tmt th:nth-child(1){width:32%}
+  table.tmt td,table.tmt th{overflow-wrap:break-word}
+  ul.tmp li{flex-direction:column;gap:0}
+  ul.tmp li>.ph{margin-top:var(--s1)}
+  .tmw .pn{margin:-.5rem 0 -.25rem}
+}
