@@ -215,8 +215,8 @@ def team_abbr(name, se):
 HOW_DECIDES = {
     "finals-mvp": "Before 1968-69, the No. 1 player of the All-Finals ranking: the most total Global Rating in the "
                   "Finals games only.",
-    "conference-finals-mvp": "The most total Global Rating in that conference final (division final before 1970-71), "
-                             "counting only the games of that series.",
+    "conference-finals-mvp": "The most total Global Rating in that conference final, counting only the games of that "
+                             "series.",
     "playoff-mvp": "The most total Global Rating over the whole postseason, so playing well in more games counts.",
     "all-playoff-team": "The highest total Global Rating over the whole postseason, in most seasons picked by "
                         "position (two guards, two forwards and a center per team).",
@@ -260,8 +260,8 @@ HOW_LIMITS = {
     "all-nba-team": "Retro 3rd Teams start in 1973-74.",
     "all-defensive-team": "Regular-season retro defense starts in 2016-17.",
     "defensive-player-of-the-month": "Regular-season retro defense starts in 2016-17.",
-    "player-of-the-week": "Retro picks start in 1973-74.",
-    "player-of-the-month": "Retro picks start in 1973-74.",
+    "player-of-the-week": "A Retro pick needs a dated official winner beside it; we have the dates for 1983-84 to 2000-01.",
+    "player-of-the-month": "A Retro pick needs a dated official winner beside it; we have the dates for 1983-84 to 2000-01.",
     "hustle-award": "Hustle numbers start in 2015-16.",
 }
 STRIP_POINTS = (
@@ -2062,13 +2062,17 @@ class Site:
                 real = sorted({se for _, se, x in ents if x["src"] in ("real", "mixed")})
                 retro = sorted({se for _, se, x in ents if self.has_retro(x)})
                 parts = []
+                def span(lo, hi):
+                    a, b = M.season_label(lo), M.season_label(hi)
+                    return f"{a} only" if lo == hi else f"{a} to {b}"
+                word = "selections" if pg["members"] or pg["slug"] == "all-star" else "winners"
                 if real:
-                    parts.append(f"<p><b>Official:</b> NBA winners {M.season_label(real[0])} to {M.season_label(real[-1])}, "
+                    parts.append(f"<p><b>Official:</b> NBA {word} {span(real[0], real[-1])}, "
                                  f"kept as the NBA named them.</p>")
                 else:
                     parts.append("<p><b>Official:</b> the NBA has never given this award.</p>")
                 if retro:
-                    parts.append(f"<p><b>Retro picks:</b> {M.season_label(retro[0])} to {M.season_label(retro[-1])} "
+                    parts.append(f"<p><b>Retro picks:</b> {span(retro[0], retro[-1])} "
                                  f"({len(retro)} season{'s' if len(retro) != 1 else ''}).</p>")
                     dec = HOW_DECIDES.get(pg["slug"], "")
                     if dec:
