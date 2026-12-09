@@ -194,3 +194,28 @@ def franchise_of(name, season_end):
         if lo <= season_end <= hi:
             return code
     return min(spans, key=lambda s: min(abs(season_end - s[0]), abs(season_end - s[1])))[2]
+
+
+# Eastern Division (to 1969-70) / Eastern Conference (from 1970-71), by franchise code and season end
+# year, inclusive spans. Every franchise not listed, and every season outside a listed span, is West.
+# Covers the moves that matter for the Conference Finals: Warriors west from 1962-63, Royals east
+# 1962-63 to 1971-72, Bullets east from 1967-68, Hawks east from 1970-71, Bucks east 1968-69 to
+# 1969-70 and from 1980-81, Bulls east from 1980-81, Rockets east 1972-73 to 1979-80, Spurs east
+# 1976-77 to 1979-80, Pistons east from 1978-79, Pacers east from 1979-80, Heat east from 1989-90,
+# Hornets (now Pelicans) east 1988-89 to 2003-04.
+EAST = {
+    "BOS": [(0, 9999)], "NYK": [(0, 9999)], "PHI": [(0, 9999)], "BKN": [(0, 9999)],
+    "CLE": [(0, 9999)], "ORL": [(0, 9999)], "TOR": [(0, 9999)], "CHA": [(0, 9999)],
+    "ATL": [(1971, 9999)], "CHI": [(1981, 9999)], "DET": [(1979, 9999)], "GSW": [(0, 1962)],
+    "HOU": [(1973, 1980)], "IND": [(1980, 9999)], "MIA": [(1990, 9999)],
+    "MIL": [(1969, 1970), (1981, 9999)], "NOP": [(1989, 2004)], "SAC": [(1963, 1972)],
+    "SAS": [(1977, 1980)], "WAS": [(1968, 9999)],
+}
+
+
+def conference(name, season_end):
+    """'East' or 'West' for a team name in a season (division before 1970-71); None if unknown."""
+    code = franchise_of(name, season_end)
+    if not code:
+        return None
+    return "East" if any(a <= season_end <= b for a, b in EAST.get(code, [])) else "West"
