@@ -162,6 +162,12 @@ CHIP_ORDER = (
 )
 
 
+def award_label(slug):
+    """By season Award column: team selections spell the tier ('All-NBA 1st Team'), others keep SHORT."""
+    f = FAMILY_OF.get(slug)
+    return f"{FAMILY_SHORT[f]} {tier_of(slug)[2]}" if f else SHORT[slug]
+
+
 def chip_text(lab, a, b):
     """'All-NBA 6', 'Playoff MVP 1 (Retro)' (all Retro), 'Player of the Week 90 (65 Retro)' (some Retro)."""
     return f"{lab} {a + b}" + (" (Retro)" if b and not a else f" ({b} Retro)" if b else "")
@@ -1697,36 +1703,38 @@ class Site:
             out.append(f"<td{cls}>{'' if x is None else (x if k == 'gp' else f'{x:.1f}')}</td>")
         return "".join(out)
 
-    def ptr(self, first, team, mid, key, scope, se, path):
+    def ptr(self, first, team, mid, key, scope, se, path, phone_ts=True):
         """One table row. mid None: no middle column (weekly tables in the By season view). The middle text
         also sits under the first cell, shown on phones only, so it wraps under the season there."""
         rsm = f'<span class="rsm">{mid}</span>' if mid else ""
         midc = "" if mid is None else f'<td class="l rsc">{mid}</td>'
         return (f'<tr><th scope="row" class="l">{first}{rsm}</th><td class="l tmc">{self.team_cell(team, se, path)}</td>'
-                f'{midc}{self.stat_cells(key, scope)}</tr>')
+                f'{midc}{self.stat_cells(key, scope, phone_ts)}</tr>')
 
     @staticmethod
-    def ptable(first, mid, rows, cap=""):
+    def ptable(first, mid, rows, cap="", tier=False):
+        """tier: a team-selection tier table (player pages): TS% hides on phones too, as on the award pages."""
         th = f'<th scope="col" class="l">{first}</th><th scope="col" class="l">Team</th>'
         if mid is not None:
             th += f'<th scope="col" class="l rsc">{mid}</th>'
-        th += "".join(f'<th scope="col"{" class=" + chr(34) + "m" + chr(34) if k in ("spg", "bpg") else ""}>{lab}</th>'
+        th += "".join(f'<th scope="col"{" class=" + chr(34) + "m" + chr(34) if k in ("spg", "bpg") or (tier and k == "ts") else ""}>{lab}</th>'
                       for k, lab, _ in STATS)
-        return f'<table class="pt">{caption(cap) if cap else ""}<thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+        return f'<table class="pt{" ptier" if tier else ""}">{caption(cap) if cap else ""}<thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
 
     def season_cell(self, se, retro, href):
         lab = M.season_label(se)
         rt = ' <span class="rt">Retro</span>' if retro else ""
         return f'<a class="se" href="{href}">{lab}</a>{rt}'
 
-    def award_rows(self, key, items, pg, path, fin=False):
+    def award_rows(self, key, items, pg, path, fin=False, phone_ts=True):
         """fin: vote / Retro top-five finishes, whose place goes in Result (a winner's list place never does)."""
         out = []
         for it in sorted(items, key=lambda i: (-i["se"], i.get("place") or 0)):
             se, sc = it["se"], it.get("scope")
             first = self.season_cell(se, it["retro"], f'{rel(path, pg + "/")}#s-{M.season_label(se)}')
             out.append(self.ptr(first, self.row_team(key, se, sc, it.get("team")),
-                                self.result_html(key, sc, se, path, it.get("place") if fin else None), key, sc, se, path))
+                                self.result_html(key, sc, se, path, it.get("place") if fin else None), key, sc, se, path,
+                                phone_ts))
         return out
 
     def periodic_items(self, key, p, slug):
@@ -1793,17 +1801,18 @@ class Site:
             allr, anyr = all(i["retro"] for i in fin), any(i["retro"] for i in fin)
             return "Retro top five" if allr else "Voting finishes" if not anyr else "Voting and Retro finishes"
 
-        def wins(slug, pg, cap):
+        def wins(slug, pg, cap, tier=False):
             w = p["wins"].get(slug, [])
-            return self.ptable("Season", "Result", self.award_rows(key, w, pg, path), cap) if w else ""
+            return self.ptable("Season", "Result", self.award_rows(key, w, pg, path, phone_ts=not tier), cap, tier) if w else ""
 
-        def finishes(slug, pg, cap):
+        def finishes(slug, pg, cap, tier=False):
             fin = p["finishes"].get(slug, [])
             if not fin:
                 return ""
             word = fin_word(fin)
             return (f'<p class="agf">{word}</p>'
-                    + self.ptable("Season", "Result", self.award_rows(key, fin, pg, path, fin=True), f"{cap}, {word.lower()}"))
+                    + self.ptable("Season", "Result", self.award_rows(key, fin, pg, path, fin=True, phone_ts=not tier),
+                                  f"{cap}, {word.lower()}", tier))
 
         groups = {"playoff": [], "regular": [], "weekly": []}
         for pg in self.apages:
@@ -1853,8 +1862,8 @@ class Site:
                             + ((", Retro" if tn == 1 else ", all Retro") if tb == tn else f", {tb} Retro" if tb else "")
                             if tn else "")
                     cap = f"{name}, {pg['name']}, {tl}"
-                    inner += (f'<div class="agt" id="a-{s}"><h4 class="agtl">{tl}{note}</h4>'
-                              + wins(s, pg["slug"], cap) + finishes(s, pg["slug"], cap) + "</div>")
+                    inner += (f'<div class="agt" id="a-{s}"><h4 class="agtl tierb">{tl}{note}</h4>'
+                              + wins(s, pg["slug"], cap, True) + finishes(s, pg["slug"], cap, True) + "</div>")
             else:
                 cap = f"{name}, {pg['name']}"
                 inner = wins(pg["slug"], pg["slug"], cap) + finishes(pg["slug"], pg["slug"], cap)
@@ -1890,7 +1899,7 @@ class Site:
             trs = []
             for o, kind, slug, it in sorted(rows.get(se, []), key=lambda x: (x[1], x[0])):
                 sc = it.get("scope")
-                first = (f'<a class="se" href="{rel(path, page_slug(slug) + "/")}#s-{lab}">{e(SHORT[slug])}</a>'
+                first = (f'<a class="se" href="{rel(path, page_slug(slug) + "/")}#s-{lab}">{e(award_label(slug))}</a>'
                          + (' <span class="rt">Retro</span>' if it["retro"] else ""))
                 trs.append(self.ptr(first, self.row_team(key, se, sc, it.get("team")),
                                     self.result_html(key, sc, se, path, it.get("place") if kind else None), key, sc, se, path))
@@ -2144,7 +2153,7 @@ class Site:
                         nr = sum(1 for h in rs if h[3])
                         note = f" · {plural(len(rs), 'selection')}" + (
                             (", Retro" if len(rs) == 1 else ", all Retro") if nr == len(rs) else f", {nr} Retro" if nr else "")
-                        inner += (f'<div class="agt" id="a-{s}"><h4 class="agtl">{tl}{note}</h4>'
+                        inner += (f'<div class="agt" id="a-{s}"><h4 class="agtl tierb">{tl}{note}</h4>'
                                   + self.team_table(None, [self.team_row(h, path) for h in ordered(rs)],
                                                     f"{team}, {pg['name']}, {tl}") + "</div>")
                 elif unit:

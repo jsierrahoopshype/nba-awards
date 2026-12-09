@@ -574,10 +574,10 @@ class TestPlayerPages(unittest.TestCase):
         self.assertIn('href="../../seasons/2013-14/"', row)
         self.assertIn('href="../../teams/los-angeles-clippers/"', row)
         self.assertIn('<th scope="col" class="l">Award</th>', row)
-        self.assertIn(">All-NBA 2nd</a>", row)
+        self.assertIn(">All-NBA 2nd Team</a>", row)
         self.assertRegex(row, r'>MVP</a><span class="rsm">3rd</span>.*?<td class="l rsc">3rd</td>')
         self.assertIn('<details class="pw"><summary>Player of the Week · 3 · show all</summary>', row)
-        self.assertRegex(row, r'>All-NBA 2nd</a>.*?<td class="l rsc"></td><td>80</td><td>24\.1</td>')   # 2013-14 regular season
+        self.assertRegex(row, r'>All-NBA 2nd Team</a>.*?<td class="l rsc"></td><td>80</td><td>24\.1</td>')   # 2013-14 regular season
         self.assertNotIn("Career breakdown", s)
         self.assertIn('class="cnt"', s)
         self.assertIn(">All-NBA 5</a>", s)
@@ -938,7 +938,8 @@ class TestPlayerTables(unittest.TestCase):
         for slug, sec in secs:
             self.assertIn("<table", sec, slug)
             self.assertEqual(sec.count("<thead>"), sec.count("<table"), slug)
-            self.assertIn(PT_HEAD, sec, slug)
+            # team-selection tier tables also hide TS% on phones (class m), as on the award pages
+            self.assertTrue(PT_HEAD in sec or PT_HEAD.replace('<th scope="col">TS%</th>', '<th scope="col" class="m">TS%</th>') in sec, slug)
             self.assertNotIn(' ld"', sec, slug)            # no leader tint on player pages
         fmvp = dict(secs)["finals-mvp"]
         row = re.search(r'>2015-16</a>.*?</tr>', fmvp, re.S).group(0)
@@ -999,8 +1000,8 @@ class TestHeadingFollowUp(unittest.TestCase):
         sec = s[i:s.find("</section>", i)]
         self.assertRegex(sec, r'<h3 class="agh"><a href="[^"]+">All-Playoff Team</a></h3><p class="asub">\d+ selections, all Retro · '
                               r'1st Team [a-z]+ times?, 2nd Team [a-z]+ times?</p>')
-        self.assertRegex(sec, r'<h4 class="agtl">1st Team · \d+ selections?, (all )?Retro</h4>')
-        self.assertRegex(sec, r'<h4 class="agtl">2nd Team · \d+ selections?, (all )?Retro</h4>')
+        self.assertRegex(sec, r'<h4 class="agtl tierb">1st Team · \d+ selections?, (all )?Retro</h4>')
+        self.assertRegex(sec, r'<h4 class="agtl tierb">2nd Team · \d+ selections?, (all )?Retro</h4>')
         self.assertIn('<caption class="vh">Stephen Curry, All-Playoff Team, 1st Team</caption>', sec)
         for g in ("Playoff awards", "Regular-season awards", "Weekly &amp; monthly awards"):
             self.assertRegex(s, rf'<h2 class="bh" id="aw-\w+">{g}</h2>')
@@ -1060,7 +1061,7 @@ class TestHeadingFollowUp(unittest.TestCase):
         self.assertRegex(s, r'<h2 class="bh" id="aw-regular">Regular-season awards</h2>')
         self.assertRegex(s, r'<h3 class="agh"><a href="\.\./\.\./all-nba-team/">All-NBA Team</a></h3>'
                             r'<p class="asub">\d+ players, \d+ selections[^<]*</p>')
-        self.assertRegex(s, r'<h4 class="agtl">1st Team · \d+ selections?')
+        self.assertRegex(s, r'<h4 class="agtl tierb">1st Team · \d+ selections?')
         self.assertIn('<caption class="vh">New York Knicks, MVP</caption>', s)
 
     def test_every_table_has_caption(self):
@@ -1184,3 +1185,48 @@ class TestCompactFollowUp(unittest.TestCase):
         for blk in season_blocks("all-star/"):
             self.assertNotIn('<li class="r', blk)
             self.assertGreaterEqual(blk.count('<table class="lb ot st">'), 1)
+
+
+class TestTierBands(unittest.TestCase):
+    """Player and team pages: every team-selection tier heading is an H4 on the band (class tierb), one table per
+    tier, and on player pages the tier counts add up to the award's chip."""
+    FAMS = {"all-nba-team": "All-NBA", "all-defensive-team": "All-Defensive", "all-rookie-team": "All-Rookie",
+            "all-playoff-team": "All-Playoff", "all-playoff-defensive-team": "All-Playoff Def."}
+
+    def check(self, s, where):
+        n = 0
+        for f in self.FAMS:
+            m = re.search(rf'<section class="ag" id="a-{f}">(.*?)</section>', s, re.S)
+            if not m:
+                continue
+            sec = m.group(1)
+            heads = re.findall(r'<h4 class="([^"]+)">(.*?)</h4>', sec)
+            self.assertTrue(heads, (where, f))
+            for cls, txt in heads:
+                n += 1
+                self.assertEqual(cls, "agtl tierb", (where, f))
+                self.assertRegex(txt, r'^(1st|2nd|3rd) Team · \d+ selections?(, (all )?Retro|, \d+ Retro)?$', (where, f))
+            self.assertEqual(len(heads), len(re.findall(r'</h4><table class="pt', sec)), (where, f))
+            yield f, sec, heads
+        self.assertGreaterEqual(n, 0)
+
+    def test_player_pages(self):
+        files = list((DOCS / "players").glob("*/index.html"))
+        self.assertGreater(len(files), 900)
+        seen = 0
+        for p in files:
+            s = p.read_text(encoding="utf-8")
+            if is_stub(s):
+                continue
+            chips = dict((html.unescape(t).rsplit(" ", 1)[0] if not t.endswith(")") else None, t)
+                         for t in re.findall(r'<li><a href="[^"]+"[^>]*>([^<]+)</a></li>', s))
+            for f, sec, heads in self.check(s, p):
+                seen += 1
+                tot = sum(int(re.search(r'· (\d+) selection', t).group(1)) for _, t in heads)
+                chip = next(html.unescape(t) for t in re.findall(r'<li><a href="\.\./\.\./' + f + r'/"[^>]*>([^<]+)</a></li>', s))
+                self.assertEqual(int(re.search(r" (\d+)( \(|$)", chip).group(1)), tot, (p, f, chip))
+        self.assertGreater(seen, 500)
+
+    def test_team_page(self):
+        s = page("teams/los-angeles-lakers/")
+        self.assertEqual(len(list(self.check(s, "lakers"))), 5)

@@ -552,3 +552,10 @@ table.lb.st th:last-child,table.lb.st td:last-child{padding-right:var(--s4)}
 @media (max-width:640px){
   .wb .whp{display:none}      /* rows are already in order 1 to 5 */
 }
+/* player and team pages: team-selection tier headings on the same full-width band as the award pages */
+h4.agtl.tierb{font-size:1.25rem;font-weight:700;line-height:1.4;background:var(--surface-2);min-height:0;
+  margin:var(--s2) calc(-1*var(--s4)) 0;padding:var(--s2) var(--s4);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.agt:has(>h4.tierb){border-top:0;padding-top:0}
+@media (max-width:640px){
+  h4.agtl.tierb{margin-left:calc(-1*var(--s3));margin-right:calc(-1*var(--s3));padding-left:var(--s3);padding-right:var(--s3)}
+}
