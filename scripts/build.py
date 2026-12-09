@@ -82,6 +82,10 @@ STATS = (("gp", "GP", 0), ("ppg", "PPG", 0), ("rpg", "RPG", 0), ("apg", "APG", 0
          ("spg", "SPG", 1), ("bpg", "BPG", 1), ("ts", "TS%", 1))
 
 
+# low-priority columns left out on phones (no table scrolls sideways). TS% goes too: with it the
+# Player column (headshot + longest name) does not fit 390px without scrolling.
+PHONE_DROP = {"spg", "bpg", "ts"}
+
 POS1 = {"G": "G", "F": "F", "C": "C", "PG": "G", "SG": "G", "GF": "G", "SF": "F", "PF": "F", "FC": "F"}
 SUFFIX = {"jr", "jr.", "sr", "sr.", "ii", "iii", "iv"}
 
@@ -142,6 +146,27 @@ SHORT = {
     "player-of-the-month": "Player of the Month", "defensive-player-of-the-month": "Def. Player of the Month",
     "rookie-of-the-month": "Rookie of the Month",
 }
+# Player-page count chips: this order and these labels (award page slug, label); zeros are skipped.
+CHIP_ORDER = (
+    ("finals-mvp", "Finals MVP"), ("conference-finals-mvp", "Conf. Finals MVP"), ("playoff-mvp", "Playoff MVP"),
+    ("all-playoff-team", "All-Playoff"), ("playoff-clutch-player", "Playoff Clutch"),
+    ("playoff-defensive-player", "Playoff DPOY"), ("all-playoff-defensive-team", "All-Playoff Def."),
+    ("playoff-rookie-of-the-year", "Playoff ROY"), ("playoff-sixth-man", "Playoff Sixth Man"),
+    ("playoff-hustle-award", "Playoff Hustle"),
+    ("mvp", "MVP"), ("rookie-of-the-year", "ROY"), ("defensive-player-of-the-year", "DPOY"),
+    ("sixth-man-of-the-year", "Sixth Man"), ("most-improved-player", "MIP"), ("clutch-player-of-the-year", "Clutch"),
+    ("hustle-award", "Hustle"), ("all-nba-team", "All-NBA"), ("all-defensive-team", "All-Defensive"),
+    ("all-rookie-team", "All-Rookie"), ("all-star", "All-Star"), ("all-star-mvp", "All-Star MVP"),
+    ("player-of-the-week", "Player of the Week"), ("player-of-the-month", "Player of the Month"),
+    ("rookie-of-the-month", "Rookie of the Month"), ("defensive-player-of-the-month", "Defensive Player of the Month"),
+)
+
+
+def chip_text(lab, a, b):
+    """'All-NBA 6', 'Playoff MVP 1 (Retro)' (all Retro), 'Player of the Week 90 (65 Retro)' (some Retro)."""
+    return f"{lab} {a + b}" + (" (Retro)" if b and not a else f" ({b} Retro)" if b else "")
+
+
 # Home leaderboard rows: at most 3 headline honors, picked in this order (team families summed).
 HEADLINE = [(lab, FAMILY_MEMBERS.get(sl) or [sl]) for lab, sl in (
     ("Finals MVP", "finals-mvp"), ("MVP", "mvp"), ("DPOY", "defensive-player-of-the-year"), ("All-NBA", "all-nba-team"),
@@ -311,7 +336,7 @@ def plural(n, word):
 
 def tint(h, keys):
     """Leader tint (class ld) on the stat-line cells of `keys` (gp, ppg, ...) in one stat line."""
-    labs = {lab for k, lab, _ in STATS if k in keys}
+    labs = {lab for k, lab, _ in STATS if k in keys and k != "gp"}      # GP is never tinted
     if not labs:
         return h
     return CELL.sub(lambda m: (f'<span class="{m.group(1)} ld">{m.group(2)} <span class="n">{m.group(3)}</span></span>'
@@ -370,6 +395,10 @@ class Site:
             self.bio.setdefault(m.km.key(b["PLAYER"]), b)
         self.pos_missing, self.height_missing = set(), set()
         self.apages = [p for p in award_pages() if any(m.entries[s] for s in (p["members"] or [p["slug"]]))]
+        self.apage_by_slug = {p["slug"]: p for p in award_pages()}
+        missing = {p["slug"] for p in self.apages} - {sl for sl, _ in CHIP_ORDER}
+        if missing:      # every award page needs a place in the player-page chip order
+            raise SystemExit(f"CHIP_ORDER is missing {sorted(missing)}")
         self.seasons = sorted({se for s in m.entries.values() for se in s} | set(range(M.FIRST_SEASON, 2027)))
         self.lines = json.loads((DATA / "stat_lines.json").read_text(encoding="utf-8")) \
             if (DATA / "stat_lines.json").exists() else {}
@@ -661,7 +690,7 @@ class Site:
         lead = defaultdict(set)
         if sum(1 for v in vals.values() if v) < 2:
             return lead
-        for k in ("gp", "ppg", "rpg", "apg", "spg", "bpg", "ts"):
+        for k in ("ppg", "rpg", "apg", "spg", "bpg", "ts"):     # GP is never tinted
             have = [v[k] for v in vals.values() if v and v.get(k) is not None]
             if len(have) < 2:          # nothing to compare: no tint (same rule as mark_leaders)
                 continue
@@ -696,7 +725,7 @@ class Site:
         if note and g is None:
             txt.append(f"Note: {note}.")
         clutch = any(clutch_numbers(x)[0] is not None for x in rows)
-        head = "<th scope=\"col\">Place</th><th scope=\"col\" class=\"l\">Player</th><th scope=\"col\">Value</th>" \
+        head = "<th scope=\"col\" class=\"whp\">Place</th><th scope=\"col\" class=\"l\">Player</th><th scope=\"col\">Value</th>" \
                "<th scope=\"col\">GP</th>" + \
                ("<th scope=\"col\">Clutch GP</th><th scope=\"col\">Clutch PTS</th>" if clutch else "")
         trs = []
@@ -704,7 +733,7 @@ class Site:
             k = self.m.rkey(x["PLAYER_NAME"], se)
             nm = self.plink(k, self._frm) if k in self.P else e(M.strip_year(x["PLAYER_NAME"]))
             cg, cp = clutch_numbers(x)
-            trs.append(f'<tr{" class=\"win\"" if x["PLACE"] == "1" else ""}><td>{e(x["PLACE"])}</td><td class="l">{nm}</td>'
+            trs.append(f'<tr{" class=\"win\"" if x["PLACE"] == "1" else ""}><td class="whp">{e(x["PLACE"])}</td><td class="l">{nm}</td>'
                        f'<td>{e(x["VALUE"])}</td><td>{e(x["GP"] or "–")}</td>'
                        + (f'<td>{"–" if cg is None else cg}</td><td>{"–" if cp is None else cp}</td>' if clutch else "")
                        + "</tr>")
@@ -801,8 +830,8 @@ class Site:
                 continue
             fa = str(va) if k == "gp" else f"{va:.1f}"
             fb = str(vb) if k == "gp" else f"{vb:.1f}"
-            ca = ' class="ld"' if va is not None and vb is not None and round(va, 1) > round(vb, 1) else ""
-            cb = ' class="ld"' if va is not None and vb is not None and round(vb, 1) > round(va, 1) else ""
+            ca = ' class="ld"' if k != "gp" and round(va, 1) > round(vb, 1) else ""    # GP is never tinted
+            cb = ' class="ld"' if k != "gp" and round(vb, 1) > round(va, 1) else ""
             trs.append(f'<tr><th scope="row">{name}</th><td{ca}>{fa}</td><td{cb}>{fb}</td></tr>')
         place2 = "Retro No. 2" if retro else "Vote rank 2"
         return (f'<details class="vs" id="{gid}"><summary>Winner vs runner-up</summary><div class="vb">'
@@ -924,7 +953,8 @@ class Site:
         if aw["slug"] == "finals-mvp":
             name = "NBA Finals"
         else:
-            name = (lab.split(":")[0] if ":" in lab else lab).replace(" MVP", "").strip() or "Conference Finals"
+            name = self.cf_series(se, g) or \
+                (lab.split(":")[0] if ":" in lab else lab).replace(" MVP", "").strip() or "Conference Finals"
         w = next((r for r in g["rows"] if r["win"]), None)
         c = self.ctx.get(SC.key(sc, w["key"])) if w else None
         res = ""
@@ -935,6 +965,35 @@ class Site:
         elif g.get("pair"):
             res = f"{self.tlink(g['pair'][0], se, frm)} vs. {self.tlink(g['pair'][1], se, frm)}"
         return f"{e(name)} · {res}" if res else e(name)
+
+    @staticmethod
+    def cf_side(se, g):
+        """'East' or 'West' for one Conference Finals MVP group: from the label (official seasons) or
+        from the conference of the two teams (Retro seasons; teams.conference)."""
+        lab = g.get("label") or ""
+        if lab.startswith("Eastern"):
+            return "East"
+        if lab.startswith("Western"):
+            return "West"
+        sides = {T.conference(t, se) for t in (g.get("pair") or [])}
+        return sides.pop() if len(sides) == 1 else None
+
+    def cf_series(self, se, g):
+        """'Eastern Conference Finals' / 'Western Division Finals' (Division Finals before 1970-71), or ''."""
+        side = self.cf_side(se, g)
+        if not side:
+            return ""
+        return f"{'Eastern' if side == 'East' else 'Western'} {'Division' if se < 1971 else 'Conference'} Finals"
+
+    def cf_groups(self, aw, se, groups):
+        """Conference Finals MVP groups East first, then West (every season); other awards unchanged."""
+        if aw["slug"] != "conference-finals-mvp" or len(groups) < 2:
+            return list(groups)
+        order = {"East": 0, "West": 1}
+        sides = [self.cf_side(se, g) for g in groups]
+        if sorted(x or "" for x in sides) != ["East", "West"]:
+            raise SystemExit(f"conference-finals-mvp {M.season_label(se)}: cannot tell East from West: {sides}")
+        return [g for _, g in sorted(zip(sides, groups), key=lambda x: order[x[0]])]
 
     @staticmethod
     def group_short(g):
@@ -951,12 +1010,15 @@ class Site:
     def winner_row(self, aw, r, se, sc, frm, retro, lead):
         """64px headshot, 20px name, 'Winner' (and 'Retro'), team that season, then the stat line."""
         vals = self.statrow_values(sc, r["key"]) if sc else None
-        sl = tint(self.stat_html(vals, self.extras(aw["slug"], se, r), scope=sc,
-                                 pbp=STAT_SRC.get(M.season_label(se)) == "pbp"), lead)
+        sl = self.stat_html(vals, self.extras(aw["slug"], se, r), scope=sc, pbp=STAT_SRC.get(M.season_label(se)) == "pbp")
+        # phones: GP PPG RPG APG TS% on one line, SPG and BPG left out (no "More stats" button here)
+        sl = sl.replace('<button class="mst" aria-expanded="false">More stats</button>', "") \
+               .replace('<span class="c m">TS% ', '<span class="c">TS% ')
+        sl = tint(sl, lead)
         why = self.why_html(r, se) if retro else ""
-        lbl = '<span class="wl">Winner</span>' + (' <span class="rt">Retro</span>' if retro else "")
-        return (f'<div class="wrow r">{self.head_img(r["key"], 64)}<div class="wwho"><span class="wlb">{lbl}</span>'
-                f'<span class="wn">{self.plink(r["key"], frm)}</span>{self.teams_html(r.get("team"), se, frm)}</div>{sl}{why}</div>')
+        lbl = '<span class="wl">Winner</span>' + (' · <span class="rt">Retro</span>' if retro else "")
+        return (f'<div class="wrow r">{self.head_img(r["key"], 64)}<div class="wwho"><span class="wl1"><span class="wlb">{lbl}</span> '
+                f'<span class="wn">{self.plink(r["key"], frm)}</span></span>{self.teams_html(r.get("team"), se, frm)}</div>{sl}{why}</div>')
 
     def others_table(self, aw, rows, se, sc, frm, leads, cap, real):
         """The other finishers: Place | Player (32px headshot, team under the name) | GP ... TS% (+ extras)."""
@@ -967,7 +1029,7 @@ class Site:
                 if k not in xl:
                     xl.append(k)
         th = ('<th scope="col" class="l pl2">Place</th><th scope="col" class="l">Player</th>'
-              + "".join(f'<th scope="col"{" class=" + chr(34) + "m" + chr(34) if m else ""}>{lab}</th>' for k, lab, m in STATS)
+              + "".join(f'<th scope="col"{" class=" + chr(34) + "m" + chr(34) if k in PHONE_DROP else ""}>{lab}</th>' for k, lab, m in STATS)
               + "".join(f'<th scope="col" class="m">{e(x)}</th>' for x in xl))
         trs = []
         for r in rows:
@@ -976,7 +1038,7 @@ class Site:
             tds = []
             for k, lab, m in STATS:
                 x = v.get(k) if v else None
-                cls = " ".join(c for c in ("m" if m else "", "ld" if k in ld and x is not None else "") if c)
+                cls = " ".join(c for c in ("m" if k in PHONE_DROP else "", "ld" if k in ld and x is not None else "") if c)
                 tds.append(f'<td{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>'
                            f'{"" if x is None else (x if k == "gp" else f"{x:.1f}")}</td>')
             xv = dict(ext[id(r)])
@@ -1013,7 +1075,7 @@ class Site:
         parts = [f'<p class="scope">Stat lines: {e(SCOPE_WORDS.get(sc0.split(":")[0], ""))}</p>']
         multi = len(ent["groups"]) > 1
         heads, tails = [], []
-        for g in ent["groups"]:
+        for g in self.cf_groups(aw, se, ent["groups"]):
             sc = SC.award_scope(aw["slug"], se, g)
             ws = [r for r in g["rows"] if r["win"]]
             rest = [r for r in g["rows"] if not r["win"]]
@@ -1024,9 +1086,11 @@ class Site:
             tail = ""
             if rest:
                 word = "Retro top five" if retro else "Next in the vote"
-                short = self.group_short(g) if multi else ""
-                cap = f"{lab} {self.award_title(aw, se)}{', ' + short if short else ''}: {word.lower()}"
-                tail += (f'<h3 class="nh">{word}{" · " + e(short) if short else ""}</h3>'
+                series = self.cf_series(se, g) if multi and aw["slug"] == "conference-finals-mvp" else ""
+                short = self.group_short(g) if multi and not series else ""
+                cap = f"{lab} {self.award_title(aw, se)}{', ' + (series or short) if (series or short) else ''}: {word.lower()}"
+                head = f"{e(series)} · {word}" if series else f'{word}{" · " + e(short) if short else ""}'
+                tail += (f'<h3 class="nh">{head}</h3>'
                          + self.others_table(aw, rest, se, sc, frm, leads, cap, not retro))
             tail += self.vs_html(aw, se, g, frm, retro)
             if tail:
@@ -1353,6 +1417,74 @@ class Site:
                          f'{src}</h4>' + self.block_body(M.BY_SLUG[s], se, ent, frm, bold=False, scope_line=False))
         return mark_leaders("".join(parts)), ents
 
+    def sel_table(self, rows, se, frm, leads, cap, scope_of, note_of=lambda r: ""):
+        """One team (or one All-Star roster) as one table: Player (32px headshot, name, team under it
+        in 14px) | GP | PPG | RPG | APG | SPG | BPG | TS%. SPG and BPG drop on phones."""
+        th = ('<th scope="col" class="l">Player</th>'
+              + "".join(f'<th scope="col"{" class=" + chr(34) + "m" + chr(34) if k in PHONE_DROP else ""}>{lab}</th>'
+                        for k, lab, _ in STATS))
+        trs = []
+        for r in rows:
+            sc = scope_of(r)
+            v = self.statrow_values(sc, r["key"]) if sc and not sc.startswith("na:") else None
+            ld = leads.get(id(r), set())
+            tds = []
+            for k, _, _ in STATS:
+                x = v.get(k) if v else None
+                cls = " ".join(c for c in ("m" if k in PHONE_DROP else "", "ld" if k in ld and x is not None else "") if c)
+                tds.append(f'<td{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>'
+                           f'{"" if x is None else (x if k == "gp" else f"{x:.1f}")}</td>')
+            note = note_of(r)
+            trs.append(f'<tr><th scope="row" class="l"><div class="op">{self.head_img(r["key"], 32)}'
+                       f'<div class="opw">{self.plink(r["key"], frm)}<span class="opm">{self.team_span(r.get("team"), se, frm)}'
+                       f'{" · " + e(note) if note else ""}</span></div></div></th>{"".join(tds)}</tr>')
+        return (f'<div class="tw ot st"><table class="lb ot st">{caption(cap)}<thead><tr>{th}</tr></thead>'
+                f'<tbody>{"".join(trs)}</tbody></table></div>')
+
+    def family_tables(self, p, se, frm, tier_id):
+        """Team-selection award pages: one table per team, under an H3 band '1st Team' ('1st Team · Retro').
+        Guards, forwards, centers, then height (team_order). Leader tint across the whole season, never GP."""
+        parts, ents, tiers = [], [], []
+        for s in p["members"]:
+            ent = self.m.entries[s].get(se)
+            if not ent:
+                continue
+            if not ents:
+                sc0 = SC.award_scope(s, se)
+                parts.append(f'<p class="scope">Stat lines: {e(SCOPE_WORDS.get(sc0.split(":")[0], ""))}</p>')
+            ents.append(ent)
+            rows = [r for g in ent["groups"] for r in g["rows"]]
+            tiers.append((s, ent, self.team_order(rows)))
+        allr = [(r, s) for s, _, rows in tiers for r in rows]
+        scope = {id(r): SC.award_scope(s, se) for r, s in allr}
+        leads = self.leaders_of([r for r, _ in allr], se, lambda r: scope[id(r)])
+        lab = M.season_label(se)
+        for s, ent, rows in tiers:
+            tid = tier_id(s)
+            name = tier_of(s)[2]
+            rt = ' · <span class="rt">Retro</span>' if ent["src"] == "retro" else ""
+            parts.append(f'<h3 class="tierh"{f" id={chr(34)}{tid}{chr(34)}" if tid else ""}>{name}{rt}</h3>'
+                         + self.sel_table(rows, se, frm, leads, f"{lab} {p['name']}, {name}"
+                                          + (" (Retro)" if rt else ""), lambda r: scope[id(r)]))
+        return "".join(parts), ents
+
+    def allstar_tables(self, aw, se, ent, frm):
+        """All-Star award page: every roster group as one table (same columns as the team selections)."""
+        sc0 = SC.award_scope(aw["slug"], se, ent["groups"][0] if ent["groups"] else None)
+        parts = [f'<p class="scope">Stat lines: {e(SCOPE_WORDS.get(sc0.split(":")[0], ""))}</p>']
+        lab = M.season_label(se)
+        allr = [(r, g) for g in ent["groups"] for r in g["rows"]]
+        scope = {id(r): SC.award_scope(aw["slug"], se, g) for r, g in allr}
+        leads = self.leaders_of([r for r, _ in allr], se, lambda r: scope[id(r)])
+        for g in ent["groups"]:
+            if g.get("label"):
+                parts.append(f'<h3 class="tierh">{e(g["label"])}</h3>')
+            parts.append(self.sel_table(g["rows"], se, frm, leads,
+                                        f"{lab} {aw['name']}" + (f", {g['label']}" if g.get("label") else ""),
+                                        lambda r: scope[id(r)],
+                                        lambda r: (r.get("note") or "").split(";")[0].capitalize()))
+        return "".join(parts)
+
     def tags_for(self, ents):
         nba = any(x["src"] in ("real", "mixed") for x in ents)
         retro = any(self.has_retro(x) for x in ents)
@@ -1390,7 +1522,7 @@ class Site:
                     return a
                 for se in sorted(self.page_seasons(pg), reverse=True):
                     lab = M.season_label(se)
-                    html, es = self.family_block(pg, se, path, lambda s, lab=lab: tid(s, lab))
+                    html, es = self.family_tables(pg, se, path, lambda s, lab=lab: tid(s, lab))
                     blocks.append(
                         f'<section class="award season-card" id="s-{lab}"><div class="ahead"><h2 class="sh"><a href="{rel(path, f"seasons/{lab}/")}">{lab}</a></h2>'
                         f'<p class="asub">{e(self.family_sub(pg, se))}</p></div>{html}</section>')
@@ -1408,7 +1540,7 @@ class Site:
                     blocks.append(
                         f'<section class="award season-card" id="s-{lab}"><div class="ahead"><h2 class="sh"><a href="{rel(path, f"seasons/{lab}/")}">{lab}</a></h2>'
                         f'<p class="asub">{e(self.basis_sub(aw, ent))}</p></div>'
-                        f'{self.big_body(aw, se, ent, path) if big else self.block_body(aw, se, ent, path, vs=True)}</section>')
+                        f'{self.big_body(aw, se, ent, path) if big else self.allstar_tables(aw, se, ent, path) if aw["kind"] == "allstar" else self.block_body(aw, se, ent, path, vs=True)}</section>')
                 h = self.award_heading(aw)
                 lead = {
                     "indiv": ("Each season shows the winner" + (" and the next four in the voting (vote rank only)." if aw.get("votes") else "."))
@@ -1484,21 +1616,18 @@ class Site:
             C = self.C.get(key, {})
             # -- counts row: official + Retro combined per award, Retro noted; playoffs, regular season, weekly
             tot, chips = [0, 0], []
-            for g, _ in GROUP_H2:
-                for pg in self.apages:
-                    if nav_group(pg) != g:
-                        continue
-                    slugs = pg["members"] or [pg["slug"]]
-                    a = sum(C[s][0] for s in slugs if s in C)
-                    b = sum(C[s][1] for s in slugs if s in C)
-                    cat = cat_of(M.BY_SLUG[slugs[0]])
-                    if cat != "weekly":
-                        tot[0] += a
-                        tot[1] += b
-                    if a + b:
-                        lab = FAMILY_SHORT.get(pg["slug"]) or SHORT[pg["slug"]]
-                        chips.append(f'<li><a href="{rel(path, pg["slug"] + "/")}" data-n="{a + b}" data-cat="{cat}">'
-                                     f'{e(lab)} {a + b}{f" ({b} Retro)" if b else ""}</a></li>')
+            for slug, lab in CHIP_ORDER:
+                pg = self.apage_by_slug[slug]
+                slugs = pg["members"] or [pg["slug"]]
+                a = sum(C[s][0] for s in slugs if s in C)
+                b = sum(C[s][1] for s in slugs if s in C)
+                cat = cat_of(M.BY_SLUG[slugs[0]])
+                if cat != "weekly":
+                    tot[0] += a
+                    tot[1] += b
+                if a + b:
+                    chips.append(f'<li><a href="{rel(path, pg["slug"] + "/")}" data-n="{a + b}" data-cat="{cat}">'
+                                 f'{e(chip_text(lab, a, b))}</a></li>')
             cnt = (f'<ul class="cnt" aria-label="Career honors, official and Retro combined">{"".join(chips)}</ul>'
                    if chips else "")
             by_award = self.player_by_award(key, p, path)
@@ -2591,7 +2720,7 @@ def mark_leaders(h):
         v = _num(m.group(3))
         if v is not None:
             vals[m.group(2)].append(v)
-    best = {k: max(v) for k, v in vals.items() if len(v) >= 2}
+    best = {k: max(v) for k, v in vals.items() if len(v) >= 2 and not k.endswith("GP")}   # GP (and Clutch GP) never tinted
 
     def sub(m):
         v = _num(m.group(3))

@@ -164,9 +164,10 @@ def rows_of(sec):
     out = []
     pat = (r'<li class="r[^"]*">(.*?)</li>'
            r'|<div class="wrow r">(.*?)(?=<div class="wrow r">|<div class="wgr">|<div class="otg">|\Z)'
-           r'|<tr><td class="l pl2">(.*?)</tr>')
+           r'|<tr><td class="l pl2">(.*?)</tr>'
+           r'|<tr><th scope="row" class="l"><div class="op">(.*?)</tr>')
     for m in re.finditer(pat, sec, flags=re.S):
-        li = m.group(1) or m.group(2) or m.group(3)
+        li = m.group(1) or m.group(2) or m.group(3) or m.group(4)
         n = re.search(r'class="pn"[^>]*>([^<]+)<', li)
         out.append((html.unescape(n.group(1)) if n else None, text(li)))
     return out
@@ -228,7 +229,7 @@ class TestRedesign(unittest.TestCase):
         self.assertEqual(r[0][0], "Marcus Smart")
         self.assertIn("Why this pick?", sec)
         self.assertIn("4 clutch games and 17 clutch points", text(sec))
-        self.assertEqual(len(re.findall(r"<tr[^>]*><td>\d</td>", sec)), 5)
+        self.assertEqual(len(re.findall(r'<tr[^>]*><td class="whp">\d</td>', sec)), 5)
 
     def test_hustle_manual(self):
         self.assertEqual(rows_of(season_block("hustle-award", "2021-22"))[0][0], "Marcus Smart")
@@ -278,7 +279,12 @@ class TestRedesign(unittest.TestCase):
         sec = sec[:sec.find("2nd Team")]
         r = rows_of(sec)
         self.assertEqual([n for n, _ in r], ["Isiah Thomas", "Michael Jordan", "Charles Barkley", "Scottie Pippen", "Patrick Ewing"])
-        self.assertEqual(re.findall(r'<span class="mk">([GFC])</span>', sec), ["G", "G", "F", "F", "C"])
+        # the award page shows one table per team (no position marker); the season page keeps the G / F / C rows
+        sp = page("seasons/1989-90/")
+        sp = sp[sp.find('id="a-all-playoff-team"'):]
+        sp = sp[:sp.find("2nd Team")]
+        self.assertEqual([n for n, _ in rows_of(sp)], [n for n, _ in r])
+        self.assertEqual(re.findall(r'<span class="mk">([GFC])</span>', sp), ["G", "G", "F", "F", "C"])
 
     def test_latest_from_play_by_play(self):
         s = page("")
@@ -414,7 +420,7 @@ class TestAwardPages(unittest.TestCase):
                 for lab, vs in vals.items():
                     bold = [v for ld, v, b in vs if ld]
                     self.assertFalse(any(b for _, _, b in vs), (a, lab))
-                    if single or len(vs) < 2:
+                    if single or len(vs) < 2 or lab.endswith("GP"):       # GP is never tinted
                         self.assertEqual(bold, [], (a, lab))
                     else:
                         best = max(v for _, v, _ in vs)
@@ -442,7 +448,7 @@ class TestAwardPages(unittest.TestCase):
                             vals[lab].append(("ld" in (cls or ""), float(v)))
             for lab, vs in vals.items():
                 tinted = [v for ld, v in vs if ld]
-                if len(vs) < 2:
+                if len(vs) < 2 or lab == "GP":                    # GP is never tinted
                     self.assertEqual(tinted, [], (a, lab))
                 else:
                     best = max(v for _, v in vs)
@@ -649,7 +655,7 @@ class TestRetroCutoff(unittest.TestCase):
             lab = f"{y - 1}-{str(y)[2:]}"
             blk = s.split(f'id="s-{lab}">')[1].split("</section>")[0]
             self.assertIn('<p class="asub">Retro pick', blk, lab)
-            self.assertIn('<span class="wl">Winner</span> <span class="rt">Retro</span>', blk, lab)
+            self.assertIn('<span class="wl">Winner</span> · <span class="rt">Retro</span>', blk, lab)
 
     def test_playoff_mvp_from_1973_74(self):
         s = page("playoff-mvp/")
@@ -1018,7 +1024,7 @@ class TestHeadingFollowUp(unittest.TestCase):
                     if "<img" in r:
                         self.assertIn('style="--s:64px"', r, a)
                 if '<div class="otg"><h3 class="nh">' in blk:
-                    self.assertRegex(blk, r'<h3 class="nh">(Next in the vote|Retro top five)', a)
+                    self.assertRegex(blk, r'<h3 class="nh">((Eastern|Western) (Conference|Division) Finals · )?(Next in the vote|Retro top five)', a)
                     self.assertIn('<table class="lb ot"><caption class="vh">', blk, a)
         cf = season_block("conference-finals-mvp", "2024-25")
         self.assertIn('Eastern Conference Finals · <a class="tn" href="../teams/indiana-pacers/">Indiana Pacers</a> def. '
@@ -1062,3 +1068,119 @@ class TestHeadingFollowUp(unittest.TestCase):
                   "seasons/2015-16/"):
             s = page(p)
             self.assertEqual(s.count("<table"), len(re.findall(r'<table[^>]*>\s*<caption', s)), p)
+
+
+class TestCompactFollowUp(unittest.TestCase):
+    """Request after PRs #15-#17: no inline scrolling, GP never tinted, East left / West right,
+    player-page chips, one table per team on team-selection award pages."""
+
+    def test_no_scroll_containers_in_css(self):
+        css = (DOCS / "assets" / "awards.css").read_text(encoding="utf-8")
+        css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        rules = re.findall(r"([^{}]+)\{([^{}]*)\}", css)
+        bad, tw = [], []
+        for sel, body in rules:
+            sel = sel.strip()
+            if "grid-wrap" in sel:          # the season grid (a 900px matrix) is the one scroll box left
+                continue
+            if re.search(r"overflow(-x|-y)?\s*:\s*(auto|scroll)", body) or "max-height" in body:
+                bad.append(sel)
+            if re.fullmatch(r"\.tw", sel) and "overflow" in body:
+                tw.append(body)
+        self.assertEqual(bad, [])
+        # the last word on .tw wins: never a scroll box
+        self.assertTrue(tw)
+        self.assertNotRegex(tw[-1], r"overflow[^;]*:(auto|scroll)")
+        self.assertRegex(tw[-1], r"overflow:(visible|clip)")
+
+    def test_gp_never_tinted(self):
+        span = re.compile(r'<span class="c[^"]*\bld\b[^"]*">(?:Clutch )?GP <span class="n">')
+        files = [p for p in DOCS.rglob("index.html")]
+        self.assertGreater(len(files), 1000)
+        for p in files:
+            s = p.read_text(encoding="utf-8")
+            self.assertIsNone(span.search(s), p)
+            for tbl in re.findall(r"<table[^>]*>.*?</table>", s, re.S):
+                head = tbl.split("</thead>")[0]
+                labs = re.findall(r"<th[^>]*>(.*?)</th>", head, re.S)
+                labs = [re.sub(r"<[^>]+>", "", x).strip() for x in labs]
+                if "GP" not in labs and "Clutch GP" not in labs:
+                    continue
+                cols = [i for i, x in enumerate(labs) if x in ("GP", "Clutch GP")]
+                for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tbl.split("</thead>")[-1], re.S):
+                    cells = re.findall(r"<(td|th)([^>]*)>", tr)
+                    for i in cols:
+                        if i < len(cells):
+                            self.assertNotIn("ld", re.findall(r'class="([^"]*)"', cells[i][1]) and
+                                             re.findall(r'class="([^"]*)"', cells[i][1])[0].split() or [], p)
+                # winner-vs-runner-up tables put GP in a row header
+                for tr in re.findall(r'<tr><th scope="row">GP</th>(.*?)</tr>', tbl, re.S):
+                    self.assertNotIn('class="ld"', tr, p)
+
+    def test_conference_finals_east_left_west_right(self):
+        blocks = season_blocks("conference-finals-mvp/")
+        self.assertGreater(len(blocks), 40)
+        for blk in blocks:
+            lab = re.search(r'<h2 class="sh"><a [^>]*>(\d{4}-\d{2})</a>', blk).group(1)
+            word = "Division" if int(lab[:4]) + 1 < 1971 else "Conference"
+            self.assertIn('<div class="wins two">', blk, lab)
+            subs = re.findall(r'<p class="gsub">([^<·]*?)(?: · |</p>)', blk)
+            self.assertEqual(subs, [f"Eastern {word} Finals", f"Western {word} Finals"], lab)
+            heads = re.findall(r'<h3 class="nh">([^<]*)</h3>', blk)
+            if heads:          # an official season without vote data has no "Next in the vote" tables
+                self.assertEqual([h.split(" · ")[0] for h in heads], [f"Eastern {word} Finals", f"Western {word} Finals"], lab)
+            self.assertTrue(all(h.endswith(("Retro top five", "Next in the vote")) for h in heads), lab)
+        # spot checks: 2001-02 East = Nets-Celtics (Jason Kidd), West = Lakers-Kings; 2015-16 East = Cavaliers-Raptors
+        b = season_block("conference-finals-mvp", "2001-02")
+        self.assertLess(b.find("New Jersey Nets"), b.find("Los Angeles Lakers"))
+        self.assertLess(b.find("players/jason-kidd/"), b.find("players/shaquille-oneal/"))
+        b = season_block("conference-finals-mvp", "2015-16")
+        self.assertLess(b.find("Toronto Raptors"), b.find("Golden State Warriors"))
+
+    def test_player_chips_luka_and_jordan(self):
+        want = {
+            "luka-doncic": ["Conf. Finals MVP 1", "Playoff MVP 1 (Retro)", "All-Playoff 2 (Retro)", "Playoff DPOY 1 (Retro)",
+                            "All-Playoff Def. 1 (Retro)", "ROY 1", "All-NBA 6", "All-Rookie 1", "All-Star 6",
+                            "Player of the Week 19", "Player of the Month 7", "Rookie of the Month 5"],
+            # Rookie of the Month 3: three official 1984-85 awards in the source (undated), kept as the data says
+            "michael-jordan": ["Finals MVP 6", "Conf. Finals MVP 8 (Retro)", "Playoff MVP 8 (Retro)", "All-Playoff 10 (Retro)",
+                               "Playoff Clutch 2 (Retro)", "MVP 5", "ROY 1", "DPOY 1", "Clutch 1 (Retro)", "All-NBA 11",
+                               "All-Defensive 9", "All-Rookie 1", "All-Star 14", "All-Star MVP 3",
+                               "Player of the Week 90 (65 Retro)", "Player of the Month 38 (22 Retro)", "Rookie of the Month 3"],
+        }
+        slug = {"Conf. Finals MVP": "conference-finals-mvp", "Playoff MVP": "playoff-mvp", "All-Playoff": "all-playoff-team",
+                "Playoff DPOY": "playoff-defensive-player", "All-Playoff Def.": "all-playoff-defensive-team",
+                "ROY": "rookie-of-the-year", "All-NBA": "all-nba-team", "All-Rookie": "all-rookie-team", "All-Star": "all-star",
+                "Player of the Week": "player-of-the-week", "Player of the Month": "player-of-the-month",
+                "Rookie of the Month": "rookie-of-the-month", "Finals MVP": "finals-mvp", "Playoff Clutch": "playoff-clutch-player",
+                "MVP": "mvp", "DPOY": "defensive-player-of-the-year", "Clutch": "clutch-player-of-the-year",
+                "All-Defensive": "all-defensive-team", "All-Star MVP": "all-star-mvp"}
+        for p, chips in want.items():
+            s = page(f"players/{p}/")
+            ul = re.search(r'<ul class="cnt"[^>]*>(.*?)</ul>', s, re.S).group(1)
+            got = re.findall(r'<li><a href="([^"]+)"[^>]*>([^<]+)</a></li>', ul)
+            self.assertEqual([html.unescape(t) for _, t in got], chips, p)
+            for href, t in got:
+                lab = re.match(r"(.+?) \d+", html.unescape(t)).group(1)
+                self.assertEqual(href, f"../../{slug[lab]}/", (p, t))
+                self.assertTrue((DOCS / slug[lab] / "index.html").exists(), href)
+
+    def test_team_selection_pages_one_table_per_tier(self):
+        for f in ("all-nba-team", "all-defensive-team", "all-rookie-team", "all-playoff-team", "all-playoff-defensive-team"):
+            for blk in season_blocks(f + "/"):
+                self.assertNotIn('<li class="r', blk, f)
+                heads = re.findall(r'<h3 class="tierh"[^>]*>(.*?)</h3>', blk)
+                self.assertTrue(heads, f)
+                for h in heads:
+                    self.assertRegex(h, r'^(1st|2nd|3rd) Team( · <span class="rt">Retro</span>)?$', f)
+                self.assertEqual(len(heads), blk.count('<table class="lb ot st">'), f)
+                self.assertEqual(len(heads), len(re.findall(r'</h3><div class="tw ot st"><table class="lb ot st">', blk)), f)
+                for t in re.findall(r'<table class="lb ot st">.*?</table>', blk, re.S):
+                    labs = re.findall(r'<th scope="col"[^>]*>([^<]+)</th>', t.split("</thead>")[0])
+                    self.assertEqual(labs, ["Player", "GP", "PPG", "RPG", "APG", "SPG", "BPG", "TS%"], f)
+        b = season_block("all-playoff-team", "2024-25")
+        self.assertEqual(re.findall(r'<h3 class="tierh"[^>]*>(.*?)</h3>', b),
+                         [f'{t} Team · <span class="rt">Retro</span>' for t in ("1st", "2nd", "3rd")])
+        for blk in season_blocks("all-star/"):
+            self.assertNotIn('<li class="r', blk)
+            self.assertGreaterEqual(blk.count('<table class="lb ot st">'), 1)

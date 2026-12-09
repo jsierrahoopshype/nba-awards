@@ -80,7 +80,7 @@ h1{font-size:1.625rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;tex
 .tag+.tag{margin-left:var(--s2)}
 
 /* tables */
-.tw{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.tw{overflow:visible;overflow:clip;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px}
 table.lb{width:100%;border-collapse:collapse;font-size:var(--fs)}
 table.lb th,table.lb td{padding:var(--s2) var(--s3);border-bottom:1px solid var(--line);text-align:right;font-weight:400;vertical-align:middle;height:44px}
 table.lb thead th{font-size:var(--fs-3);font-weight:600;background:var(--surface-2);color:var(--muted);white-space:nowrap;letter-spacing:.01em}
@@ -504,4 +504,51 @@ table.lb thead th a.pn{display:inline-block;padding:.72rem 0;margin:-.72rem 0}
   ul.tmp li{flex-direction:column;gap:0}
   ul.tmp li>.ph{margin-top:var(--s1)}
   .tmw .pn{margin:0;align-items:flex-start;padding-top:var(--s1)}
+}
+/* request 5: no table scrolls on its own (columns drop on phones instead); the season grid keeps its
+   scroll box because it is a 900px matrix with sticky headers */
+.tw.grid-wrap{overflow:auto}
+/* award pages: winner block. Headshot left; "Winner · Retro" and the name on one line, the team below,
+   the stat line on one line. Flex, so a missing headshot leaves the text its full width. */
+.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3)}
+.wrow>.ph{flex:none}
+.wwho{flex:1 1 0;min-width:0}
+.wrow>.sl,.wrow>details.why{flex:1 1 100%}
+.wl1{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s2)}
+.wl1 .wlb{white-space:nowrap}
+.wlb .rt{margin-left:0}
+.wrow .pn,.wrow .tm,.gsub,.nh,.tierh{overflow-wrap:normal;word-break:normal}
+.wrow .sl{gap:var(--s1) var(--s3)}
+.wrow .sl .c{white-space:nowrap}
+@media (max-width:640px){
+  .wrow .sl .c.m{display:none}
+}
+/* team-selection award pages: one table per team under a 20px band */
+.tierh{font-size:1.25rem;font-weight:700;line-height:1.4;background:var(--surface-2);padding:var(--s2) var(--s4);
+  margin:var(--s3) 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tierh .rt,.wlb .rt{font-size:inherit;font-weight:inherit}
+.tw.st{border:0;border-radius:0}
+table.lb.st thead th{background:var(--surface)}
+@media (max-width:640px){
+  .tierh{padding:var(--s2) var(--s3)}
+}
+/* East / West side by side: a wider page so each winner's stat line fits on one line */
+@media (min-width:1100px){
+  .container.narrow:has(.wins.two){max-width:1080px}
+}
+table.lb.st th:first-child,table.lb.st td:first-child{padding-left:var(--s4)}
+table.lb.st th:last-child,table.lb.st td:last-child{padding-right:var(--s4)}
+@media (max-width:640px){
+  table.lb.st th:first-child,table.lb.st td:first-child{padding-left:var(--s3)}
+  table.lb.st th:last-child,table.lb.st td:last-child{padding-right:var(--s3)}
+}
+/* small tables inside "Why this pick?" and "Winner vs runner-up": headers wrap between words, so the
+   table fits the phone width without a scroll box */
+.wb table.lb thead th,.vb table.lb thead th{white-space:normal;overflow-wrap:normal;vertical-align:bottom}
+@media (max-width:640px){
+  .wb table.lb th,.wb table.lb td,.vb table.lb th,.vb table.lb td{padding-left:var(--s1);padding-right:var(--s1)}
+  .wb table.lb td.l,.vb table.lb td.l{overflow-wrap:normal}
+}
+@media (max-width:640px){
+  .wb .whp{display:none}      /* rows are already in order 1 to 5 */
 }
