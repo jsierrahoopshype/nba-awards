@@ -38,6 +38,8 @@ PAGES = {}        # path ("" or "mvp/") -> html
 # A Retro pick a visitor can see on the page: the Retro tag, the Retro word in a row or winner line, or a
 # "Retro pick" award subtitle. A meta / og description may say "retro" only when the body matches this
 # (Site.page refuses to build a page that breaks the rule).
+# The one exception: how-it-works/ explains Retro picks without showing any, so its description may say so.
+RETRO_DESC_OK = {"how-it-works/"}
 RETRO_SHOWN = re.compile(r'class="tag retro"|class="rt"|class="wsrc retro"|class="asub">Retro pick')
 INDEXED = []      # paths in the sitemap, in order
 
@@ -1131,7 +1133,7 @@ class Site:
     # -- page shell ----------------------------------------------------------
     def page(self, path, title, desc, body, indexed=True, credit=False, bbref=False, scripts=("awards.js",),
              data=None):
-        if "retro" in desc.lower() and not RETRO_SHOWN.search(body):
+        if "retro" in desc.lower() and not RETRO_SHOWN.search(body) and path not in RETRO_DESC_OK:
             raise SystemExit(f"{path or '/'}: description mentions retro picks, but the page shows none")
         canon = SITE + path
         robots = "" if indexed else '<meta name="robots" content="noindex, follow">\n'
@@ -2598,8 +2600,8 @@ class Site:
         body = [self.back(path), "<h1>How each award is picked</h1>", f'<p class="subtitle">{e(intro)}</p>',
                 f'<h2 class="bh">Data limits</h2>{rules}'] + items
         self.page(path, "How each award is picked",
-                  "How HoopsMatic picks every NBA award: official winners kept as is, Global Rating picks where the NBA "
-                  "gave none, which seasons each award covers and the limits of the data.", "\n".join(body))
+                  "How HoopsMatic picks every NBA award: official winners kept as is, Retro picks by Global Rating, "
+                  "which seasons each award covers and the limits of the data.", "\n".join(body))
 
     def build_main(self):
         path = ""

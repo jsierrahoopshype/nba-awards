@@ -710,11 +710,14 @@ class TestRetroFrom1973(unittest.TestCase):
         for f in DOCS.rglob("*.html"):
             s = f.read_text(encoding="utf-8")
             ds = re.findall(r'<meta (?:name="description"|property="og:description") content="([^"]*)"', s)
-            if any("retro" in d.lower() for d in ds) and not pick.search(s):
+            if any("retro" in d.lower() for d in ds) and not pick.search(s) \
+                    and f.relative_to(DOCS).as_posix() != "how-it-works/index.html":   # explains them: allowed
                 bad.append(f.relative_to(DOCS).as_posix())
         self.assertEqual(bad, [])
         self.assertIn("Official honors and voting finishes.", page("players/wilt-chamberlain/"))
         self.assertIn("HoopsMatic retro picks.", page("players/lebron-james/"))
+        self.assertIn('<meta property="og:description" content="How HoopsMatic picks every NBA award: official winners '
+                      'kept as is, Retro picks by Global Rating,', page("how-it-works/"))
 
     def test_wilt_chamberlain(self):
         s = page("players/wilt-chamberlain/")
