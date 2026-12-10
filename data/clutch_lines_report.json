@@ -1,0 +1,444 @@
+{
+ "summary": {
+  "lines": 300,
+  "vs_alberto_note": {
+   "exact_gp_and_pts": 93,
+   "gp_minus_alberto": {
+    "n": 294,
+    "mean": -0.18,
+    "median": 0.0,
+    "abs_mean": 0.67,
+    "within_2": 274
+   },
+   "pts_minus_alberto": {
+    "n": 294,
+    "mean": 1.82,
+    "median": 1.0,
+    "abs_mean": 4.21,
+    "within_2": 161
+   }
+  }
+ },
+ "seasons": {
+  "1996-97": {
+   "regular": {
+    "games": 1189,
+    "bad_clock": 1,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 72,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "1997-98": {
+   "regular": {
+    "games": 1189,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 71,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "1998-99": {
+   "regular": {
+    "games": 725,
+    "bad_clock": 2,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 66,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "1999-00": {
+   "regular": {
+    "games": 1189,
+    "bad_clock": 3,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 75,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2000-01": {
+   "regular": {
+    "games": 1189,
+    "bad_clock": 2,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 71,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2001-02": {
+   "regular": {
+    "games": 1189,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 71,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2002-03": {
+   "regular": {
+    "games": 1189,
+    "bad_clock": 1,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 88,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2003-04": {
+   "regular": {
+    "games": 1189,
+    "bad_clock": 1,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 82,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2004-05": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 1,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 84,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2005-06": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 89,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2006-07": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 79,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2007-08": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 86,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2008-09": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 85,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2009-10": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 82,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2010-11": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 81,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2011-12": {
+   "regular": {
+    "games": 990,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 84,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2012-13": {
+   "regular": {
+    "games": 1229,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 85,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2013-14": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 89,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2014-15": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 81,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2015-16": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 86,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2016-17": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 79,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2017-18": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 82,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2018-19": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 82,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2019-20": {
+   "regular": {
+    "games": 1059,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 83,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2020-21": {
+   "regular": {
+    "games": 1080,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 85,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2021-22": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 87,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2022-23": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 84,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2023-24": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 1,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 82,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2024-25": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 83,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  },
+  "2025-26": {
+   "regular": {
+    "games": 1230,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "playoffs": {
+    "games": 85,
+    "bad_clock": 0,
+    "order_column": "number_event"
+   },
+   "requests": 10,
+   "unmatched": []
+  }
+ }
+}
