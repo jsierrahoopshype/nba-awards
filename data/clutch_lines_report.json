@@ -24,12 +24,16 @@
    "regular": {
     "games": 1189,
     "games_with_clutch_time": 613,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 72,
     "games_with_clutch_time": 39,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -38,12 +42,16 @@
    "regular": {
     "games": 1189,
     "games_with_clutch_time": 607,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 71,
     "games_with_clutch_time": 44,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -52,12 +60,16 @@
    "regular": {
     "games": 725,
     "games_with_clutch_time": 391,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 66,
     "games_with_clutch_time": 34,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -66,12 +78,16 @@
    "regular": {
     "games": 1189,
     "games_with_clutch_time": 627,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 75,
     "games_with_clutch_time": 39,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -80,12 +96,16 @@
    "regular": {
     "games": 1189,
     "games_with_clutch_time": 636,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 71,
     "games_with_clutch_time": 40,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -94,12 +114,16 @@
    "regular": {
     "games": 1189,
     "games_with_clutch_time": 645,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 71,
     "games_with_clutch_time": 47,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -108,12 +132,16 @@
    "regular": {
     "games": 1189,
     "games_with_clutch_time": 637,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 88,
     "games_with_clutch_time": 44,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -122,12 +150,16 @@
    "regular": {
     "games": 1189,
     "games_with_clutch_time": 634,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 82,
     "games_with_clutch_time": 39,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -136,12 +168,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 680,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 84,
     "games_with_clutch_time": 43,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -150,12 +186,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 682,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 89,
     "games_with_clutch_time": 52,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -164,12 +204,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 660,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 79,
     "games_with_clutch_time": 46,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -178,12 +222,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 605,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 86,
     "games_with_clutch_time": 43,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -192,12 +240,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 664,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 85,
     "games_with_clutch_time": 39,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -206,12 +258,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 629,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 82,
     "games_with_clutch_time": 38,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -220,12 +276,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 667,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 81,
     "games_with_clutch_time": 49,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -234,12 +294,16 @@
    "regular": {
     "games": 990,
     "games_with_clutch_time": 511,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 84,
     "games_with_clutch_time": 48,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -248,12 +312,16 @@
    "regular": {
     "games": 1229,
     "games_with_clutch_time": 642,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 85,
     "games_with_clutch_time": 43,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -262,12 +330,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 643,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 89,
     "games_with_clutch_time": 47,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -276,12 +348,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 623,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 81,
     "games_with_clutch_time": 45,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -290,12 +366,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 637,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 86,
     "games_with_clutch_time": 39,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -304,12 +384,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 643,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 79,
     "games_with_clutch_time": 34,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -318,12 +402,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 636,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": false,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 82,
     "games_with_clutch_time": 35,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": false,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -332,12 +420,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 620,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": false,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 82,
     "games_with_clutch_time": 39,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": false,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -346,12 +438,16 @@
    "regular": {
     "games": 1059,
     "games_with_clutch_time": 541,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": false,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 83,
     "games_with_clutch_time": 43,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": false,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -360,12 +456,16 @@
    "regular": {
     "games": 1080,
     "games_with_clutch_time": 521,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": false,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 85,
     "games_with_clutch_time": 38,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -374,12 +474,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 594,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": false,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 87,
     "games_with_clutch_time": 40,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -388,12 +492,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 629,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 84,
     "games_with_clutch_time": 42,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -402,12 +510,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 568,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 82,
     "games_with_clutch_time": 34,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -416,12 +528,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 560,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 83,
     "games_with_clutch_time": 40,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
@@ -430,12 +546,16 @@
    "regular": {
     "games": 1230,
     "games_with_clutch_time": 551,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "playoffs": {
     "games": 85,
     "games_with_clutch_time": 35,
-    "events_without_margin": 0
+    "events_without_margin": 0,
+    "blocks_recorded": true,
+    "steals_recorded": true
    },
    "requests": 10,
    "unmatched": []
