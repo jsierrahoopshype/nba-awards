@@ -351,7 +351,7 @@ def main():
             continue
         pids = {}
         for sc, k in by_season[se]:
-            if sc.startswith("na:"):
+            if sc.startswith(("na:", "cl:", "pcl:")):     # clutch lines: scripts/clutch_stats.py
                 continue
             if k not in pids:
                 teams = m.csv_teams(k, se) or sorted(rteams.get((k, se), ()))

@@ -317,7 +317,9 @@ GROUP_H2 = (("playoff", "Playoff awards"), ("regular", "Regular-season awards"),
 SCOPE_SUB = {"rs": "regular-season stats that year", "po": "stats are from that whole postseason",
              "fin": "stats are from the Finals only", "cf": "stats are from that series only",
              "ser": "stats are from that series only", "first": "stats are from his team's first 25 games",
-             "win": "stats are from that week only", "mon": "stats are from that month only"}
+             "win": "stats are from that week only", "mon": "stats are from that month only",
+             "cl": "clutch stats only (last five minutes of the fourth or overtime, score within five)",
+             "pcl": "playoff clutch stats only (last five minutes of the fourth or overtime, score within five)"}
 # what a Retro pick is ranked on, in a few words ("Retro pick · Global Rating")
 BASIS_SHORT = {
     "PO_GR_ABS": "total playoff Global Rating", "GR_LINEAR": "Global Rating",
@@ -408,6 +410,9 @@ class Site:
         self.seasons = sorted({se for s in m.entries.values() for se in s} | set(range(M.FIRST_SEASON, 2027)))
         self.lines = json.loads((DATA / "stat_lines.json").read_text(encoding="utf-8")) \
             if (DATA / "stat_lines.json").exists() else {}
+        # clutch-only lines for the two clutch awards (scripts/clutch_stats.py, from play-by-play)
+        if (DATA / "clutch_lines.json").exists():
+            self.lines.update(json.loads((DATA / "clutch_lines.json").read_text(encoding="utf-8")))
         sp = DATA / "stat_line_sources.json"
         if sp.exists():
             STAT_SRC.update(json.loads(sp.read_text(encoding="utf-8")))
@@ -672,6 +677,10 @@ class Site:
             return out or None
         if slug in ("clutch-player-of-the-year", "playoff-clutch-player"):
             lst = "Clutch Player of the Year" if slug == "clutch-player-of-the-year" else "Playoff Clutch Player"
+            t = self.line(SC.award_scope(slug, se), key)
+            if t and t[2] is not None:
+                # the line itself is clutch-only (GP = clutch games), so only the clutch points total is added
+                return [("Clutch PTS", str(t[2]))]
             r = row.get("csv") or self.clutch.get((lst, se, key))
             g, p = clutch_numbers(r)
             if g is not None:
