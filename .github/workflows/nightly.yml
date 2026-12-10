@@ -54,6 +54,14 @@ jobs:
           fi
           python scripts/stats.py cache/boxscores cache/pbp
 
+      # Clutch-only lines for this season's clutch awards (none until the award has a winner)
+      - name: Current-season clutch lines (play-by-play)
+        continue-on-error: true
+        run: |
+          Y=$(python -c "from datetime import date; t=date.today(); print(t.year + 1 if t.month >= 8 else t.year)")
+          pip install --quiet pyarrow
+          python scripts/clutch_stats.py cache/pbp $Y $Y
+
       - name: Build site
         run: python scripts/build.py
 

@@ -14,6 +14,8 @@ Scope strings:
   mon:<se>:<YYYY-MM>+..  regular-season games in those calendar months
   first:<se>:<n>         the first n games his team played (1998-99 "All-Star after 25 games")
   na:<why>               not in the box score data (All-Star game)
+  cl:<se>                regular-season clutch only (last 5:00 of the 4th / overtime, within 5), scripts/clutch_stats.py
+  pcl:<se>               playoff clutch only, same definition
 """
 from datetime import date, timedelta
 
@@ -22,6 +24,8 @@ PLAYOFF_ALL = {"playoff-mvp", "all-playoff-1st-team", "all-playoff-2nd-team", "a
                "playoff-defensive-player", "all-playoff-defensive-1st-team", "all-playoff-defensive-2nd-team",
                "all-playoff-defensive-3rd-team", "playoff-hustle-award"}
 FINALS = {"finals-mvp", "all-finals-team"}
+# the clutch awards show clutch-only lines (data/clutch_lines.json), never the full season / postseason
+CLUTCH = {"clutch-player-of-the-year": "cl", "playoff-clutch-player": "pcl"}
 
 
 def key(scope, pkey):
@@ -30,6 +34,8 @@ def key(scope, pkey):
 
 def award_scope(slug, se, group=None):
     """Scope of a season-long award row (not weekly / monthly)."""
+    if slug in CLUTCH:
+        return f"{CLUTCH[slug]}:{se}"
     if slug in FINALS:
         return f"fin:{se}"
     if slug == "conference-finals-mvp":
@@ -69,4 +75,5 @@ def describe(scope):
     kind = scope.split(":")[0]
     return {"rs": "Regular season", "po": "Playoffs", "fin": "Finals", "cf": "That series",
             "ser": "That series", "win": "That week", "mon": "That month", "first": "First 25 games",
-            "na": "Not in the box score data"}.get(kind, "")
+            "na": "Not in the box score data",
+            "cl": "Clutch", "pcl": "Playoff clutch"}.get(kind, "")

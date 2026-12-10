@@ -1,0 +1,48 @@
+name: clutch-lines
+
+# Rebuilds data/clutch_lines.json (clutch-only stat lines for Clutch Player of the Year and
+# Playoff Clutch Player, every season 1996-97 on) from the public play-by-play, then commits it
+# to the branch it ran on. Runs by hand, or on a non-main branch when the script changes.
+# No secrets or tokens beyond the default GITHUB_TOKEN.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - scripts/clutch_stats.py
+      - .github/workflows/clutch-lines.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clutch-lines-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clutch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clutch lines, 1996-97 to 2025-26
+        run: |
+          pip install --quiet pyarrow
+          python scripts/clutch_stats.py cache/pbp 1997 2026
+
+      - name: Commit if changed
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then
+            echo "Clutch lines unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/clutch_lines.json data/clutch_lines_report.json
+          git commit -m "clutch lines from play-by-play $(date -u '+%Y-%m-%d') UTC"
+          git push
