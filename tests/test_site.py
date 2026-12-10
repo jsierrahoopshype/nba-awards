@@ -703,6 +703,19 @@ class TestRetroFrom1973(unittest.TestCase):
         sj = json.loads((DOCS / "assets" / "seasons.json").read_text(encoding="utf-8"))
         self.assertEqual([lab for lab, aws in sj["seasons"] if early(lab) for a in aws if a[3]], [])
 
+    def test_retro_in_description_only_with_a_visible_pick(self):
+        """meta and og descriptions mention retro only on pages that show a Retro pick."""
+        pick = re.compile(r'class="tag retro"|class="rt"|class="wsrc retro"|class="asub">Retro pick')
+        bad = []
+        for f in DOCS.rglob("*.html"):
+            s = f.read_text(encoding="utf-8")
+            ds = re.findall(r'<meta (?:name="description"|property="og:description") content="([^"]*)"', s)
+            if any("retro" in d.lower() for d in ds) and not pick.search(s):
+                bad.append(f.relative_to(DOCS).as_posix())
+        self.assertEqual(bad, [])
+        self.assertIn("Official honors and voting finishes.", page("players/wilt-chamberlain/"))
+        self.assertIn("HoopsMatic retro picks.", page("players/lebron-james/"))
+
     def test_wilt_chamberlain(self):
         s = page("players/wilt-chamberlain/")
         self.assertNotIn('class="rt"', s)

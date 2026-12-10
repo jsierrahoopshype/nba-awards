@@ -35,6 +35,10 @@ BUILD_ID = "awards-2026-12-02"
 FIRST_LABEL, LAST_LABEL = "1946-47", "2026-27"
 
 PAGES = {}        # path ("" or "mvp/") -> html
+# A Retro pick a visitor can see on the page: the Retro tag, the Retro word in a row or winner line, or a
+# "Retro pick" award subtitle. A meta / og description may say "retro" only when the body matches this
+# (Site.page refuses to build a page that breaks the rule).
+RETRO_SHOWN = re.compile(r'class="tag retro"|class="rt"|class="wsrc retro"|class="asub">Retro pick')
 INDEXED = []      # paths in the sitemap, in order
 
 # All-Finals Team: no longer a public award. The model keeps building it (its place 1 was the retro
@@ -1127,6 +1131,8 @@ class Site:
     # -- page shell ----------------------------------------------------------
     def page(self, path, title, desc, body, indexed=True, credit=False, bbref=False, scripts=("awards.js",),
              data=None):
+        if "retro" in desc.lower() and not RETRO_SHOWN.search(body):
+            raise SystemExit(f"{path or '/'}: description mentions retro picks, but the page shows none")
         canon = SITE + path
         robots = "" if indexed else '<meta name="robots" content="noindex, follow">\n'
         css = rel(path, "assets/awards.css")
@@ -1280,8 +1286,8 @@ class Site:
             if not secs:
                 body.append('<p class="empty">No awards on record for this season yet.</p>')
             desc = (f"{lab} NBA awards: " + "; ".join(heads) + ". " if heads else f"{lab} NBA awards. ") + \
-                ("All winners with stat lines and voting finishes." if se < RETRO_CUTOFF else
-                 "All winners with stat lines, voting finishes and retro picks.")
+                ("All winners with stat lines, voting finishes and retro picks." if RETRO_SHOWN.search("\n".join(body))
+                 else "All winners with stat lines and voting finishes.")
             self.page(path, f"{lab} NBA awards", desc, "\n".join(body), credit=credit, bbref=bbref)
 
     def season_leaders(self, se, path):
@@ -1669,7 +1675,8 @@ class Site:
                             f'<h2 class="bh" id="seasons">Season by season</h2><ol class="psl">{"".join(items)}</ol></div>')
             wins_txt = self.win_summary(key)
             desc = f"{name}'s NBA awards by season" + (f": {wins_txt}." if wins_txt else ".") + \
-                " Official honors, voting finishes and HoopsMatic retro picks."
+                (" Official honors, voting finishes and HoopsMatic retro picks." if RETRO_SHOWN.search("\n".join(body))
+                 else " Official honors and voting finishes.")
             self.page(path, f"{name} awards", desc, "\n".join(body), indexed=p["indexed"], credit=p["wiki"],
                       bbref=p.get("bbref", False))
 
@@ -2199,7 +2206,7 @@ class Site:
         for d, items in dec.items():
             body.append(f'<h2 class="bh">{d}</h2><ul class="chips">{"".join(items)}</ul>')
         self.page(path, f"Every NBA awards season, {a} to {b}",
-                  f"NBA award winners for every season from {a} to {b}, with voting and retro picks.", "\n".join(body))
+                  f"NBA award winners for every season from {a} to {b}, with voting finishes and stat lines.", "\n".join(body))
 
     def build_players_hub(self):
         path = "players/"
@@ -2216,7 +2223,7 @@ class Site:
         for letter in sorted(groups):
             body.append(f'<h2 class="bh" id="l-{letter}">{letter}</h2><ul class="names">{"".join(groups[letter])}</ul>')
         self.page(path, "NBA award winners A to Z",
-                  f"{len(keys)} NBA players with at least one official or retro award, A to Z, each with a page of awards by season.",
+                  f"{len(keys)} NBA award winners, A to Z, each with a page of awards by season.",
                   "\n".join(body))
 
     def build_grid(self):
@@ -2591,8 +2598,8 @@ class Site:
         body = [self.back(path), "<h1>How each award is picked</h1>", f'<p class="subtitle">{e(intro)}</p>',
                 f'<h2 class="bh">Data limits</h2>{rules}'] + items
         self.page(path, "How each award is picked",
-                  "How HoopsMatic picks every NBA award: official winners kept as is, Retro picks by Global Rating, "
-                  "which seasons each award covers and the limits of the data.", "\n".join(body))
+                  "How HoopsMatic picks every NBA award: official winners kept as is, Global Rating picks where the NBA "
+                  "gave none, which seasons each award covers and the limits of the data.", "\n".join(body))
 
     def build_main(self):
         path = ""
