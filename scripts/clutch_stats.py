@@ -6,10 +6,8 @@ from Ramiro Bentes' public NBA play-by-play (the same files scripts/pbp_stats.py
         data/clutch_lines.json and data/clutch_lines_report.json
 
 Clutch = the NBA's definition: the last five minutes of the fourth quarter or any overtime, with the score
-within five points. Game time comes from the running sum of secs_played (the time each event covers, the same
-column pbp_stats.py credits minutes from): elapsed >= 2,580 seconds is the last 5:00 of the fourth or overtime.
-The score is kept from the made shots and free throws; an event counts when the margin before it is five or
-less, and minutes count for the part of an event's time inside the window while the margin is five or less.
+within five points. An event counts when it happens in that window and the margin before it (margin_before)
+is five or less; minutes count for the part of each event's time (secs_played) inside the window.
 
 Lines use the stats.FIELDS order (gp, min, pts, reb, ast, stl, blk, fgm, fga, ftm, fta, tov), so build.py
 shows them like every other line. Keys: "cl:<se>#<player key>" (regular season) and "pcl:<se>#<player key>"
@@ -35,31 +33,32 @@ REPORT = ROOT / "data" / "clutch_lines_report.json"
 WINDOW = 2580          # 43:00 elapsed = 5:00 left in the fourth
 MARGIN = 5
 CSV_LIST = {"cl": "Clutch Player of the Year", "pcl": "Playoff Clutch Player"}
-COLS = [c for c in P.COLS if c != "game_date"]
-ORDER_COLS = ("number_event", "eventnum", "event_num", "evt")    # used to sort a game's events when present
 
 
 def clutch_games(path):
-    """{pid: totals dict} for one parquet file, plus a quality report."""
+    """{pid: totals dict} for one parquet file, plus a quality report.
+
+    Columns used: period, secs_game (game time elapsed at the event), margin_before (score margin before the
+    event), secs_played (time the event covers, ending at the event), shot_pts (points scored: a missed free
+    throw is 0), player1/2/3. Steals ride on the turnover row and blocks on the missed-shot row (player3, or
+    player2 in older seasons), so they are read from there."""
     import pyarrow.parquet as pq
-    names = pq.read_schema(path).names
-    order = next((c for c in ORDER_COLS if c in names), None)
-    t = pq.read_table(path, columns=COLS + ([order] if order else [])).to_pylist()
+    cols = ["game_id", "number_event", "msg_type", "period", "secs_game", "margin_before", "hs", "vs",
+            "secs_played", "description", "shot_pts", "player1_name", "player2_name", "player3_name",
+            "lineup_home", "lineup_away"]
+    t = pq.read_table(path, columns=cols).to_pylist()
     by = defaultdict(list)
     for i, ev in enumerate(t):
-        by[ev["game_id"]].append((ev.get(order) if order else None, i, ev))
+        by[ev["game_id"]].append((ev["number_event"], i, ev))
     per = defaultdict(lambda: dict(games=set(), secs=0.0, pts=0, reb=0, ast=0, stl=0, blk=0, fgm=0, fga=0,
                                    ftm=0, fta=0, tov=0))
-    games, bad_clock = 0, 0
+    games, no_margin, clutch_games_n = 0, 0, 0
     for gid, evs in by.items():
         if not gid.startswith(("002", "004")):
             continue
         games += 1
-        if order:
-            evs.sort(key=lambda x: (x[0] if x[0] is not None else 10 ** 9, x[1]))
-        home, away = evs[0][2]["team_home"], evs[0][2]["team_away"]
-        score = {home: 0, away: 0}
-        elapsed = 0.0
+        evs.sort(key=lambda x: (x[0] if x[0] is not None else 10 ** 9, x[1]))
+        prev_margin, any_clutch = 0, False
 
         def L(field, gid=gid):
             pid, _ = P._pid(field)
@@ -70,51 +69,64 @@ def clutch_games(path):
             return d
 
         for _, _, ev in evs:
+            per_ = int(ev["period"] or 0)
+            at = float(ev["secs_game"] or 0)
+            mb = ev["margin_before"]
+            if mb is None:
+                no_margin += 1
+                mb = prev_margin
+            if ev["hs"] is not None and ev["vs"] is not None:
+                prev_margin = ev["hs"] - ev["vs"]          # score after this event = margin before the next
+            if per_ < 4 or abs(mb) > MARGIN:
+                continue
+            if per_ == 4 and at < WINDOW:
+                continue
+            any_clutch = True
             secs = float(ev["secs_played"] or 0)
-            start, elapsed = elapsed, elapsed + secs
-            close = abs(score[home] - score[away]) <= MARGIN
-            if close and elapsed > WINDOW and secs > 0:
-                inside = elapsed - max(start, WINDOW)
+            inside = secs if per_ >= 5 else min(secs, at - WINDOW)
+            if inside > 0:
                 for side in ("lineup_home", "lineup_away"):
                     for pid, _ in P._lineup(ev[side]):
                         d = per[pid]
                         d["secs"] += inside
                         d["games"].add(gid)
-            m, desc, tm = ev["msg_type"], ev["description"] or "", ev["team_abb"]
-            pts = 0
-            if m == 1:
-                pts = int(ev["shot_pts"] or (3 if "3PT" in desc else 2))
-            elif m == 3 and not desc.startswith("MISS"):
-                pts = 1
-            if close and elapsed >= WINDOW:
-                if m in (1, 2):
-                    p = L(ev["player1_name"])
-                    if p:
-                        p["fga"] += 1
-                        if m == 1:
-                            p["fgm"] += 1
-                            p["pts"] += pts
-                            a = L(ev["player2_name"])
-                            if a:
-                                a["ast"] += 1
-                elif m == 3:
-                    p = L(ev["player1_name"])
-                    if p:
-                        p["fta"] += 1
-                        if pts:
-                            p["ftm"] += 1
-                            p["pts"] += 1
-                elif m in (4, 5, 92, 95):
-                    p = L(ev["player1_name"])
-                    if p:
-                        p[{4: "reb", 5: "tov", 92: "blk", 95: "stl"}[m]] += 1
-            if pts and tm in score:
-                score[tm] += pts
-        # a full game is 48:00 plus 5:00 per overtime; anything else means the clock sum is off
-        extra = elapsed - 2880
-        if extra < -2 or (extra > 2 and abs(extra - 300 * round(extra / 300)) > 2):
-            bad_clock += 1
-    return per, dict(games=games, bad_clock=bad_clock, order_column=order)
+            m, desc = int(ev["msg_type"] or 0), (ev["description"] or "").lower()
+            pts = int(ev["shot_pts"] or 0)
+            if m in (1, 2):
+                p = L(ev["player1_name"])
+                if p:
+                    p["fga"] += 1
+                    if m == 1:
+                        p["fgm"] += 1
+                        p["pts"] += pts
+                        a = L(ev["player2_name"])
+                        if a:
+                            a["ast"] += 1
+                if m == 2 and "block" in desc:
+                    b = L(ev["player3_name"]) or L(ev["player2_name"])
+                    if b:
+                        b["blk"] += 1
+            elif m == 3:
+                p = L(ev["player1_name"])
+                if p:
+                    p["fta"] += 1
+                    if pts:
+                        p["ftm"] += 1
+                        p["pts"] += pts
+            elif m == 4:
+                p = L(ev["player1_name"])
+                if p:
+                    p["reb"] += 1
+            elif m == 5:
+                p = L(ev["player1_name"])
+                if p:
+                    p["tov"] += 1
+                if "steal" in desc:
+                    st = L(ev["player3_name"]) or L(ev["player2_name"])
+                    if st:
+                        st["stl"] += 1
+        clutch_games_n += any_clutch
+    return per, dict(games=games, games_with_clutch_time=clutch_games_n, events_without_margin=no_margin)
 
 
 def totals(d):
