@@ -33,9 +33,6 @@ jobs:
       - name: Clutch lines, 1996-97 to 2025-26
         run: |
           pip install --quiet pyarrow
-          python scripts/clutch_stats.py probe cache/pbp 2019
-          python scripts/clutch_stats.py probe cache/pbp 2026
-          exit 0
           python scripts/clutch_stats.py cache/pbp 1997 2026
 
       - name: Commit if changed

@@ -53,6 +53,7 @@ def clutch_games(path):
     per = defaultdict(lambda: dict(games=set(), secs=0.0, pts=0, reb=0, ast=0, stl=0, blk=0, fgm=0, fga=0,
                                    ftm=0, fta=0, tov=0))
     games, no_margin, clutch_games_n = 0, 0, 0
+    blk_seen = stl_seen = 0          # does this file record blocks / steals at all (2017-18 to 2021-22: no blocks)
     for gid, evs in by.items():
         if not gid.startswith(("002", "004")):
             continue
@@ -77,6 +78,9 @@ def clutch_games(path):
                 mb = prev_margin
             if ev["hs"] is not None and ev["vs"] is not None:
                 prev_margin = ev["hs"] - ev["vs"]          # score after this event = margin before the next
+            m, desc = int(ev["msg_type"] or 0), (ev["description"] or "").lower()
+            blk_seen += (m == 2 and "block" in desc) or m == 92
+            stl_seen += (m == 5 and "steal" in desc) or m == 95
             if per_ < 4 or abs(mb) > MARGIN:
                 continue
             if per_ == 4 and at < WINDOW:
@@ -90,7 +94,6 @@ def clutch_games(path):
                         d = per[pid]
                         d["secs"] += inside
                         d["games"].add(gid)
-            m, desc = int(ev["msg_type"] or 0), (ev["description"] or "").lower()
             pts = int(ev["shot_pts"] or 0)
             if m in (1, 2):
                 p = L(ev["player1_name"])
@@ -125,8 +128,18 @@ def clutch_games(path):
                     st = L(ev["player3_name"]) or L(ev["player2_name"])
                     if st:
                         st["stl"] += 1
+            elif m == 95:                                   # 2025-26 on: the steal is its own event
+                st = L(ev["player1_name"])
+                if st:
+                    st["stl"] += 1
+            # m == 92 (2025-26 block event) is skipped: the blocked shot (m == 2) already names the blocker
         clutch_games_n += any_clutch
-    return per, dict(games=games, games_with_clutch_time=clutch_games_n, events_without_margin=no_margin)
+    if not blk_seen or not stl_seen:                   # not recorded in this file: unknown, never 0
+        for d in per.values():
+            d["blk"] = d["blk"] if blk_seen else None
+            d["stl"] = d["stl"] if stl_seen else None
+    return per, dict(games=games, games_with_clutch_time=clutch_games_n, events_without_margin=no_margin,
+                     blocks_recorded=blk_seen > 0, steals_recorded=stl_seen > 0)
 
 
 def totals(d):
