@@ -37,21 +37,25 @@ FIRST_LABEL, LAST_LABEL = "1946-47", "2026-27"
 PAGES = {}        # path ("" or "mvp/") -> html
 INDEXED = []      # paths in the sitemap, in order
 
-# All-Finals Team: no longer a public award. The model keeps building it, and its place 1 still
-# feeds the retro Finals MVP 1951-52 to 1967-68 (model.py reads the list directly), but no page,
+# All-Finals Team: no longer a public award. The model keeps building it (its place 1 was the retro
+# Finals MVP 1951-52 to 1967-68, now cut by RETRO_CUTOFF), but no page,
 # count or link shows it. Its old URL is a noindex stub pointing at Finals MVP.
 HIDDEN = {"all-finals-team"}
 AW = [a for a in M.AWARDS if a["slug"] not in HIDDEN]
 HIDDEN_TO = {"all-finals-team": ("Finals MVP", "finals-mvp/", "")}
 
-# Retro picks start later on some awards: no retro pick before this season (end year; 1974 = 1973-74).
-# Official NBA winners are never touched, and every award not listed keeps its full retro range
-# (retro Finals MVP 1951-52 to 1967-68 stays). Applied once, to the model's entries, in Site.__init__,
-# so every page, count, leaderboard and JSON file follows it.
-RETRO_FROM = {s: 1974 for s in (
+# Retro picks start in 1973-74 (end year 1974), the first season blocks and steals were tracked: no retro
+# pick before it on ANY award (December 10, 2026; before that only the ten awards in RETRO_FROM_2026_12_02).
+# Official NBA winners are never touched. Alberto's CSV is not edited: the cut is applied once, to the
+# model's entries, in Site.__init__, so every page, count, leaderboard and JSON file follows it.
+RETRO_CUTOFF = 1974
+# The first, narrower cutoff (December 2, 2026). Players it removed keep their noindex stub to players/;
+# players removed by the wider rule get a stub to the section root and a 301 from the Worker.
+RETRO_FROM_2026_12_02 = (
     "conference-finals-mvp", "all-nba-3rd-team", "most-improved-player", "player-of-the-week",
     "player-of-the-month", "playoff-mvp", "all-playoff-1st-team", "all-playoff-2nd-team",
-    "all-playoff-3rd-team", "playoff-rookie-of-the-year")}
+    "all-playoff-3rd-team", "playoff-rookie-of-the-year")
+RETRO_FROM = {a["slug"]: RETRO_CUTOFF for a in M.AWARDS if a["slug"] not in HIDDEN}
 
 # Team selections shown as one page per family, 1st / 2nd / 3rd sections per season.
 FAMILIES = [
@@ -244,8 +248,6 @@ def team_abbr(name, se):
 # "How each award is picked" (how-it-works/): plain words for what decides each Retro pick, from the
 # RANKED_ON and NOTE columns of the retro file. No formulas.
 HOW_DECIDES = {
-    "finals-mvp": "Before 1968-69, the No. 1 player of the All-Finals ranking: the most total Global Rating in the "
-                  "Finals games only.",
     "conference-finals-mvp": "The most total Global Rating in that conference final, counting only the games of that "
                              "series.",
     "playoff-mvp": "The most total Global Rating over the whole postseason, so playing well in more games counts.",
@@ -278,7 +280,6 @@ HOW_DECIDES = {
     "defensive-player-of-the-month": "The best defensive score that month, in each conference.",
 }
 HOW_LIMITS = {
-    "finals-mvp": "Retro Finals MVP covers 1951-52 to 1967-68 only, from the All-Finals ranking.",
     "conference-finals-mvp": "Retro picks start in 1973-74.",
     "playoff-mvp": "Retro picks start in 1973-74.",
     "all-playoff-team": "Retro picks start in 1973-74.",
@@ -306,6 +307,7 @@ STRIP_POINTS = (
     "and playoff clutch, defense, rookie, sixth man and hustle awards.",
     "Retro winners are chosen by Global Rating, an all-in-one player rating built from box scores (clutch from "
     "play-by-play), made by Alberto de Roa.",
+    "Retro picks start in 1973-74, when blocks and steals were first tracked.",
 )
 TM_KINDS = ("indiv", "series")        # the time machine: one row per individual award
 TM_NONE = "No individual awards this season. Team selections are on the full season page."
@@ -1264,8 +1266,8 @@ class Site:
                 nav.append(f'<a class="btn" href="{rel(path, f"seasons/{n}/")}" rel="next">{n} →</a>')
             body = [self.back(path), f'<h1>{lab} NBA awards</h1>']
             intro = f"Every NBA award for the {lab} season: playoff awards, regular-season awards, team selections and weekly and monthly honors."
-            if se < M.RETRO_START:
-                intro += " Retro awards start in 1951-52."
+            if se < RETRO_CUTOFF:
+                intro += " Retro awards start in 1973-74."
             body.append(f'<p class="subtitle">{e(intro)}</p>')
             body.append(f'<nav class="pager" aria-label="Seasons">{"".join(nav)}</nav>')
             jumps = "".join(f'<li><a class="chip" href="#{k}">{e(h)}</a></li>' for k, h in self.SECTIONS if secs.get(k))
@@ -1278,7 +1280,8 @@ class Site:
             if not secs:
                 body.append('<p class="empty">No awards on record for this season yet.</p>')
             desc = (f"{lab} NBA awards: " + "; ".join(heads) + ". " if heads else f"{lab} NBA awards. ") + \
-                "All winners with stat lines, voting finishes and retro picks."
+                ("All winners with stat lines and voting finishes." if se < RETRO_CUTOFF else
+                 "All winners with stat lines, voting finishes and retro picks.")
             self.page(path, f"{lab} NBA awards", desc, "\n".join(body), credit=credit, bbref=bbref)
 
     def season_leaders(self, se, path):
@@ -2010,12 +2013,20 @@ class Site:
 
     def build_gone_players(self):
         """Players whose only listing was a hidden award (All-Finals Team) or a retro pick dropped by
-        RETRO_FROM no longer get a page; their old URL becomes a noindex stub pointing at the A to Z list."""
-        self.gone_players = []
-        for key in sorted({k for c in self.cut.values() for k in c["keys"]} - set(self.P),
-                          key=lambda k: self.slug[k]):
-            self.stub(self.ppath(key), f"{self.m.names[key]} awards", "NBA award winners A to Z", "players/", "")
-            self.gone_players.append(self.slug[key])
+        RETRO_FROM no longer get a page. Those dropped by the first cutoff (RETRO_FROM_2026_12_02) keep their
+        noindex stub to the A to Z list; those dropped by the wider 1973-74 rule get a noindex stub to the
+        section root, and the hoopsmatic.com Worker 301s their URL there (gone_players_301, listed in
+        data/build_report.json as retro_cutoff_player_redirects)."""
+        self.gone_players, self.gone_players_301 = [], []
+        first = {k for s in RETRO_FROM_2026_12_02 for k in self.cut.get(s, {}).get("keys", ())}
+        later = {k for s, c in self.cut.items() if s not in RETRO_FROM_2026_12_02 for k in c["keys"]}
+        for key in sorted((first | later) - set(self.P), key=lambda k: self.slug[k]):
+            if key in later:
+                self.stub(self.ppath(key), f"{self.m.names[key]} awards", "NBA awards", "", "")
+                self.gone_players_301.append(self.slug[key])
+            else:
+                self.stub(self.ppath(key), f"{self.m.names[key]} awards", "NBA award winners A to Z", "players/", "")
+                self.gone_players.append(self.slug[key])
         taken = {self.slug[k] for k in self.P}
         for by in self.hidden.values():
             for ent in by.values():
@@ -2575,10 +2586,8 @@ class Site:
                  "(clutch from play-by-play), made by Alberto de Roa.")
         rules = ("<ul class=\"howr\"><li>Clutch numbers start in 1996-97, when play-by-play starts.</li>"
                  "<li>Playoff defensive awards start in 2015-16; regular-season retro defense starts in 2016-17.</li>"
-                 "<li>Retro picks start in 1973-74 for Conference Finals MVP, All-NBA 3rd Team, Most Improved Player, "
-                 "Player of the Week, Player of the Month, Playoff MVP, the All-Playoff Teams and Playoff Rookie of the Year.</li>"
-                 "<li>Retro Finals MVP covers 1951-52 to 1967-68, from the All-Finals ranking.</li>"
-                 "<li>1946-47 to 1950-51: official awards only.</li></ul>")
+                 "<li>Retro picks start in 1973-74, when blocks and steals were first tracked, on every award.</li>"
+                 "<li>1946-47 to 1972-73: official awards only.</li></ul>")
         body = [self.back(path), "<h1>How each award is picked</h1>", f'<p class="subtitle">{e(intro)}</p>',
                 f'<h2 class="bh">Data limits</h2>{rules}'] + items
         self.page(path, "How each award is picked",
@@ -2821,6 +2830,7 @@ def write_report(site):
         "retro_cutoff": {slug: dict(retro_from=M.season_label(RETRO_FROM[slug]), seasons_removed=c["seasons"],
                                     winning_picks_removed=c["picks"]) for slug, c in site.cut.items()},
         "retro_cutoff_player_stubs": getattr(site, "gone_players", []),
+        "retro_cutoff_player_redirects": getattr(site, "gone_players_301", []),
     }
     (ROOT / "data" / "build_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
                                                      encoding="utf-8")
