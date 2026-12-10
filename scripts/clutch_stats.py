@@ -208,5 +208,29 @@ def main():
     print(json.dumps(summary))
 
 
+
+
+def probe(cache, se):
+    """Print what the free throw, steal and block events look like (debugging only)."""
+    import pyarrow.parquet as pq
+    from collections import Counter
+    f = cache / f"pbp_regular_{se}.parquet"
+    if not f.exists():
+        P.fetch(cache, se)
+    print("schema:", pq.read_schema(f).names)
+    t = pq.read_table(f).to_pylist()
+    print("msg_type counts:", sorted(Counter(r["msg_type"] for r in t).items()))
+    shown = Counter()
+    for r in t:
+        m = r["msg_type"]
+        if m in (3, 2, 5, 92, 95, 6) and shown[m] < 6 and (m != 3 or shown[m] < 3 or "MISS" in str(r).upper()):
+            shown[m] += 1
+            print("ROW", m, json.dumps({k: (v if isinstance(v, (int, float, str, type(None))) else str(v))
+                                         for k, v in r.items()}, ensure_ascii=False)[:1200])
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "probe":
+        probe(Path(sys.argv[2]), int(sys.argv[3]))
+    else:
+        main()
