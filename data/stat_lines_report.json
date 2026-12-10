@@ -1,9 +1,9 @@
 {
- "lines": 9196,
- "requests": 9300,
+ "lines": 9142,
+ "requests": 9546,
  "unmatched_by_season": {},
  "play_by_play_unmatched_names": {},
  "play_by_play_team_mismatches": {},
  "series_not_found": {},
- "built": "2026-12-08"
+ "built": "2026-12-10"
 }
