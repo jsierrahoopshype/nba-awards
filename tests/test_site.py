@@ -54,10 +54,11 @@ class TestDoneChecks(unittest.TestCase):
         self.assertGreaterEqual(len(names), 5)
         self.assertNotIn("tag retro", sec)
 
-    def test_1960_61_finals_mvp_retro(self):
-        sec = award_section("seasons/1960-61/", "Finals MVP")
-        self.assertIn('<p class="asub">Retro pick', sec)      # Retro in text, in the award subtitle
-        self.assertEqual(len(re.findall(r'<li class="r', sec)), 5)
+    def test_1960_61_no_finals_mvp(self):
+        # no retro pick before 1973-74 on any award (December 10, 2026): the retro Finals MVP is gone
+        s = page("seasons/1960-61/")
+        self.assertNotIn(">Finals MVP</a></h3>", s)
+        self.assertNotIn("tag retro", s)
 
     def test_1975_76_sixth_man_retro(self):
         self.assertIn('<p class="asub">Retro pick', award_section("seasons/1975-76/", "Sixth Man of the Year"))
@@ -69,7 +70,7 @@ class TestDoneChecks(unittest.TestCase):
     def test_1948_49_no_retro(self):
         s = page("seasons/1948-49/")
         self.assertNotIn("tag retro", s)
-        self.assertIn("Retro awards start in 1951-52.", s)
+        self.assertIn("Retro awards start in 1973-74.", s)
 
     def test_weekly(self):
         self.assertIn("tag retro", award_section("seasons/1990-91/", "Player of the Week"))
@@ -478,7 +479,6 @@ class TestMoved(unittest.TestCase):
         self.assertIn(f'<link rel="canonical" href="{SITE}finals-mvp/">', s)
         bad = [str(f.relative_to(DOCS)) for f in DOCS.rglob("*") if f.is_file() and f.suffix in (".html", ".json", ".xml")
                and f.relative_to(DOCS).as_posix() != "all-finals-team/index.html"
-               # how-it-works/ explains retro Finals MVP 1951-52 to 1967-68 "from the All-Finals ranking" (asked for)
                and ("All-Finals" in f.read_text(encoding="utf-8").replace("All-Finals ranking", "")
                     or "all-finals-team" in f.read_text(encoding="utf-8"))]
         self.assertEqual(bad, [])
@@ -537,8 +537,10 @@ class TestLeaderboardRules(unittest.TestCase):
         self.assertEqual(lb_rows("playoff-mvp/")[0][1], "10")
         self.assertIn("LeBron James", leaderboard("playoff-mvp/")[:3000])
         self.assertIn('class="sb">1st</button>', leaderboard("all-playoff-team/"))
-        for a in ("conference-finals-mvp", "all-nba-team", "finals-mvp"):
+        for a in ("conference-finals-mvp", "all-nba-team"):
             self.assertIn(">Official<", leaderboard(a + "/"), a)
+        # Finals MVP lost its only retro picks (1951-52 to 1967-68) to the 1973-74 rule: Wins only
+        self.assertEqual(re.findall(r'class="sb"[^>]*>([^<]+)<', leaderboard("finals-mvp/")), ["#", "Player", "Wins"])
         # MVP has no retro pick in any season: Wins only (TestRetroCutoff covers the rule)
         self.assertIn('class="sb">Wins</button>', leaderboard("mvp/"))
 
@@ -644,18 +646,20 @@ class TestRetroCutoff(unittest.TestCase):
         s = page("seasons/1964-65/")
         for t in ("MVP", "Rookie of the Year", "All-NBA Team", "All-Star"):
             self.assertIn(f">{t}</a></h3>", s)
-        self.assertIn(">Finals MVP</a></h3>", s)                 # retro Finals MVP 1951-52 to 1967-68 stays
+        self.assertNotIn(">Finals MVP</a></h3>", s)              # retro Finals MVP 1951-52 to 1967-68 is gone
         for t in ("Playoff MVP", "Conference Finals MVP", "Most Improved Player", "All-Playoff Team"):
             self.assertNotIn(f">{t}</a></h3>", s)
         self.assertNotRegex(s, r'<h2 class="bh"[^>]*>[^<]*</h2>\s*(?:<h2|</main>)')   # no empty section heading
 
-    def test_retro_finals_mvp_before_1968_69(self):
+    def test_finals_mvp_official_only_before_1973_74(self):
         s = page("finals-mvp/")
-        for y in range(1952, 1969):
-            lab = f"{y - 1}-{str(y)[2:]}"
-            blk = s.split(f'id="s-{lab}">')[1].split("</section>")[0]
-            self.assertIn('<p class="asub">Retro pick', blk, lab)
-            self.assertIn('<span class="wl">Winner</span> · <span class="rt">Retro</span>', blk, lab)
+        labs = re.findall(r'<section class="award season-card" id="s-(\d{4}-\d{2})">(.*?)</section>', s, re.S)
+        self.assertEqual(min(l for l, _ in labs), "1968-69")
+        for lab, blk in labs:
+            if early(lab):
+                self.assertNotIn('class="rt"', blk, lab)
+                self.assertNotIn("Retro pick", blk, lab)
+                self.assertIn("Official", blk, lab)
 
     def test_playoff_mvp_from_1973_74(self):
         s = page("playoff-mvp/")
@@ -673,6 +677,52 @@ class TestRetroCutoff(unittest.TestCase):
             self.assertTrue(is_stub(s), sl)
             self.assertIn('content="0; url=../../players/"', s, sl)
             self.assertNotIn(f"<loc>{SITE}players/{sl}/</loc>", sm)
+
+
+class TestRetroFrom1973(unittest.TestCase):
+    """December 10, 2026: no retro pick before 1973-74 on ANY award, applied in the build (the CSV is untouched)."""
+    MARK = re.compile(r'class="tag retro"|class="rt"|class="wsrc retro"|\(retro\)|class="asub">Retro pick')
+
+    def test_no_early_retro_anywhere(self):
+        """Every retro marker in the built site: the nearest season label before it is 1973-74 or later,
+        and season pages 1946-47 to 1972-73 carry no retro marker at all."""
+        bad = []
+        for f in DOCS.rglob("*.html"):
+            s = f.read_text(encoding="utf-8")
+            rel = f.relative_to(DOCS).as_posix()
+            m = re.match(r"seasons/(\d{4}-\d{2})/index\.html$", rel)
+            if m and early(m.group(1)):
+                if self.MARK.search(s):
+                    bad.append(rel)
+                continue
+            for mk in self.MARK.finditer(s):
+                labs = re.findall(r"(?<!\d)(1[89]\d\d|20\d\d)-\d\d(?!\d)", s[max(0, mk.start() - 400):mk.start()])
+                if labs and int(labs[-1]) + 1 < 1974:
+                    bad.append((rel, labs[-1]))
+        self.assertEqual(bad, [])
+        sj = json.loads((DOCS / "assets" / "seasons.json").read_text(encoding="utf-8"))
+        self.assertEqual([lab for lab, aws in sj["seasons"] if early(lab) for a in aws if a[3]], [])
+
+    def test_wilt_chamberlain(self):
+        s = page("players/wilt-chamberlain/")
+        self.assertNotIn('class="rt"', s)
+        self.assertNotIn("tag retro", s)
+        self.assertNotIn("once Retro picks count", s)
+        self.assertIn('finals-mvp/#s-1971-72', s)
+        for lab in ("1963-64", "1966-67"):
+            self.assertNotIn(f'finals-mvp/#s-{lab}', s)
+
+    def test_redirected_players(self):
+        rep = json.loads((ROOT / "data" / "build_report.json").read_text(encoding="utf-8"))
+        sm = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("kc-jones", rep["retro_cutoff_player_redirects"])
+        for sl in rep["retro_cutoff_player_redirects"]:
+            s = page(f"players/{sl}/")
+            self.assertTrue(is_stub(s), sl)
+            self.assertIn('content="0; url=../../"', s, sl)
+            self.assertIn(f'<link rel="canonical" href="{SITE}">', s, sl)
+            self.assertNotIn(f"<loc>{SITE}players/{sl}/</loc>", sm)
+            self.assertNotIn(f"players/{sl}/", page(""))
 
 
 class TestHeadToHeadLook(unittest.TestCase):
@@ -808,7 +858,8 @@ class TestFrontPageFollowUp(unittest.TestCase):
         self.assertTrue(all(x > 0 for x in order), order)
         self.assertEqual(order, sorted(order))
         strip = s[s.find('id="how-h"'):s.find("</section>", s.find('id="how-h"'))]
-        self.assertEqual(len(re.findall(r"<li>", strip)), 3)
+        self.assertEqual(len(re.findall(r"<li>", strip)), 4)
+        self.assertIn("Retro picks start in 1973-74, when blocks and steals were first tracked.", text(strip))
         self.assertIn("Every official NBA winner is kept as is.", text(strip))
         self.assertIn("Alberto de Roa", text(strip))
         self.assertIn('<a href="how-it-works/">How each award is picked</a>', strip)
@@ -826,7 +877,8 @@ class TestFrontPageFollowUp(unittest.TestCase):
         for slug in AWARD_PAGES:
             self.assertIn(f'id="h-{slug}"', s, slug)
         t = text(s)
-        for phrase in ("1996-97", "2015-16", "2016-17", "1973-74", "1951-52 to 1967-68"):
+        for phrase in ("1996-97", "2015-16", "2016-17", "1973-74", "when blocks and steals were first tracked",
+                       "1946-47 to 1972-73: official awards only"):
             self.assertIn(phrase, t)
         self.assertIn("Alberto de Roa's clutch rating, built from play-by-play of close games late in the fourth quarter and overtime", t)
         self.assertIn("when the NBA only named two teams", t)

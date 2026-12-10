@@ -59,7 +59,7 @@ Real always wins; retro only fills gaps, and is tagged "Retro".
 
 - Individual awards: real winner(s) + the next four by RNK (ties at the cut kept). No vote data = winner only.
 - Retro individual awards show places 1-5 with the winner marked; retro team awards show the five.
-- All-NBA 3rd Team 1951-52 to 1987-88 from the verified file. Finals MVP 1951-52 to 1967-68 = All-Finals Team No. 1 (2-5 shown).
+- All-NBA 3rd Team from the verified file (1951-52 to 1987-88; shown from 1973-74, see the cutoff below). The file's Finals MVP 1951-52 to 1967-68 (All-Finals Team No. 1) is cut by the same rule.
   The All-Finals Team itself is not a public award: no page, counts or listings (`HIDDEN` in build.py); `all-finals-team/` is a noindex stub to Finals MVP.
 - Conference Finals MVP 1951-52 to 2020-21 from every series list ("Division Finals MVP" before 1970-71); real East/West Finals MVP from 2021-22.
 - Most Improved 1952-53 to 1984-85, Sixth Man 1974-75 to 1981-82, Clutch 1996-97 to 2021-22, Hustle 2015-16,
@@ -69,12 +69,14 @@ Real always wins; retro only fills gaps, and is tagged "Retro".
 - Retro-only awards (all seasons in the file): Playoff MVP, All-Playoff 1st/2nd/3rd, Playoff Rookie of the Year,
   Playoff Sixth Man, Playoff Clutch Player, Playoff Defensive Player, All-Playoff Defensive 1st/2nd/3rd, Playoff Hustle Award,
   All-Defensive 3rd Team ("real teams kept", 2016-17 to 2025-26).
-- 1946-47 to 1950-51: real awards only.
-- Retro cutoff (`RETRO_FROM` in build.py, applied once to the model before any page is built): no retro pick before
-  1973-74 on Conference Finals MVP (Division Finals included), All-NBA 3rd Team, Most Improved Player, Player of the
-  Week, Player of the Month, Playoff MVP, All-Playoff 1st/2nd/3rd Teams and Playoff Rookie of the Year. Official NBA
-  winners are never removed; every other award keeps its full retro range. Player pages left with no listing become
-  noindex stubs to `players/` (listed in `data/build_report.json`, `retro_cutoff_player_stubs`).
+- Retro cutoff (`RETRO_CUTOFF` in build.py, applied once to the model before any page is built): no retro pick on
+  ANY award before 1973-74, the first season blocks and steals were tracked (December 10, 2026; it widened the
+  December 2 cutoff, `RETRO_FROM_2026_12_02`, from ten awards to all). Alberto's CSV is not edited; the filter is in
+  the build. Official NBA winners are never removed, so 1946-47 to 1972-73 show official awards only, and the retro
+  Finals MVP 1951-52 to 1967-68 (All-Finals ranking) is gone. Player pages left with no listing become noindex stubs:
+  those from the December 2 cutoff point at `players/` (`retro_cutoff_player_stubs` in `data/build_report.json`);
+  those from the 1973-74 rule point at the section root, and the hoopsmatic.com Worker 301s their URL to `/awards/`
+  (`retro_cutoff_player_redirects`; the Worker keeps its own copy of that list, `AWARDS_GONE_PLAYERS`).
 
 ## Pages
 

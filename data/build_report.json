@@ -3,7 +3,7 @@
   "award": 26,
   "season": 81,
   "player_indexed": 944,
-  "player_noindex": 282,
+  "player_noindex": 276,
   "team": 44,
   "hubs": 6,
   "sitemap_urls": 1102
@@ -223,30 +223,15 @@
  "team_order_no_height": [],
  "team_unverified_hidden": 3,
  "retro_cutoff": {
+  "finals-mvp": {
+   "retro_from": "1973-74",
+   "seasons_removed": 17,
+   "winning_picks_removed": 17
+  },
   "conference-finals-mvp": {
    "retro_from": "1973-74",
    "seasons_removed": 22,
    "winning_picks_removed": 44
-  },
-  "all-nba-3rd-team": {
-   "retro_from": "1973-74",
-   "seasons_removed": 22,
-   "winning_picks_removed": 110
-  },
-  "most-improved-player": {
-   "retro_from": "1973-74",
-   "seasons_removed": 21,
-   "winning_picks_removed": 21
-  },
-  "player-of-the-week": {
-   "retro_from": "1973-74",
-   "seasons_removed": 0,
-   "winning_picks_removed": 0
-  },
-  "player-of-the-month": {
-   "retro_from": "1973-74",
-   "seasons_removed": 0,
-   "winning_picks_removed": 0
   },
   "playoff-mvp": {
    "retro_from": "1973-74",
@@ -272,6 +257,146 @@
    "retro_from": "1973-74",
    "seasons_removed": 22,
    "winning_picks_removed": 22
+  },
+  "playoff-sixth-man": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "playoff-clutch-player": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "playoff-defensive-player": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-playoff-defensive-1st-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-playoff-defensive-2nd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-playoff-defensive-3rd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "playoff-hustle-award": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "mvp": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "rookie-of-the-year": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "defensive-player-of-the-year": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "sixth-man-of-the-year": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "most-improved-player": {
+   "retro_from": "1973-74",
+   "seasons_removed": 21,
+   "winning_picks_removed": 21
+  },
+  "clutch-player-of-the-year": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "hustle-award": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-nba-1st-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-nba-2nd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-nba-3rd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 22,
+   "winning_picks_removed": 110
+  },
+  "all-defensive-1st-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-defensive-2nd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-defensive-3rd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-rookie-1st-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-rookie-2nd-team": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-star": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-star-mvp": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "player-of-the-week": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "player-of-the-month": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "defensive-player-of-the-month": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "rookie-of-the-month": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
   }
  },
  "retro_cutoff_player_stubs": [
@@ -354,5 +479,13 @@
   "wayne-hightower",
   "willie-jones",
   "win-wilfong"
+ ],
+ "retro_cutoff_player_redirects": [
+  "connie-simmons",
+  "ernie-vandeweghe",
+  "frank-ramsey",
+  "kc-jones",
+  "pep-saul",
+  "wally-osterkorn"
  ]
 }
