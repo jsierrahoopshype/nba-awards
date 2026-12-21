@@ -152,7 +152,9 @@ SHORT = {
     "all-nba-2nd-team": "All-NBA 2nd", "all-nba-3rd-team": "All-NBA 3rd", "all-defensive-1st-team": "All-Def. 1st",
     "all-defensive-2nd-team": "All-Def. 2nd", "all-defensive-3rd-team": "All-Def. 3rd",
     "all-rookie-1st-team": "All-Rookie 1st", "all-rookie-2nd-team": "All-Rookie 2nd", "all-star": "All-Star",
-    "all-star-mvp": "All-Star MVP", "player-of-the-week": "Player of the Week",
+    "all-star-mvp": "All-Star MVP", "nba-cup-mvp": "NBA Cup MVP",
+    "all-tournament-cup-team": "All-Tournament Cup Team",
+    "player-of-the-week": "Player of the Week",
     "player-of-the-month": "Player of the Month", "defensive-player-of-the-month": "Def. Player of the Month",
     "rookie-of-the-month": "Rookie of the Month",
 }
@@ -167,6 +169,7 @@ CHIP_ORDER = (
     ("sixth-man-of-the-year", "Sixth Man"), ("most-improved-player", "MIP"), ("clutch-player-of-the-year", "Clutch"),
     ("hustle-award", "Hustle"), ("all-nba-team", "All-NBA"), ("all-defensive-team", "All-Defensive"),
     ("all-rookie-team", "All-Rookie"), ("all-star", "All-Star"), ("all-star-mvp", "All-Star MVP"),
+    ("nba-cup-mvp", "NBA Cup MVP"), ("all-tournament-cup-team", "All-Tournament Cup Team"),
     ("player-of-the-week", "Player of the Week"), ("player-of-the-month", "Player of the Month"),
     ("rookie-of-the-month", "Rookie of the Month"), ("defensive-player-of-the-month", "Defensive Player of the Month"),
 )
@@ -2473,10 +2476,14 @@ class Site:
         return "".join(lis)
 
     def tm_seasons(self):
-        """Every season from the first (1946-47) to the latest with an individual award, oldest first.
+        """Every season from the first (1946-47) to the latest with a core individual award, oldest first.
+        The NBA Cup MVP is left out of this cutoff so a mid-season Cup-only season (e.g. a 2026-27 with
+        only the Cup awarded so far) does not become the home-page default; it still shows in the rows of
+        any in-range season that has it, and on its own award and season pages.
         Seasons before the first individual award show a one-line note instead of rows."""
         have = [se for se in self.seasons
-                if any(self.m.entries[p["slug"]].get(se) for p in self.apages if not p["members"] and p["kind"] in TM_KINDS)]
+                if any(self.m.entries[p["slug"]].get(se) for p in self.apages
+                       if not p["members"] and p["kind"] in TM_KINDS and p["slug"] != "nba-cup-mvp")]
         return [se for se in self.seasons if se <= have[-1]]
 
     def tm_rows(self, se):

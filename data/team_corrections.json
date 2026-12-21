@@ -14889,6 +14889,34 @@
 "shown": "Philadelphia 76ers"
 },
 {
+"player": "Anthony Davis",
+"season": "2023-24",
+"award": "All-Tournament Cup Team",
+"awards_json": "New Orleans Pelicans",
+"shown": "Los Angeles Lakers"
+},
+{
+"player": "Kevin Durant",
+"season": "2023-24",
+"award": "All-Tournament Cup Team",
+"awards_json": "Oklahoma City Thunder",
+"shown": "Phoenix Suns"
+},
+{
+"player": "LeBron James",
+"season": "2023-24",
+"award": "All-Tournament Cup Team",
+"awards_json": "Cleveland Cavaliers",
+"shown": "Los Angeles Lakers"
+},
+{
+"player": "Tyrese Haliburton",
+"season": "2023-24",
+"award": "All-Tournament Cup Team",
+"awards_json": "New York Knicks",
+"shown": "Indiana Pacers"
+},
+{
 "player": "Rudy Gobert",
 "season": "2023-24",
 "award": "Defensive Player of the Year",
@@ -14901,6 +14929,13 @@
 "award": "Most Improved Player",
 "awards_json": "Miami Heat",
 "shown": "Philadelphia 76ers"
+},
+{
+"player": "LeBron James",
+"season": "2023-24",
+"award": "NBA Cup MVP",
+"awards_json": "Miami Heat",
+"shown": "Los Angeles Lakers"
 },
 {
 "player": "Victor Wembanyama",

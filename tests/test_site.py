@@ -323,7 +323,8 @@ AWARD_PAGES = ["finals-mvp", "conference-finals-mvp", "playoff-mvp", "all-playof
                "playoff-sixth-man", "playoff-clutch-player", "playoff-defensive-player", "all-playoff-defensive-team",
                "playoff-hustle-award", "mvp", "rookie-of-the-year", "defensive-player-of-the-year", "sixth-man-of-the-year",
                "most-improved-player", "clutch-player-of-the-year", "hustle-award", "all-nba-team", "all-defensive-team",
-               "all-rookie-team", "all-star", "all-star-mvp", "player-of-the-week", "player-of-the-month",
+               "all-rookie-team", "all-star", "all-star-mvp", "nba-cup-mvp", "all-tournament-cup-team",
+               "player-of-the-week", "player-of-the-month",
                "defensive-player-of-the-month", "rookie-of-the-month"]
 FAMILY_STUBS = {
     "all-nba-1st-team": ("all-nba-team", "first-team"), "all-nba-2nd-team": ("all-nba-team", "second-team"),
@@ -1210,6 +1211,7 @@ class TestCompactFollowUp(unittest.TestCase):
         want = {
             "luka-doncic": ["Conf. Finals MVP 1", "Playoff MVP 1 (Retro)", "All-Playoff 2 (Retro)", "Playoff DPOY 1 (Retro)",
                             "All-Playoff Def. 1 (Retro)", "ROY 1", "All-NBA 6", "All-Rookie 1", "All-Star 6",
+                            "All-Tournament Cup Team 1",
                             "Player of the Week 19", "Player of the Month 7", "Rookie of the Month 5"],
             # Rookie of the Month 3: three official 1984-85 awards in the source (undated), kept as the data says
             "michael-jordan": ["Finals MVP 6", "Conf. Finals MVP 8 (Retro)", "Playoff MVP 8 (Retro)", "All-Playoff 10 (Retro)",
@@ -1221,7 +1223,8 @@ class TestCompactFollowUp(unittest.TestCase):
                 "Playoff DPOY": "playoff-defensive-player", "All-Playoff Def.": "all-playoff-defensive-team",
                 "ROY": "rookie-of-the-year", "All-NBA": "all-nba-team", "All-Rookie": "all-rookie-team", "All-Star": "all-star",
                 "Player of the Week": "player-of-the-week", "Player of the Month": "player-of-the-month",
-                "Rookie of the Month": "rookie-of-the-month", "Finals MVP": "finals-mvp", "Playoff Clutch": "playoff-clutch-player",
+                "Rookie of the Month": "rookie-of-the-month", "All-Tournament Cup Team": "all-tournament-cup-team",
+                "Finals MVP": "finals-mvp", "Playoff Clutch": "playoff-clutch-player",
                 "MVP": "mvp", "DPOY": "defensive-player-of-the-year", "Clutch": "clutch-player-of-the-year",
                 "All-Defensive": "all-defensive-team", "All-Star MVP": "all-star-mvp"}
         for p, chips in want.items():

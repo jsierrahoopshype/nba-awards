@@ -83,6 +83,8 @@ award("all-rookie-1st-team", "All-Rookie 1st Team", R, "team", real="All-Rookie 
 award("all-rookie-2nd-team", "All-Rookie 2nd Team", R, "team", real="All-Rookie Second Team")
 award("all-star", "All-Star", R, "allstar", real="All-Star")
 award("all-star-mvp", "All-Star MVP", R, "indiv", real="All-Star MVP")
+award("nba-cup-mvp", "NBA Cup MVP", R, "indiv", real="NBA Cup MVP")
+award("all-tournament-cup-team", "All-Tournament Cup Team", R, "team", real="All-Tournament Cup Team")
 award("player-of-the-week", "Player of the Week", R, "periodic", real="Player of the Week",
       wiki="week", csv="Player of the Week", modern="week")
 award("player-of-the-month", "Player of the Month", R, "periodic", real="Player of the Month",
