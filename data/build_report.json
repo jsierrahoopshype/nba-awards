@@ -1,12 +1,12 @@
 {
  "pages": {
-  "award": 26,
+  "award": 28,
   "season": 81,
   "player_indexed": 944,
   "player_noindex": 276,
   "team": 44,
   "hubs": 6,
-  "sitemap_urls": 1102
+  "sitemap_urls": 1104
  },
  "names": {
   "distinct_players": 1308,
@@ -218,7 +218,7 @@
   }
  },
  "notes": [],
- "team_corrections_count": 2133,
+ "team_corrections_count": 2138,
  "team_order_no_position": [],
  "team_order_no_height": [],
  "team_unverified_hidden": 3,
@@ -374,6 +374,16 @@
    "winning_picks_removed": 0
   },
   "all-star-mvp": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "nba-cup-mvp": {
+   "retro_from": "1973-74",
+   "seasons_removed": 0,
+   "winning_picks_removed": 0
+  },
+  "all-tournament-cup-team": {
    "retro_from": "1973-74",
    "seasons_removed": 0,
    "winning_picks_removed": 0
