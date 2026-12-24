@@ -46501,5 +46501,23 @@
 "WEIGHT": "266",
 "NATIONALITY": "United States",
 "DRAFT": "2026"
+},
+{
+"PLAYER": "Tyler Bilodeau",
+"BIRTHDAY": "4/17/2004",
+"POS": "PF",
+"HEIGHT": "6-8",
+"WEIGHT": "230",
+"NATIONALITY": "United States",
+"DRAFT": "2026"
+},
+{
+"PLAYER": "John Ukomadu",
+"BIRTHDAY": "10/30/2001",
+"POS": "SF",
+"HEIGHT": "6-7",
+"WEIGHT": "195",
+"NATIONALITY": "United States",
+"DRAFT": "2024"
 }
 ]
