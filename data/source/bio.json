@@ -46519,5 +46519,23 @@
 "WEIGHT": "195",
 "NATIONALITY": "United States",
 "DRAFT": "2024"
+},
+{
+"PLAYER": "Tyreke Kay",
+"BIRTHDAY": "10/29/1998",
+"POS": "PG",
+"HEIGHT": "6-1",
+"WEIGHT": "207",
+"NATIONALITY": "United States",
+"DRAFT": "2023"
+},
+{
+"PLAYER": "Quadir Copeland",
+"BIRTHDAY": "9/4/2003",
+"POS": "PG",
+"HEIGHT": "6-5",
+"WEIGHT": "214",
+"NATIONALITY": "United States",
+"DRAFT": "2026"
 }
 ]
