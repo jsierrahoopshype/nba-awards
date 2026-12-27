@@ -241,6 +241,9 @@ table.sortable .ab{display:none}
 .cnt a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s2);font-size:var(--fs-2);font-weight:600;
   text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
 .cnt li:not(:last-child)::after{content:"\00b7";color:var(--muted)}
+/* the line under the honors that opens his Signature Sneakers page */
+.sig{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);font-size:var(--fs-2);margin:0 0 var(--s3)}
+.sig a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
 .toggle.pvt{margin:var(--s3) 0 0}
 .pview{min-width:0}
 .ag{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:var(--s1) var(--s4) var(--s3);margin:0 0 var(--s4);scroll-margin-top:var(--s4);min-width:0}

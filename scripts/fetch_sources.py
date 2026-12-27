@@ -6,6 +6,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import sneakers
+
 BASE = "https://raw.githubusercontent.com/jsierrahoopshype/nba-player-data/main/"
 FILES = ["awards.json", "awardVotes.json", "bio.json", "player-headshots.json"]
 OUT = Path(__file__).resolve().parent.parent / "data" / "source"
@@ -52,6 +54,7 @@ def main():
         # stable formatting so a nightly run only diffs when the data changes
         (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
         print("ok", name, len(data))
+    print(sneakers.refresh(OUT / "sneakers.json"))      # never stops the build: the committed copy stays
     check_headshots()
     # rsStats.json is 15 MB; keep only player, season and franchise code
     req = urllib.request.Request(BASE + "rsStats.json", headers={"User-Agent": "hoopsmatic-awards-build"})

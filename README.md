@@ -36,6 +36,7 @@ Only the Python standard library is used.
 | `data/source/awardVotes.json` | Real vote finishes (RNK). `Sixth` is read as `Sixth Man`. |
 | `data/source/bio.json` | Player roster, used to check every name matches a real player. |
 | `data/source/player-headshots.json` | Name -> headshot id. Shown from the transparent `face-fill` set on light grey (the `face2` files have a dark background baked in). |
+| `data/source/sneakers.json` | Signature Sneakers, the players with a confirmed model: name, brands, number of models, whether his history is complete, page address (`scripts/sneakers.py`). One line under the honors on his player page. If nba-player-data's file can't be read, the committed copy stays. |
 | `data/source/player_season_teams.json` | Player, season, franchise code, cut down from nba-player-data `rsStats.json`. Source of each player's team(s) that season. |
 | `data/raw/gr_historical_awards_3.csv` | Global Rating retro lists (unchanged upload). Holds Alberto's 4th version (`gr_historical_awards_4.csv`, December 3, 2026) under the old name: Playoff Defensive Player, All-Playoff (Defensive) teams and All-Defensive teams re-picked; All-Playoff and All-Defensive teams are now by position (NOTE "G; by position"), shown next to each name. |
 | `data/raw/All-NBA_Global_Rating_-_All-NBA_3rd_Teams_1.csv` | Verified retro All-NBA 3rd Teams 1951-52 to 1987-88 (unchanged upload). |
