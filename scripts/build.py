@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import model as M  # noqa: E402
 import scopes as SC  # noqa: E402
+import sneakers as SN  # noqa: E402
 import teams as T  # noqa: E402
 from names import slugify, ascii_fold  # noqa: E402
 from sitemap_lastmod import load_state, dump_state, update_state, render_sitemap, now_iso  # noqa: E402
@@ -440,6 +441,7 @@ class Site:
                     self.clutch[(lst, se, m.km.key(r["PLAYER_NAME"]))] = r
         self._players()
         self._honors()
+        self.sneakers = self._sneakers()
 
     @staticmethod
     def _retro_cutoff(m):
@@ -479,6 +481,23 @@ class Site:
                 out["seasons"] += 1
             cut[slug] = out
         return cut
+
+    def _sneakers(self):
+        """Player key -> his row in sneakers.json. Matched by name and years: the key keeps the birth year of players who
+        share a name, and one of the page's honors has to fall in a season he played (his seasons are listed under his own
+        name, birth year included), so a namesake's page never gets the link."""
+        played, out = defaultdict(set), {}
+        for name, se, _ in self.m.s["pst"]:
+            played[name].add(se)
+        for name, row in SN.load(DATA / "source" / "sneakers.json").items():
+            p = self.P.get(self.m.km.key(name))
+            if not p:
+                continue
+            on = {i["se"] for kind in ("wins", "finishes") for lst in p[kind].values() for i in lst}
+            on |= {se for by in p["periodic"].values() for se in by}
+            if on & played[name]:
+                out[self.m.km.key(name)] = row
+        return out
 
     # -- players -------------------------------------------------------------
     def _players(self):
@@ -1669,6 +1688,9 @@ class Site:
             head = (f'<div class="phead">{self.head_img(key, 72, lazy=False)}<div><h1>{e(name)} awards</h1>'
                     f'<p class="subtitle">{summ}</p></div></div>')
             body = [self.back(path), head, cnt]
+            if key in self.sneakers:
+                sn = self.sneakers[key]
+                body.append(f'<p class="sig">Signature sneakers: <a href="{e(SN.url(sn))}">{e(SN.text(sn))}</a></p>')
             if items:
                 # two views of the same honors. By award is the default and the only one without JS;
                 # awards.js shows the switch, swaps views in place and keeps ?view=season in the URL.
