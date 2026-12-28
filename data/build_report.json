@@ -2,11 +2,11 @@
  "pages": {
   "award": 28,
   "season": 81,
-  "player_indexed": 944,
-  "player_noindex": 276,
+  "player_indexed": 943,
+  "player_noindex": 277,
   "team": 44,
   "hubs": 6,
-  "sitemap_urls": 1104
+  "sitemap_urls": 1103
  },
  "names": {
   "distinct_players": 1308,
@@ -218,10 +218,10 @@
   }
  },
  "notes": [],
- "team_corrections_count": 2138,
+ "team_corrections_count": 2139,
  "team_order_no_position": [],
  "team_order_no_height": [],
- "team_unverified_hidden": 3,
+ "team_unverified_hidden": 1,
  "retro_cutoff": {
   "finals-mvp": {
    "retro_from": "1973-74",
@@ -497,5 +497,8 @@
   "kc-jones",
   "pep-saul",
   "wally-osterkorn"
+ ],
+ "corrected_player_stubs": [
+  "luke-jackson"
  ]
 }

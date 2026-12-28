@@ -64,6 +64,10 @@ RETRO_FROM_2026_12_02 = (
     "all-playoff-3rd-team", "playoff-rookie-of-the-year")
 RETRO_FROM = {a["slug"]: RETRO_CUTOFF for a in M.AWARDS if a["slug"] not in HIDDEN}
 
+# Pages left with nothing because their only honors belonged to somebody else (nba-player-data's
+# data-corrections). While he has no honor of his own, the old URL is a noindex stub to players/.
+CORRECTED_PLAYERS = {"luke-jackson": "Luke Jackson"}      # December 28, 2026: Lucious Jackson's 1964-65
+
 # Team selections shown as one page per family, 1st / 2nd / 3rd sections per season.
 FAMILIES = [
     ("all-nba-team", "All-NBA Team", ["all-nba-1st-team", "all-nba-2nd-team", "all-nba-3rd-team"]),
@@ -2062,6 +2066,9 @@ class Site:
                 self.stub(self.ppath(key), f"{self.m.names[key]} awards", "NBA award winners A to Z", "players/", "")
                 self.gone_players.append(self.slug[key])
         taken = {self.slug[k] for k in self.P}
+        self.gone_corrected = [sl for sl in sorted(CORRECTED_PLAYERS) if sl not in taken and f"players/{sl}/" not in PAGES]
+        for sl in self.gone_corrected:
+            self.stub(f"players/{sl}/", f"{CORRECTED_PLAYERS[sl]} awards", "NBA award winners A to Z", "players/", "")
         for by in self.hidden.values():
             for ent in by.values():
                 for g in ent.get("groups", []):
@@ -2869,6 +2876,7 @@ def write_report(site):
                                     winning_picks_removed=c["picks"]) for slug, c in site.cut.items()},
         "retro_cutoff_player_stubs": getattr(site, "gone_players", []),
         "retro_cutoff_player_redirects": getattr(site, "gone_players_301", []),
+        "corrected_player_stubs": getattr(site, "gone_corrected", []),
     }
     (ROOT / "data" / "build_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
                                                      encoding="utf-8")
