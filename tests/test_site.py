@@ -1301,3 +1301,43 @@ class TestTierBands(unittest.TestCase):
     def test_team_page(self):
         s = page("teams/los-angeles-lakers/")
         self.assertEqual(len(list(self.check(s, "lakers"))), 5)
+
+
+class TestRightPlayer(unittest.TestCase):
+    """Honors nba-player-data's sheet gave to a father or a namesake (its data-corrections)."""
+    def seasons(self, slug):
+        return set(re.findall(r"\b((?:19|20)\d\d-\d\d)\b", html.unescape(re.sub(r"<[^>]+>", " ", page(f"players/{slug}/")))))
+
+    def places(self, award, season):
+        """{player: place} from the vote file, as the award's pages read it."""
+        votes = json.loads((ROOT / "data" / "source" / "awardVotes.json").read_text(encoding="utf-8"))
+        return {r["PLAYER"]: r["RNK"] for r in votes if (r["AWARD"], r["YEAR"]) == (award, season)}
+
+    def test_fathers_and_sons(self):
+        self.assertFalse({y for y in self.seasons("tim-hardaway") if y >= "2013-14" and y != "2021-22"})   # 2021-22: Hall of Fame
+        self.assertLessEqual({"2013-14", "2020-21", "2025-26"}, self.seasons("tim-hardaway-jr"))
+        self.assertFalse({y for y in self.seasons("jaren-jackson") if y >= "2002-03"})
+        self.assertLessEqual({"2018-19", "2021-22", "2022-23", "2024-25"}, self.seasons("jaren-jackson-jr"))
+
+    def test_votes(self):
+        self.assertEqual(self.places("DPOY", "2023")["Jaren Jackson Jr"], "1")
+        self.assertEqual(self.places("ROY", "2014")["Tim Hardaway Jr"], "5")
+        self.assertEqual(self.places("ROY", "1965")["Lucious Jackson"], "2")
+        self.assertNotIn("Predrag Stojakovic", self.places("MIP", "1992"))
+        self.assertNotIn("1991-92", self.seasons("predrag-stojakovic"))
+
+    def test_season_pages_link_the_right_player(self):
+        for season, right, wrong in (("1964-65", "lucious-jackson", "luke-jackson"), ("2013-14", "tim-hardaway-jr", "tim-hardaway"),
+                                     ("2018-19", "jaren-jackson-jr", "jaren-jackson"), ("2022-23", "jaren-jackson-jr", "jaren-jackson")):
+            s = page(f"seasons/{season}/")
+            self.assertIn(f"players/{right}/", s, season)
+            self.assertNotIn(f"players/{wrong}/", s, season)
+
+    def test_corrected_player_stubs(self):
+        rep = json.loads((ROOT / "data" / "build_report.json").read_text(encoding="utf-8"))
+        self.assertEqual(rep["corrected_player_stubs"], ["luke-jackson"])
+        s = page("players/luke-jackson/")
+        self.assertTrue(is_stub(s))
+        self.assertIn('content="0; url=../../players/"', s)
+        self.assertIn('<meta name="robots" content="noindex', s)
+        self.assertNotIn("players/luke-jackson/", (DOCS / "sitemap.xml").read_text(encoding="utf-8"))

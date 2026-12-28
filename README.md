@@ -78,6 +78,8 @@ Real always wins; retro only fills gaps, and is tagged "Retro".
   those from the December 2 cutoff point at `players/` (`retro_cutoff_player_stubs` in `data/build_report.json`);
   those from the 1973-74 rule point at the section root, and the hoopsmatic.com Worker 301s their URL to `/awards/`
   (`retro_cutoff_player_redirects`; the Worker keeps its own copy of that list, `AWARDS_GONE_PLAYERS`).
+- A player page left with nothing because its honors were somebody else's (corrected in nba-player-data) becomes a noindex
+  stub to `players/` too: add it to `CORRECTED_PLAYERS` in build.py (`corrected_player_stubs` in the report).
 
 ## Pages
 
