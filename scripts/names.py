@@ -9,6 +9,13 @@ several players).
 import re
 import unicodedata
 
+# Players whose name was misspelled and is now right: "old spelling": "right spelling". One line per player does it all,
+# whichever spelling the awards data has: every source's rows count as his, the site shows the right name, and his old
+# page address is a page-moved stub to the new one (Site.build_gone_players). Only for a spelling that is nobody else's name.
+RENAMED_PLAYERS = {
+    "Deriq Queen": "Derik Queen",      # December 28, 2026: awards.json, All-Rookie Second Team 2025-26
+}
+
 # Spelling differences between sources that the key alone can't bridge.
 # key -> canonical key (both already normalised).
 ALIASES = {
@@ -41,8 +48,6 @@ ALIASES = {
     "peja stojakovic": "predrag stojakovic",
     "r j hampton": "rj hampton",
     "v j edgecombe": "vj edgecombe",
-    # awards.json typo (2026-27)
-    "deriq queen": "derik queen",
 }
 
 _JR = re.compile(r"\b(jr|jnr)\b\.?", re.I)
@@ -64,6 +69,9 @@ def base_key(name, keep_jr=False):
     s = re.sub(r"[^a-z0-9 ]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
+
+
+ALIASES.update({base_key(old): base_key(new) for old, new in RENAMED_PLAYERS.items()})
 
 
 def csv_year(name):

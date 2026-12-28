@@ -1341,3 +1341,67 @@ class TestRightPlayer(unittest.TestCase):
         self.assertIn('content="0; url=../../players/"', s)
         self.assertIn('<meta name="robots" content="noindex', s)
         self.assertNotIn("players/luke-jackson/", (DOCS / "sitemap.xml").read_text(encoding="utf-8"))
+
+
+class TestRenamedPlayers(unittest.TestCase):
+    """names.py RENAMED_PLAYERS: a corrected spelling keeps its old address as a page-moved stub."""
+
+    def setUp(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build
+        import model
+        self.B, self.M = build, model
+
+    def test_old_address_goes_to_the_new_page(self):
+        sm = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
+        s = page("players/deriq-queen/")
+        self.assertTrue(is_stub(s))
+        self.assertIn('<meta name="robots" content="noindex', s)
+        self.assertIn('content="0; url=../../players/derik-queen/"', s)
+        self.assertIn(f'<link rel="canonical" href="{SITE}players/derik-queen/">', s)
+        self.assertNotIn(f"<loc>{SITE}players/deriq-queen/</loc>", sm)
+        self.assertIn(f"<loc>{SITE}players/derik-queen/</loc>", sm)
+        new = page("players/derik-queen/")
+        self.assertFalse(is_stub(new))
+        self.assertIn("All-Rookie 2nd Team", text(new))
+        self.assertIn("2025-26", new)
+        self.assertNotIn("eriq", new)
+
+    def test_nothing_else_has_the_old_name_or_address(self):
+        old = [x for n in self.B.RENAMED_PLAYERS for x in (n, f"players/{self.B.slugify(n)}/")]
+        stubs = {f"players/{self.B.slugify(n)}/index.html" for n in self.B.RENAMED_PLAYERS}
+        for f in DOCS.rglob("*"):
+            if f.suffix in (".html", ".json", ".xml") and f.relative_to(DOCS).as_posix() not in stubs:
+                t = f.read_text(encoding="utf-8")
+                self.assertEqual([x for x in old if x in t], [], str(f))
+
+    def test_either_spelling_in_the_data_builds_the_same(self):
+        got = []
+        for name in ("Deriq Queen", "Derik Queen"):
+            src = self.M.load_sources()
+            rows = [a for a in src["awards"] if a["PLAYER / COACH"] in ("Deriq Queen", "Derik Queen")]
+            self.assertTrue(rows)
+            for a in rows:
+                a["PLAYER / COACH"] = name
+            m = self.M.Model(src)
+            self.assertEqual(m.names["derik queen"], "Derik Queen")
+            self.assertNotIn("deriq queen", m.names)
+            got.append((m.names, m.entries))
+        self.assertEqual(got[0], got[1])
+
+    def test_never_over_a_real_page(self):
+        site, before = self.B.Site(self.M.Model(self.M.load_sources())), self.B.RENAMED_PLAYERS
+        self.B.PAGES.clear()
+        try:
+            self.B.RENAMED_PLAYERS = dict(before, **{"Larry Bird": "Magic Johnson", "Nobody Atall": "Nobody Else"})
+            site.build_gone_players()
+        finally:
+            self.B.RENAMED_PLAYERS = before
+        self.assertEqual(site.renamed, {"deriq-queen": "derik-queen"})
+        self.assertNotIn("players/larry-bird/", self.B.PAGES)
+        self.assertNotIn("players/nobody-atall/", self.B.PAGES)
+
+    def test_a_listed_spelling_is_nobody_elses_name(self):
+        real = {b["PLAYER"] for b in self.M.load_sources()["bio"]}
+        self.assertEqual([n for n in self.B.RENAMED_PLAYERS if n in real], [])
