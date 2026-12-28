@@ -23,7 +23,7 @@ import model as M  # noqa: E402
 import scopes as SC  # noqa: E402
 import sneakers as SN  # noqa: E402
 import teams as T  # noqa: E402
-from names import slugify, ascii_fold  # noqa: E402
+from names import RENAMED_PLAYERS, slugify, ascii_fold  # noqa: E402
 from sitemap_lastmod import load_state, dump_state, update_state, render_sitemap, now_iso  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -2069,6 +2069,13 @@ class Site:
         self.gone_corrected = [sl for sl in sorted(CORRECTED_PLAYERS) if sl not in taken and f"players/{sl}/" not in PAGES]
         for sl in self.gone_corrected:
             self.stub(f"players/{sl}/", f"{CORRECTED_PLAYERS[sl]} awards", "NBA award winners A to Z", "players/", "")
+        # a corrected spelling: the old address goes straight to his page, unless it is a real page itself
+        self.renamed = {}
+        for old, new in sorted(RENAMED_PLAYERS.items()):
+            was, now = slugify(old), slugify(new)
+            if was not in taken and f"players/{was}/" not in PAGES and now in taken:
+                self.stub(f"players/{was}/", f"{old} awards", f"{new} awards", f"players/{now}/", "")
+                self.renamed[was] = now
         for by in self.hidden.values():
             for ent in by.values():
                 for g in ent.get("groups", []):
@@ -2877,6 +2884,7 @@ def write_report(site):
         "retro_cutoff_player_stubs": getattr(site, "gone_players", []),
         "retro_cutoff_player_redirects": getattr(site, "gone_players_301", []),
         "corrected_player_stubs": getattr(site, "gone_corrected", []),
+        "renamed_player_stubs": getattr(site, "renamed", {}),
     }
     (ROOT / "data" / "build_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
                                                      encoding="utf-8")

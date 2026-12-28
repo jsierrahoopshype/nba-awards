@@ -80,6 +80,9 @@ Real always wins; retro only fills gaps, and is tagged "Retro".
   (`retro_cutoff_player_redirects`; the Worker keeps its own copy of that list, `AWARDS_GONE_PLAYERS`).
 - A player page left with nothing because its honors were somebody else's (corrected in nba-player-data) becomes a noindex
   stub to `players/` too: add it to `CORRECTED_PLAYERS` in build.py (`corrected_player_stubs` in the report).
+- A player whose name was misspelled: one line in `RENAMED_PLAYERS` (names.py), old spelling to right spelling. The site shows
+  the right name whichever one the awards data has, and his old address becomes a noindex stub to his page, never in the
+  sitemap and never over a real page (`renamed_player_stubs` in the report).
 
 ## Pages
 

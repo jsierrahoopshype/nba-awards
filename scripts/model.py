@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
-from names import KeyMaker, strip_year, base_key
+from names import KeyMaker, RENAMED_PLAYERS, strip_year, base_key
 from teams import codes_to_names, clean_team, franchise_name
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -199,7 +199,7 @@ class Model:
             if len(cands) == 1:
                 key = cands[0]
         if key not in self.names:
-            self.names[key] = strip_year(name)
+            self.names[key] = RENAMED_PLAYERS.get(strip_year(name), strip_year(name))
         self.name_src[key].add(source)
         return key
 

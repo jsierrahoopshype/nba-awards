@@ -500,5 +500,8 @@
  ],
  "corrected_player_stubs": [
   "luke-jackson"
- ]
+ ],
+ "renamed_player_stubs": {
+  "deriq-queen": "derik-queen"
+ }
 }
