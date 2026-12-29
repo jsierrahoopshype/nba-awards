@@ -46521,7 +46521,7 @@
 "DRAFT": "2024"
 },
 {
-"PLAYER": "Tyreke Kay",
+"PLAYER": "Tyreke Key",
 "BIRTHDAY": "10/29/1998",
 "POS": "PG",
 "HEIGHT": "6-1",
@@ -46535,6 +46535,15 @@
 "POS": "PG",
 "HEIGHT": "6-5",
 "WEIGHT": "214",
+"NATIONALITY": "United States",
+"DRAFT": "2026"
+},
+{
+"PLAYER": "Rafael Castro",
+"BIRTHDAY": "3/20/2003",
+"POS": "C",
+"HEIGHT": "6-11",
+"WEIGHT": "220",
 "NATIONALITY": "United States",
 "DRAFT": "2026"
 }
