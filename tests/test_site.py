@@ -315,6 +315,16 @@ class TestRedesign(unittest.TestCase):
         for p in ("teams/", "teams/oklahoma-city-thunder/", "grid/", "retro/", "seasons/", "players/"):
             self.assertIn(f"<loc>{SITE}{p}</loc>", sm)
 
+    def test_headshots_one_look(self):
+        """face-fill up to 64px, face-fill-320 above."""
+        seen = set()
+        for p in (ROOT / "docs").rglob("index.html"):
+            for folder, size in re.findall(r'<span class="ph"[^>]*><img src="[^"]*/headshots/([a-z0-9-]+)/[^"]*" alt="" width="(\d+)"',
+                                           p.read_text(encoding="utf-8")):
+                self.assertEqual(folder, "face-fill-320" if int(size) > 64 else "face-fill", p)
+                seen.add(folder)
+        self.assertEqual(seen, {"face-fill", "face-fill-320"})
+
     def test_fingerprint(self):
         self.assertIn("hm-awards-f5773dea-s", (DOCS / "assets" / "awards.js").read_text(encoding="utf-8"))
 

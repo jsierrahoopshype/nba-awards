@@ -32,6 +32,7 @@ DATA = ROOT / "data"
 SITE = "https://hoopsmatic.com/awards/"
 OG_IMAGE = "https://hoopsmatic.com/og-images/hoopsmatic.jpg"
 HEADSHOT = "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/{}.webp"
+HEADSHOT_320 = HEADSHOT.replace("/face-fill/", "/face-fill-320/")  # same names, for faces over 64px
 BUILD_ID = "awards-2026-12-02"
 FIRST_LABEL, LAST_LABEL = "1946-47", "2026-27"
 
@@ -651,7 +652,7 @@ class Site:
             return ""
         ld = ' loading="lazy"' if lazy else ' fetchpriority="high"'
         sz = "" if size == 32 else f' style="--s:{size}px"'
-        return (f'<span class="ph"{sz}><img src="{HEADSHOT.format(e(stem))}" alt="" width="{size}" '
+        return (f'<span class="ph"{sz}><img src="{(HEADSHOT_320 if size > 64 else HEADSHOT).format(e(stem))}" alt="" width="{size}" '
                 f'height="{size}"{ld} onerror="this.parentNode.remove()"></span>')
 
     # -- stat lines ------------------------------------------------------------
@@ -2848,7 +2849,9 @@ def write_site(site):
         (DOCS / "assets" / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     state_file = ROOT / "data" / "sitemap_lastmod.json"
     state = load_state(state_file)
-    entries = [(p, hashlib.sha256(PAGES[p].encode("utf-8")).hexdigest()[:16]) for p in INDEXED]
+    # the photo's folder is decoration: hashed as face-fill, so a sharper file moves no date
+    entries = [(p, hashlib.sha256(PAGES[p].replace("/face-fill-320/", "/face-fill/").encode("utf-8")).hexdigest()[:16])
+               for p in INDEXED]
     lastmods, new_state = update_state(entries, state, now_iso())
     (DOCS / "sitemap.xml").write_text(render_sitemap([p for p, _ in entries], lastmods), encoding="utf-8")
     if new_state != state:
